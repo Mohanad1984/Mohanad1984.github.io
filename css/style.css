@@ -653,6 +653,7 @@ html[data-theme="light"] .hero__formula { opacity: .07; }
   white-space: nowrap;
 }
 .badge--live { color: var(--ok); }
+.badge--im-einsatz { color: var(--ok); }
 .badge--lokal { color: var(--accent); }
 .badge--in-arbeit { color: var(--accent-2); }
 .badge--privat { color: var(--muted); }

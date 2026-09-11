@@ -27,6 +27,21 @@ window.PORTFOLIO_PROJECTS = [
     "highlight": true
   },
   {
+    "id": "kfz-service",
+    "category": "produkt",
+    "year": "2022–2026",
+    "status": "im-einsatz",
+    "title": { "de": "Kfz-Service – Kasse und Verwaltung für Werkstätten", "en": "Kfz-Service – point of sale and management for repair shops", "ar": "Kfz-Service – نقاط بيع وإدارة لورش السيارات" },
+    "summary": {
+      "de": "Kassen- und Verwaltungsanwendung für Kfz-Werkstätten: Verkauf von Teilen und Dienstleistungen, Einkauf, Kunden, Rechnungen und ein Umsatzsteuer-Modul. Windows-Desktop-App mit automatischen Datenbank-Migrationen, Tages-Backup und getrenntem Testsystem – bei zwei Werkstätten im täglichen Einsatz.",
+      "en": "Point-of-sale and management application for car repair shops: sales of parts and services, purchasing, customers, invoices and a VAT module. Windows desktop app with automatic database migrations, daily backups and a separate test system – in daily use at two workshops.",
+      "ar": "تطبيق نقاط بيع وإدارة لورش السيارات: بيع القطع والخدمات، المشتريات، العملاء، الفواتير ووحدة ضريبة القيمة المضافة. تطبيق سطح مكتب لويندوز مع ترحيلات تلقائية لقاعدة البيانات ونسخ احتياطي يومي ونظام اختبار منفصل – مستخدم يومياً في ورشتين."
+    },
+    "tags": ["C#", "WinForms", ".NET Framework", "SQL Server", "MSI-Setup"],
+    "links": {},
+    "highlight": true
+  },
+  {
     "id": "smartpos",
     "category": "produkt",
     "year": "2026",

@@ -104,7 +104,7 @@ window.PORTFOLIO_PROJECTS = [
 | `id` | eindeutig, nur Kleinbuchstaben/Bindestrich |
 | `category` | `produkt`, `mathe-demo`, `lernprojekt` (bestimmt den Filter-Chip) |
 | `year` | Text oder `null` (wird dann nicht angezeigt) |
-| `status` | `live`, `lokal`, `privat`, `in-arbeit` (bestimmt Farbe und Text des Badges) |
+| `status` | `live`, `lokal`, `privat`, `in-arbeit`, `im-einsatz` (bestimmt Farbe und Text des Badges) |
 | `title`, `summary` | je ein Objekt mit `de`, `en`, `ar`; 1–2 Sätze für `summary` |
 | `tags` | Liste kurzer Technik-Begriffe (Chips) |
 | `demo` | optional, gebündelte Demo: immer `demos/<slug>/index.html` → Button „Öffnen ↗“, ganze Karte klickbar |
