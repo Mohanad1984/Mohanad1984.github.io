@@ -657,6 +657,62 @@ html[data-theme="light"] .hero__formula { opacity: .07; }
 .badge--in-arbeit { color: var(--accent-2); }
 .badge--privat { color: var(--muted); }
 
+/* Galerie (projekte.html): Karten mit Vorschaubild 16:10, ganze Karte klickbar */
+.card.gallery__card {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+.gallery__card[hidden] { display: none; }
+.gallery__card--link { cursor: pointer; }
+.gallery__card:focus-within { border-color: var(--accent); }
+
+.gallery__media {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.gallery__thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform .35s ease;
+}
+.gallery__card--link:hover .gallery__thumb { transform: scale(1.03); }
+
+.gallery__thumb--placeholder {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(var(--grid-strong) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(135deg, var(--bg-2), var(--bg));
+}
+.gallery__initials {
+  font-family: var(--font-math);
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--accent);
+  opacity: .85;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.gallery__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: .8rem;
+  padding: 1.2rem 1.3rem 1.3rem;
+}
+.gallery__body .project__links { margin-top: auto; padding-top: .35rem; }
+
 /* Filter-Chips auf der Projekte-Seite */
 .filters {
   display: flex;

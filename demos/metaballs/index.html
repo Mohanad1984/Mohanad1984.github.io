@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marching Squares und Metaballs</title>
+  <meta name="description" content="Interaktive Isolinien aus Skalarfeldern mit Marching Squares: Metaballs, Wellen, eigene Funktionen, Sattelpunkt-Auflösung und lineare Interpolation. Reines JavaScript, HTML5 Canvas, keine Abhängigkeiten.">
+  <meta name="theme-color" content="#0b0f17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230b0f17'/%3E%3Cpath d='M6 12a4.5 4.5 0 0 1 8-2.8A3.5 3.5 0 1 1 15.5 16H10.5A4.5 4.5 0 0 1 6 12z' fill='none' stroke='%2322d3ee' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Marching Squares und Metaballs">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 12a5 5 0 0 1 9-3.1A4 4 0 1 1 15 17H9a5 5 0 0 1-5-5z"/>
+    </svg>
+    <span class="brand-text">Marching Squares <strong>&amp; Metaballs</strong></span>
+  </a>
+  <nav class="topbar-actions">
+    <a class="btn btn-ghost" href="#about">Über</a>
+    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Helles / dunkles Design umschalten">☾</button>
+  </nav>
+</header>
+
+<main class="app" id="top">
+  <aside class="sidebar">
+
+    <section class="panel">
+      <h2>Animation</h2>
+      <div class="btn-row">
+        <button id="btn-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false">▶ Start</button>
+        <button id="btn-reset" class="btn" type="button" title="Bälle, Zeit und Malfeld zurücksetzen (R)">Zurücksetzen</button>
+        <button id="btn-remove" class="btn" type="button" title="Einen Ball entfernen (−)">− Ball</button>
+        <button id="btn-add" class="btn" type="button" title="Einen Ball hinzufügen (+)">+ Ball</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Skalarfeld</h2>
+      <label class="field">
+        <span class="field-label">Quelle</span>
+        <select id="source">
+          <option value="metaballs">Metaballs</option>
+          <option value="waves">Rauschen / Wellen</option>
+          <option value="custom">Eigene Funktion f(x, y, t)</option>
+          <option value="paint">Malen</option>
+        </select>
+      </label>
+
+      <div id="opts-metaballs" class="source-opts">
+        <label class="field">
+          <span class="field-label"><span>Anzahl Bälle</span> <output id="count-out">6</output></span>
+          <input id="count" type="range" min="1" max="30" value="6">
+        </label>
+        <label class="field">
+          <span class="field-label"><span>Radius</span> <output id="radius-out">50 px</output></span>
+          <input id="radius" type="range" min="10" max="150" value="50">
+        </label>
+        <label class="field">
+          <span class="field-label"><span>Geschwindigkeit</span> <output id="speed-out">1,0×</output></span>
+          <input id="speed" type="range" min="0" max="30" value="10">
+        </label>
+        <label class="field">
+          <span class="field-label">Formel</span>
+          <select id="formula">
+            <option value="squared">Σ r² / |p − c|²</option>
+            <option value="linear">Σ r / |p − c|</option>
+          </select>
+        </label>
+        <p class="muted small">Ball ziehen verschiebt ihn, Klick ins Leere setzt einen neuen, Rechtsklick entfernt einen.</p>
+      </div>
+
+      <div id="opts-waves" class="source-opts" hidden>
+        <label class="field">
+          <span class="field-label"><span>Frequenz a (x)</span> <output id="wave-a-out">0,030</output></span>
+          <input id="wave-a" type="range" min="5" max="120" value="30">
+        </label>
+        <label class="field">
+          <span class="field-label"><span>Frequenz b (y)</span> <output id="wave-b-out">0,030</output></span>
+          <input id="wave-b" type="range" min="5" max="120" value="30">
+        </label>
+        <p class="muted small">f = sin(x·a + t) · cos(y·b + t), Werte zwischen −1 und 1.</p>
+      </div>
+
+      <div id="opts-custom" class="source-opts" hidden>
+        <label class="field">
+          <span class="field-label">f(x, y, t) =</span>
+          <span class="inline">
+            <input id="expr" class="mono" type="text" value="sin(x*0.02)+cos(y*0.02)" spellcheck="false" autocomplete="off">
+            <button id="btn-expr" class="btn" type="button">Anwenden</button>
+          </span>
+        </label>
+        <p id="expr-error" class="error" role="alert"></p>
+        <p class="muted small">Erlaubt: <code>x y t w h</code>, Zahlen, <code>+ − * / % **</code>, Klammern sowie <code>sin cos tan exp sqrt abs pow min max hypot atan2 atan asin acos floor ceil round sign log PI E</code>. <code>w</code>, <code>h</code> sind Breite und Höhe der Fläche in Pixeln.</p>
+      </div>
+
+      <div id="opts-paint" class="source-opts" hidden>
+        <label class="field">
+          <span class="field-label"><span>Pinselgröße</span> <output id="brush-out">40 px</output></span>
+          <input id="brush" type="range" min="10" max="150" value="40">
+        </label>
+        <div class="btn-row">
+          <button id="btn-paint-clear" class="btn" type="button">Malfeld leeren</button>
+        </div>
+        <p class="muted small">Linke Maustaste hebt das Feld an, rechte Taste (oder Shift) senkt es. Das Feld selbst ist unsichtbar – schalte die Heatmap ein, um es zu sehen.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Marching Squares</h2>
+      <label class="field">
+        <span class="field-label"><span>Zellgröße (Auflösung)</span> <output id="cell-out">8 px</output></span>
+        <input id="cell" type="range" min="4" max="40" value="8">
+      </label>
+      <label class="field">
+        <span class="field-label"><span>Iso-Level</span> <output id="iso-out">1,00</output></span>
+        <input id="iso" type="range" min="-2" max="4" step="0.01" value="1">
+      </label>
+      <label class="check"><input id="multi" type="checkbox"> <span>Mehrere Isolinien (Höhenlinien)</span></label>
+      <label class="field sub">
+        <span class="field-label"><span>Anzahl Level</span> <output id="levels-out">6</output></span>
+        <input id="levels" type="range" min="2" max="12" value="6" disabled>
+      </label>
+      <label class="check"><input id="interp" type="checkbox" checked> <span>Lineare Interpolation</span> <kbd>I</kbd></label>
+      <label class="field">
+        <span class="field-label">Sattelfälle 5 / 10 auflösen</span>
+        <select id="saddle">
+          <option value="center">Mittelwert-Test (korrekt)</option>
+          <option value="connect">immer verbinden</option>
+          <option value="separate">immer trennen</option>
+        </select>
+      </label>
+      <label class="check"><input id="pad" type="checkbox" checked> <span>Feld am Rand schließen</span></label>
+      <p class="muted small">Ohne Randschluss bleiben Konturen, die den Rand berühren, offene Polylinien und lassen sich nicht sauber füllen.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Darstellung</h2>
+      <label class="check"><input id="show-grid" type="checkbox"> <span>Abtastraster mit Eckpunkten</span> <kbd>G</kbd></label>
+      <label class="check sub"><input id="show-cases" type="checkbox"> <span>Fall-Nummer je Zelle (ab 24 px)</span></label>
+      <label class="check"><input id="show-heat" type="checkbox"> <span>Skalarfeld als Heatmap</span></label>
+      <label class="field sub">
+        <span class="field-label">Palette</span>
+        <select id="palette">
+          <option value="viridis">Viridis</option>
+          <option value="inferno">Inferno</option>
+          <option value="cool">Blau → Rot</option>
+          <option value="gray">Graustufen</option>
+        </select>
+      </label>
+      <label class="check"><input id="show-segments" type="checkbox" checked> <span>Isolinien (Segmente)</span></label>
+      <label class="check"><input id="show-fill" type="checkbox" checked> <span>Flächen füllen (Even-Odd) mit Glow</span> <kbd>F</kbd></label>
+      <label class="check"><input id="show-balls" type="checkbox" checked> <span>Ballmittelpunkte</span></label>
+    </section>
+
+    <section class="panel">
+      <h2>Voreinstellungen</h2>
+      <div id="presets" class="preset-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Export</h2>
+      <div class="btn-row">
+        <button id="btn-svg" class="btn" type="button">SVG herunterladen</button>
+        <button id="btn-svg-copy" class="btn" type="button">SVG kopieren</button>
+      </div>
+      <p class="muted small">Exportiert die aktuellen Polylinien als Pfade (geschlossene Züge mit <code>Z</code>, Füllregel Even-Odd).</p>
+    </section>
+
+  </aside>
+
+  <section class="stage" aria-label="Zeichenfläche">
+    <canvas id="field" tabindex="0" data-mode="metaballs"></canvas>
+    <div class="hud" aria-live="off">
+      <span class="chip"><span class="muted">Zellen</span> <b id="hud-cells">0</b></span>
+      <span class="chip"><span class="muted">Segmente</span> <b id="hud-segs">0</b></span>
+      <span class="chip"><span class="muted">Polylinien</span> <b id="hud-polys">0</b></span>
+      <span class="chip"><b id="hud-ms">— ms</b></span>
+      <span class="chip chip-hint" id="hud-hint"></span>
+    </div>
+  </section>
+</main>
+
+<section id="about" class="about">
+  <div class="about-inner">
+    <h2>Über Marching Squares</h2>
+    <p>Ein <strong>Skalarfeld</strong> ordnet jedem Punkt der Ebene eine Zahl zu: f(x, y). Die <strong>Isolinie</strong> zum Wert c ist die Menge aller Punkte mit f(x, y) = c – wie eine Höhenlinie auf einer Landkarte. Alles mit f ≥ c gilt als „innen“. Metaballs sind das klassische Beispiel: Jede Kugel trägt r² / |p − c|² zum Feld bei, die Summen verschmelzen, wenn Kugeln sich nähern.</p>
+    <p><strong>Marching Squares</strong> tastet das Feld an den Ecken eines Rasters ab und betrachtet jede Zelle für sich. Die vier Ecken sind entweder innen oder außen – das ergibt 2⁴ = <strong>16 Fälle</strong>, aus denen eine Tabelle direkt abliest, welche Kanten die Kontur schneidet:</p>
+    <div id="cases" class="cases" aria-label="Die 16 Fälle"></div>
+    <p>Die Fälle 5 und 10 sind <strong>Sattelfälle</strong>: Zwei diagonal gegenüberliegende Ecken liegen innen. Ob die beiden Bereiche verbunden sind oder nicht, lässt sich aus den Ecken allein nicht entscheiden (oben gestrichelt die zweite Möglichkeit). Diese Anwendung schätzt den Wert in der Zellmitte als Mittelwert der Ecken: Liegt er über dem Iso-Level, werden die Innenbereiche verbunden, sonst getrennt. Die Voreinstellung „Sattelpunkt-Demo“ zeigt den Unterschied.</p>
+    <p>Die <strong>lineare Interpolation</strong> verschiebt den Schnittpunkt auf einer Kante dorthin, wo die Werte den Iso-Level tatsächlich kreuzen: t = (c − v₁) / (v₂ − v₁). Ohne sie liegt jeder Punkt auf der Kantenmitte – bei groben Rastern wird die Kontur dann sichtbar kantig.</p>
+    <p>Die Segmente aller Zellen werden über gemeinsame Endpunkte zu <strong>Polylinien</strong> verbunden. Geschlossene Züge lassen sich mit der Even-Odd-Regel füllen und als SVG-Pfad exportieren. Die dreidimensionale Verallgemeinerung heißt <strong>Marching Cubes</strong> – mit 2⁸ = 256 Fällen.</p>
+
+    <div class="about-cols">
+      <div>
+        <h3>Tastaturkürzel</h3>
+        <table class="shortcuts">
+          <tr><td><kbd>Space</kbd></td><td>Animation starten / pausieren</td></tr>
+          <tr><td><kbd>G</kbd></td><td>Abtastraster ein/aus</td></tr>
+          <tr><td><kbd>F</kbd></td><td>Flächen füllen ein/aus</td></tr>
+          <tr><td><kbd>I</kbd></td><td>Lineare Interpolation ein/aus</td></tr>
+          <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Ball hinzufügen / entfernen</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Zurücksetzen</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Unter der Haube</h3>
+        <ul class="tech">
+          <li>Das Feld ist ein flaches <code>Float32Array</code> mit Werten an den Zellecken; Marching Squares läuft in einer engen Schleife über alle Zellen.</li>
+          <li>Kantenpunkte werden in kanonischer Richtung berechnet, sodass Nachbarzellen bitgenau denselben Punkt liefern und die Segmente sauber zu Polylinien verschmelzen.</li>
+          <li>Eigene Funktionen durchlaufen einen Tokenizer mit Whitelist – nur Zahlen, Operatoren und ausgewählte <code>Math</code>-Funktionen erreichen den Interpreter.</li>
+          <li>Die gesamte Logik liegt in <code>js/marching.js</code>, läuft ohne DOM auch in Node und ist mit <code>node:test</code> abgedeckt.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  Gebaut mit reinem JavaScript und HTML5 Canvas – ohne Frameworks, ohne Abhängigkeiten.
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/marching.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

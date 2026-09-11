@@ -1,7 +1,8 @@
-/* site.js – füllt die Startseite aus content/site.json (Sprache = <html lang>).
- * Progressiv: Das HTML enthält denselben Text als Fallback; ohne JS oder ohne Netz (file://)
- * bleibt die Seite vollständig. Sobald die JSON geladen ist, werden die markierten Stellen
- * (data-site="…") überschrieben. Es wird nur Text eingesetzt, kein HTML aus der JSON. */
+/* site.js – füllt die Startseite aus content/site.js (Sprache = <html lang>).
+ * content/site.js wird davor per <script> geladen und stellt window.PORTFOLIO_SITE bereit – das
+ * funktioniert auch per Doppelklick (file://), wo fetch() gesperrt wäre. Progressiv: Das HTML
+ * enthält denselben Text als Fallback; ohne JS bleibt die Seite vollständig. Die markierten
+ * Stellen (data-site="…") werden überschrieben. Es wird nur Text eingesetzt, kein HTML. */
 (function () {
   'use strict';
 
@@ -9,7 +10,8 @@
   var lang = (root.lang || 'de').slice(0, 2);
   var rtl = root.dir === 'rtl';
   var targets = document.querySelectorAll('[data-site]');
-  if (!targets.length || typeof fetch !== 'function') return;
+  var data = window.PORTFOLIO_SITE;
+  if (!targets.length || !data || typeof data !== 'object') return;
 
   /* Lateinische Wortfolgen (".NET", "ASP.NET Core", "C#") auf RTL-Seiten isolieren,
    * damit Punkte und Klammern nicht auf die falsche Seite springen. */
@@ -75,15 +77,10 @@
     }
   };
 
-  fetch('content/site.json', { cache: 'no-cache' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (json) {
-      var d = json && json[lang];
-      if (!d) return;
-      Array.prototype.forEach.call(targets, function (node) {
-        var key = node.getAttribute('data-site');
-        try { if (renderers[key]) renderers[key](node, d); } catch (e) { /* Fallback-Text bleibt stehen */ }
-      });
-    })
-    .catch(function () { /* file:// oder offline: statischer Text bleibt */ });
+  var d = data[lang];
+  if (!d) return;
+  Array.prototype.forEach.call(targets, function (node) {
+    var key = node.getAttribute('data-site');
+    try { if (renderers[key]) renderers[key](node, d); } catch (e) { /* Fallback-Text bleibt stehen */ }
+  });
 }());

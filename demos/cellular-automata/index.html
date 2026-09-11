@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zelluläre Automaten – Regel 0–255, Langtons Ameise, Wireworld</title>
+  <meta name="description" content="Interaktive zelluläre Automaten jenseits von Life: elementare 1D-Automaten (Wolfram-Regeln 0–255) mit Regel-Editor, Langtons Ameise mit Mehrfarb-Regeln und Wireworld mit Dioden, Taktgeber und Logikgattern. Vanilla JavaScript, HTML5 Canvas, keine Abhängigkeiten.">
+  <meta name="theme-color" content="#0b0f17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Crect width='4' height='4' rx='.5' fill='%230b0f17'/%3E%3Cg fill='%234ade80'%3E%3Crect x='1.5' width='1' height='1'/%3E%3Crect x='.5' y='1' width='3' height='1'/%3E%3Crect y='2' width='1' height='1'/%3E%3Crect x='3' y='2' width='1' height='1'/%3E%3Crect y='3' width='1' height='1'/%3E%3Crect x='1.5' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Zelluläre Automaten">
+    <svg class="brand-mark" viewBox="0 0 4 4" aria-hidden="true"><rect x="1.5" width="1" height="1"/><rect x=".5" y="1" width="3" height="1"/><rect y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect y="3" width="1" height="1"/><rect x="1.5" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/></svg>
+    <span class="brand-text">Zelluläre <strong>Automaten</strong></span>
+  </a>
+  <nav class="topbar-actions">
+    <a class="btn btn-ghost" href="#about">Über</a>
+    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten">☾</button>
+  </nav>
+</header>
+
+<main class="app" id="top">
+  <aside class="sidebar">
+
+    <section class="panel">
+      <h2>Automat</h2>
+      <div id="tabs" class="segmented" role="tablist" aria-label="Automat wählen">
+        <button type="button" role="tab" data-mode="elementary" aria-selected="true">1D-Regeln</button>
+        <button type="button" role="tab" data-mode="ant" aria-selected="false">Langtons Ameise</button>
+        <button type="button" role="tab" data-mode="wire" aria-selected="false">Wireworld</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Simulation</h2>
+      <div class="btn-row">
+        <button id="btn-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false">▶ Start</button>
+        <button id="btn-step" class="btn" type="button" title="Ein Schritt (N)">Schritt</button>
+        <button id="btn-clear" class="btn" type="button" title="Zurücksetzen (C)">Leeren</button>
+        <button id="btn-random" class="btn" type="button" title="Zufall (R)">Zufall</button>
+      </div>
+      <label class="field">
+        <span class="field-label"><span id="speed-label">Geschwindigkeit</span> <output id="speed-out">—</output></span>
+        <input id="speed" type="range" min="0" max="100" value="50">
+      </label>
+    </section>
+
+    <!-- ------------------------------------------------ 1D -->
+    <section id="panel-elementary" class="panel" data-mode="elementary">
+      <h2>Elementarer Automat</h2>
+      <label class="field">
+        <span class="field-label">Regelnummer (0–255)</span>
+        <span class="inline">
+          <button id="btn-rule-prev" class="btn btn-icon" type="button" title="Vorherige Regel">−</button>
+          <input id="rule-input" type="number" min="0" max="255" step="1" value="30" inputmode="numeric">
+          <button id="btn-rule-next" class="btn btn-icon" type="button" title="Nächste Regel">+</button>
+        </span>
+      </label>
+      <label class="field">
+        <span class="field-label">Berühmte Regeln</span>
+        <select id="rule-preset"></select>
+      </label>
+      <div class="field">
+        <span class="field-label"><span>Regel-Editor – Ausgabe anklicken</span></span>
+        <div id="rule-editor" class="rule-editor" aria-label="Regeltabelle"></div>
+        <span class="rule-binary"><span>binär</span> <code id="rule-binary">00011110</code></span>
+      </div>
+      <div class="field">
+        <span class="field-label">Startbedingung</span>
+        <div class="radio-row">
+          <label class="radio"><input type="radio" name="init" id="init-single" value="single" checked> <span>Eine Zelle</span></label>
+          <label class="radio"><input type="radio" name="init" id="init-random" value="random"> <span>Zufall</span></label>
+        </div>
+      </div>
+      <label class="field">
+        <span class="field-label"><span>Zufallsdichte</span> <output id="density-out">50 %</output></span>
+        <input id="density" type="range" min="1" max="99" value="50">
+      </label>
+      <label class="field">
+        <span class="field-label">Breite (Zellen)</span>
+        <select id="width">
+          <option value="200">200</option>
+          <option value="400" selected>400</option>
+          <option value="600">600</option>
+          <option value="800">800</option>
+          <option value="1200">1200</option>
+        </select>
+      </label>
+      <label class="check"><input id="wrap-1d" type="checkbox" checked> <span>Ränder verbinden (Ring)</span></label>
+    </section>
+
+    <!-- ----------------------------------------------- Ant -->
+    <section id="panel-ant" class="panel" data-mode="ant" hidden>
+      <h2>Langtons Ameise</h2>
+      <label class="field">
+        <span class="field-label">Regel-String (R = rechts, L = links, N = geradeaus, U = umkehren)</span>
+        <span class="inline">
+          <input id="ant-rules" class="mono" type="text" value="RL" maxlength="16" spellcheck="false" autocomplete="off">
+          <button id="btn-ant-apply" class="btn" type="button">Anwenden</button>
+        </span>
+      </label>
+      <label class="field">
+        <span class="field-label">Bekannte Varianten</span>
+        <select id="ant-preset"></select>
+      </label>
+      <div id="ant-legend" class="legend" aria-label="Farblegende"></div>
+      <label class="field">
+        <span class="field-label">Gittergröße</span>
+        <select id="ant-size">
+          <option value="100">100 × 100</option>
+          <option value="200" selected>200 × 200</option>
+          <option value="300">300 × 300</option>
+          <option value="500">500 × 500</option>
+        </select>
+      </label>
+      <label class="check"><input id="wrap-ant" type="checkbox"> <span>Ränder verbinden (Torus)</span></label>
+      <p class="muted small">Klick auf die Fläche setzt die Ameise. Die klassische „RL“-Ameise baut nach ≈ 10 000 Schritten ihre Autobahn – sie wird dann hervorgehoben.</p>
+    </section>
+
+    <!-- ----------------------------------------- Wireworld -->
+    <section id="panel-wire" class="panel" data-mode="wire" hidden>
+      <h2>Wireworld</h2>
+      <div class="field">
+        <span class="field-label">Zeichenwerkzeug</span>
+        <div id="wire-tools" class="btn-row">
+          <button class="btn" type="button" data-tool="conductor" aria-pressed="true"><i class="swatch conductor"></i> Leiter</button>
+          <button class="btn" type="button" data-tool="head" aria-pressed="false"><i class="swatch head"></i> Kopf</button>
+          <button class="btn" type="button" data-tool="tail" aria-pressed="false"><i class="swatch tail"></i> Schweif</button>
+          <button class="btn" type="button" data-tool="erase" aria-pressed="false"><i class="swatch empty"></i> Radierer</button>
+        </div>
+      </div>
+      <label class="field">
+        <span class="field-label">Vorlagen</span>
+        <span class="inline">
+          <select id="wire-preset"></select>
+          <button id="btn-wire-load" class="btn" type="button">Laden</button>
+        </span>
+      </label>
+      <p class="muted small">Ziehen mit der Maus zeichnet, rechte Maustaste radiert. Regeln: Kopf → Schweif, Schweif → Leiter, Leiter → Kopf bei genau 1 oder 2 Köpfen in der Nachbarschaft.</p>
+    </section>
+
+  </aside>
+
+  <section class="stage" aria-label="Zeichenfläche">
+    <canvas id="canvas" tabindex="0" data-mode="elementary"></canvas>
+    <div class="hud" aria-live="off">
+      <span class="chip"><span class="muted" id="hud-1-label">Generation</span> <b id="hud-1">0</b></span>
+      <span class="chip"><span class="muted" id="hud-2-label">Regel</span> <b id="hud-2">30</b></span>
+      <span class="chip"><b id="hud-3">—</b></span>
+      <span class="chip chip-highway" id="hud-highway" hidden>Autobahn ab Schritt <b id="hud-highway-at">0</b></span>
+      <span class="chip chip-hint" id="hud-hint"></span>
+    </div>
+  </section>
+</main>
+
+<section id="about" class="about">
+  <div class="about-inner">
+    <h2>Drei Automaten jenseits von Life</h2>
+    <p>Ein zellulärer Automat besteht aus einem Gitter von Zellen mit endlich vielen Zuständen und einer lokalen Regel, die jeder Zelle aus ihrer Nachbarschaft den nächsten Zustand zuweist. Alle Zellen werden gleichzeitig aktualisiert. Aus dieser Einfachheit entsteht ein erstaunliches Spektrum von Verhalten – von starrer Ordnung über Fraktale bis zu echtem Chaos und universeller Berechnung.</p>
+
+    <div class="about-grid">
+      <div class="panel">
+        <h3>Elementare 1D-Automaten</h3>
+        <p>Jede Zelle sieht sich selbst und ihre beiden Nachbarn: 2³ = 8 Nachbarschaften, jede mit Ausgabe 0 oder 1 – also 2⁸ = 256 Regeln. Stephen Wolfram nummerierte sie: Die Ausgaben für 111, 110, …, 000 bilden eine Binärzahl. Regel 30 ist chaotisch (und dient als Zufallsgenerator), Regel 90 zeichnet das Sierpinski-Dreieck, Regel 110 ist Turing-vollständig.</p>
+      </div>
+      <div class="panel">
+        <h3>Langtons Ameise</h3>
+        <p>Eine Ameise läuft über ein Gitter: Auf weißer Zelle dreht sie nach rechts, auf schwarzer nach links, färbt die Zelle um und geht einen Schritt. Nach etwa 10 000 chaotischen Schritten baut sie unweigerlich eine „Autobahn“ – ein Muster mit Periode 104, das sie diagonal davonträgt. Mit mehr Farben (Regel-Strings wie „RRLLLRLLLRRR“) entstehen völlig andere Strukturen.</p>
+      </div>
+      <div class="panel">
+        <h3>Wireworld</h3>
+        <p>Vier Zustände – leer, Leiter, Elektronenkopf, Elektronenschweif – genügen, um Elektronen durch Drähte zu schicken. Ein Leiter wird zum Kopf, wenn genau ein oder zwei Köpfe angrenzen. Damit lassen sich Dioden, Taktgeber und Logikgatter bauen; Wireworld ist Turing-vollständig, es existiert sogar ein vollständiger Computer darin.</p>
+      </div>
+    </div>
+
+    <div class="about-cols">
+      <div>
+        <h3>Tastenkürzel</h3>
+        <table class="shortcuts">
+          <tr><td><kbd>Space</kbd></td><td>Start / Pause</td></tr>
+          <tr><td><kbd>N</kbd></td><td>Ein Schritt</td></tr>
+          <tr><td><kbd>C</kbd></td><td>Leeren / zurücksetzen</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Zufall</td></tr>
+          <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>Automat wechseln</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Unter der Haube</h3>
+        <ul class="tech">
+          <li>Die gesamte Logik liegt in <code>js/automata.js</code> – ohne DOM, deshalb in Node testbar (<code>npm test</code>).</li>
+          <li>Gerendert wird auf eine einzige HTML5-Canvas, DPR-bewusst über ein Offscreen-Bild in Zellauflösung.</li>
+          <li>Die Wireworld-Gatter werden programmatisch aus einem XOR-Baustein zusammengesetzt und per Wahrheitstafel getestet.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  Vanilla JavaScript und HTML5 Canvas – keine Frameworks, keine Abhängigkeiten.
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/automata.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

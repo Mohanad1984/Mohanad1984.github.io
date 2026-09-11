@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chaos-Spiel &amp; L-Systeme</title>
+  <meta name="description" content="Interaktive Fraktale im Browser: Chaos-Spiel mit iterierten Funktionensystemen (Barnsley-Farn, Sierpinski …) und Lindenmayer-Systeme mit Turtle-Grafik. Reines JavaScript, HTML5 Canvas, keine Abhängigkeiten.">
+  <meta name="theme-color" content="#0b0f17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b0f17'/%3E%3Cpath d='M16 4 28 26H4z' fill='none' stroke='%2322d3ee' stroke-width='2.2'/%3E%3Cpath d='M10 15h12M16 4v22M10 15l6 11M22 15l-6 11' fill='none' stroke='%234ade80' stroke-width='1.4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Chaos-Spiel und L-Systeme">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 28 26H4z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 15h12M16 4v22" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span class="brand-text"><strong>Chaos-Spiel</strong> &amp; L-Systeme</span>
+  </a>
+  <nav class="tabs" role="tablist" aria-label="Bereiche">
+    <button id="tab-ifs" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="view-ifs">Chaos-Spiel</button>
+    <button id="tab-lsys" class="tab" type="button" role="tab" aria-selected="false" aria-controls="view-lsys">L-Systeme</button>
+  </nav>
+  <nav class="topbar-actions">
+    <a class="btn btn-ghost" href="#about">Über</a>
+    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Helles / dunkles Design umschalten">☾</button>
+  </nav>
+</header>
+
+<main class="app" id="top">
+
+  <!-- ================================================== Seitenleiste Chaos-Spiel -->
+  <aside class="sidebar" id="side-ifs" role="tabpanel" aria-labelledby="tab-ifs">
+
+    <section class="panel">
+      <h2>Zeichnen</h2>
+      <div class="btn-row">
+        <button id="ifs-run" class="btn btn-primary btn-wide" type="button">▶ Zeichnen</button>
+        <button id="ifs-stop" class="btn" type="button">Stopp</button>
+        <button id="ifs-export" class="btn" type="button">PNG exportieren</button>
+      </div>
+      <label class="field">
+        <span class="field-label"><span>Zielpunkte</span> <output id="ifs-points-out">1.000.000</output></span>
+        <input id="ifs-points" type="range" min="0" max="100" value="59">
+      </label>
+      <label class="field">
+        <span class="field-label"><span>Seed (Zufallsstartwert)</span></span>
+        <span class="inline">
+          <input id="ifs-seed" type="text" inputmode="numeric" value="1" spellcheck="false" autocomplete="off" aria-label="Seed">
+          <button id="ifs-seed-random" class="btn" type="button">Zufall</button>
+        </span>
+      </label>
+      <label class="field">
+        <span class="field-label">Farbschema</span>
+        <select id="ifs-palette">
+          <option value="fire">Feuer</option>
+          <option value="ice" selected>Eis</option>
+          <option value="forest">Wald</option>
+          <option value="rainbow">Regenbogen</option>
+          <option value="mono">Einfarbig</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label"><span>Kontrast (Gamma)</span> <output id="ifs-gamma-out">1,0</output></span>
+        <input id="ifs-gamma" type="range" min="30" max="250" value="100">
+      </label>
+      <label class="check"><input id="ifs-auto" type="checkbox" checked> <span>Bei Änderungen automatisch neu zeichnen</span></label>
+    </section>
+
+    <section class="panel">
+      <h2>Vorlage</h2>
+      <label class="field">
+        <span class="field-label">Fraktal</span>
+        <select id="ifs-preset"></select>
+      </label>
+      <div class="radio-row" role="radiogroup" aria-label="Variante">
+        <label class="check"><input type="radio" name="ifs-mode" id="ifs-mode-affine" value="affine" checked> <span>Affine Abbildungen</span></label>
+        <label class="check"><input type="radio" name="ifs-mode" id="ifs-mode-polygon" value="polygon"> <span>Polygon-Chaos-Spiel</span></label>
+      </div>
+    </section>
+
+    <section class="panel" id="ifs-affine-panel">
+      <h2>Abbildungen</h2>
+      <p class="muted small">x′ = a·x + b·y + e &nbsp;·&nbsp; y′ = c·x + d·y + f &nbsp;·&nbsp; Wahrscheinlichkeit p</p>
+      <div class="table-wrap">
+        <table class="maps-table" id="ifs-table">
+          <thead><tr><th>#</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th><th>p</th><th></th></tr></thead>
+          <tbody id="ifs-rows"></tbody>
+        </table>
+      </div>
+      <div class="btn-row">
+        <button id="ifs-add-row" class="btn btn-sm" type="button">+ Abbildung</button>
+        <button id="ifs-normalize" class="btn btn-sm" type="button">Normalisieren</button>
+        <span class="chip-inline">Σ p = <b id="ifs-psum">1,00</b></span>
+      </div>
+    </section>
+
+    <section class="panel" id="ifs-polygon-panel" hidden>
+      <h2>Polygon-Chaos-Spiel</h2>
+      <p class="muted small">Der Punkt springt jeweils um den Anteil r in Richtung einer zufällig gewählten Ecke.</p>
+      <label class="field">
+        <span class="field-label"><span>Ecken n</span> <output id="ifs-n-out">3</output></span>
+        <input id="ifs-n" type="range" min="3" max="12" value="3">
+      </label>
+      <label class="field">
+        <span class="field-label"><span>Verhältnis r</span> <output id="ifs-r-out">0,500</output></span>
+        <input id="ifs-r" type="range" min="50" max="950" value="500">
+      </label>
+      <label class="check"><input id="ifs-norepeat" type="checkbox"> <span>Nicht denselben Eckpunkt zweimal hintereinander</span></label>
+    </section>
+
+  </aside>
+
+  <!-- ================================================== Seitenleiste L-Systeme -->
+  <aside class="sidebar" id="side-lsys" role="tabpanel" aria-labelledby="tab-lsys" hidden>
+
+    <section class="panel">
+      <h2>Zeichnen</h2>
+      <div class="btn-row">
+        <button id="ls-run" class="btn btn-primary btn-wide" type="button">▶ Zeichnen</button>
+        <button id="ls-reroll" class="btn" type="button" title="Neuer Zufall für stochastische Regeln">Neu würfeln</button>
+        <button id="ls-export" class="btn" type="button">PNG exportieren</button>
+      </div>
+      <label class="field">
+        <span class="field-label">Farbgebung</span>
+        <select id="ls-color">
+          <option value="order" selected>Verlauf entlang der Zeichenreihenfolge</option>
+          <option value="depth">Nach Klammertiefe (Stamm → Blätter)</option>
+          <option value="mono">Einfarbig</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Farbschema (Verlauf)</span>
+        <select id="ls-palette">
+          <option value="fire">Feuer</option>
+          <option value="ice" selected>Eis</option>
+          <option value="forest">Wald</option>
+          <option value="rainbow">Regenbogen</option>
+          <option value="mono">Einfarbig</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label"><span>Strichstärke</span> <output id="ls-linewidth-out">1,5 px</output></span>
+        <input id="ls-linewidth" type="range" min="5" max="60" value="15">
+      </label>
+      <label class="check"><input id="ls-width-depth" type="checkbox" checked> <span>Strichstärke nimmt mit Klammertiefe ab</span></label>
+      <label class="check"><input id="ls-auto" type="checkbox" checked> <span>Bei Änderungen automatisch neu zeichnen</span></label>
+    </section>
+
+    <section class="panel">
+      <h2>Vorlage</h2>
+      <label class="field">
+        <span class="field-label">L-System</span>
+        <select id="ls-preset"></select>
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>Grammatik</h2>
+      <label class="field">
+        <span class="field-label">Axiom (Startwort)</span>
+        <input id="ls-axiom" type="text" value="F" spellcheck="false" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="field-label">Regeln (eine je Zeile, z. B. <code>F=F+F-F-F+F</code>)</span>
+        <textarea id="ls-rules" rows="6" spellcheck="false">F=F+F-F-F+F</textarea>
+      </label>
+      <div class="two-col">
+        <label class="field">
+          <span class="field-label">Winkel (°)</span>
+          <input id="ls-angle" type="number" value="90" step="0.5" min="-360" max="360">
+        </label>
+        <label class="field">
+          <span class="field-label">Startrichtung (°)</span>
+          <input id="ls-heading" type="number" value="0" step="1" min="-360" max="360">
+        </label>
+      </div>
+      <label class="field">
+        <span class="field-label"><span>Iterationen</span> <output id="ls-iter-out">4</output></span>
+        <input id="ls-iter" type="range" min="0" max="8" value="4">
+      </label>
+      <p id="ls-estimate" class="note small"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Turtle-Symbole</h2>
+      <table class="symbols">
+        <tr><td><kbd>F</kbd> <kbd>G</kbd></td><td>einen Schritt vorwärts, Strich zeichnen</td></tr>
+        <tr><td><kbd>f</kbd></td><td>einen Schritt vorwärts ohne Strich</td></tr>
+        <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>um den Winkel links / rechts drehen</td></tr>
+        <tr><td><kbd>|</kbd></td><td>um 180° drehen</td></tr>
+        <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Zustand sichern / wiederherstellen (Verzweigung)</td></tr>
+        <tr><td><kbd>X</kbd> <kbd>Y</kbd> …</td><td>reine Grammatik-Symbole, werden nicht gezeichnet</td></tr>
+      </table>
+      <p class="muted small">Mehrere Regeln für dasselbe Symbol ergeben ein stochastisches L-System (zufällige Auswahl je Ersetzung).</p>
+    </section>
+
+  </aside>
+
+  <!-- ================================================================ Bühne -->
+  <section class="stage" id="stage" aria-label="Zeichenfläche">
+    <canvas id="cv-ifs" aria-label="Chaos-Spiel"></canvas>
+    <canvas id="cv-lsys" aria-label="L-System" hidden></canvas>
+    <div class="hud" id="hud-ifs">
+      <span class="chip">Punkte <b id="ifs-hud-points">0</b></span>
+      <span class="chip">Abbildungen <b id="ifs-hud-maps">–</b></span>
+      <span class="chip" id="ifs-hud-status">bereit</span>
+    </div>
+    <div class="hud" id="hud-lsys" hidden>
+      <span class="chip">Zeichenkette <b id="ls-hud-length">0</b></span>
+      <span class="chip">Segmente <b id="ls-hud-segments">0</b></span>
+      <span class="chip">Klammertiefe <b id="ls-hud-depth">0</b></span>
+      <span class="chip" id="ls-hud-time"></span>
+    </div>
+  </section>
+</main>
+
+<!-- ================================================================ Über -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <h2>Über dieses Projekt</h2>
+    <div class="about-cols">
+      <div>
+        <h3>Chaos-Spiel und iterierte Funktionensysteme</h3>
+        <p>Ein <strong>iteriertes Funktionensystem</strong> (IFS) besteht aus wenigen affinen Abbildungen der Ebene,
+          x′ = a·x + b·y + e, y′ = c·x + d·y + f. Jede Abbildung ist eine <em>Kontraktion</em>: Sie zieht Punkte näher zusammen.
+          Startet man mit einem beliebigen Punkt und wendet unendlich oft eine zufällig gewählte Abbildung an, so landet der Punkt
+          nach kurzem Einschwingen auf dem <strong>Attraktor</strong> des Systems – einem Fraktal, das sich aus verkleinerten Kopien
+          seiner selbst zusammensetzt. Dieses Zufallsverfahren heißt <strong>Chaos-Spiel</strong>.</p>
+        <p>Die Zeichenfläche zählt, wie oft jedes Pixel getroffen wird, und färbt es logarithmisch nach dieser Dichte. So werden
+          auch die selten besuchten Randbereiche sichtbar, ohne dass die häufig besuchten ausbrennen.</p>
+      </div>
+      <div>
+        <h3>Lindenmayer-Systeme</h3>
+        <p>Ein <strong>L-System</strong> ist eine Ersetzungsgrammatik: Ausgehend von einem Startwort (Axiom) werden in jedem
+          Schritt <em>alle</em> Symbole gleichzeitig durch ihre Regel ersetzt. Aus <code>F</code> und der Regel
+          <code>F=F+F-F-F+F</code> entsteht so nach wenigen Iterationen eine sehr lange Zeichenkette.</p>
+        <p>Eine <strong>Turtle</strong> liest die Kette als Zeichenanweisung: <code>F</code> geht vorwärts und zeichnet,
+          <code>+</code> und <code>−</code> drehen, <code>[</code> und <code>]</code> sichern und holen die Position
+          (Verzweigungen). Pflanzen, Schneeflocken und raumfüllende Kurven entstehen aus zwei bis drei Regeln.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:28px">Unter der Haube</h3>
+    <ul class="tech">
+      <li>Reines JavaScript ohne Abhängigkeiten; die Logik in <code>js/ifs.js</code> und <code>js/lsystem.js</code> läuft auch in Node und ist mit <code>node:test</code> abgedeckt.</li>
+      <li>Der Zufall kommt aus einem seedbaren <em>mulberry32</em>-Generator – gleicher Seed, gleiches Bild.</li>
+      <li>Das Chaos-Spiel akkumuliert Punkte progressiv in einem <code>Uint32Array</code>-Dichtepuffer und zeichnet daraus ein logarithmisch skaliertes Bild; L-Systeme werden zuerst vermessen und dann passend eingepasst.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer">Gebaut mit reinem JavaScript und HTML5 Canvas – ohne Frameworks, ohne Abhängigkeiten.</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/ifs.js"></script>
+<script src="js/lsystem.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

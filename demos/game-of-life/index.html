@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conway's Game of Life</title>
+  <meta name="description" content="Interactive Conway's Game of Life: draw cells, place classic patterns, change the rules and watch life evolve. Vanilla JavaScript, HTML5 Canvas, no dependencies.">
+  <meta name="theme-color" content="#0b0f17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Crect width='3' height='3' rx='.4' fill='%230b0f17'/%3E%3Cg fill='%234ade80'%3E%3Crect x='1' width='1' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect y='2' width='3' height='1'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Game of Life">
+    <svg class="brand-mark" viewBox="0 0 3 3" aria-hidden="true"><rect x="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect y="2" width="3" height="1"/></svg>
+    <span class="brand-text">Conway's <strong>Game of Life</strong></span>
+  </a>
+  <nav class="topbar-actions">
+    <a class="btn btn-ghost" href="#about" data-i18n="nav.about">About</a>
+    <button id="btn-lang" class="btn btn-ghost" type="button" data-i18n-title="lang.toggle">DE</button>
+    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" data-i18n-title="theme.toggle">☾</button>
+  </nav>
+</header>
+
+<main class="app" id="top">
+  <aside class="sidebar">
+
+    <section class="panel">
+      <h2 data-i18n="sim.title">Simulation</h2>
+      <div class="btn-row">
+        <button id="btn-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false">▶ Play</button>
+        <button id="btn-step" class="btn" type="button" data-i18n="sim.step">Step</button>
+        <button id="btn-clear" class="btn" type="button" data-i18n="sim.clear">Clear</button>
+        <button id="btn-random" class="btn" type="button" data-i18n="sim.random">Random</button>
+      </div>
+      <label class="field">
+        <span class="field-label"><span data-i18n="sim.speed">Speed</span> <output id="speed-out">10 gen/s</output></span>
+        <input id="speed" type="range" min="0" max="100" value="33">
+      </label>
+      <label class="field">
+        <span class="field-label"><span data-i18n="sim.density">Random density</span> <output id="density-out">30 %</output></span>
+        <input id="density" type="range" min="1" max="90" value="30">
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="world.title">World</h2>
+      <label class="field">
+        <span class="field-label" data-i18n="world.size">Grid size</span>
+        <select id="size">
+          <option value="s">120 × 70</option>
+          <option value="m" selected>240 × 140</option>
+          <option value="l">480 × 280</option>
+          <option value="xl">960 × 560</option>
+        </select>
+      </label>
+      <label class="check"><input id="wrap" type="checkbox" checked> <span data-i18n="world.wrap">Wrap around edges (torus)</span></label>
+      <label class="check"><input id="showgrid" type="checkbox" checked> <span data-i18n="world.grid">Show grid lines</span></label>
+      <label class="check"><input id="trails" type="checkbox" checked> <span data-i18n="world.trails">Colour cells by age</span></label>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="rules.title">Rules</h2>
+      <label class="field">
+        <span class="field-label" data-i18n="rules.preset">Preset</span>
+        <select id="rule-preset"></select>
+      </label>
+      <label class="field">
+        <span class="field-label" data-i18n="rules.custom">Rule string</span>
+        <span class="inline">
+          <input id="rule-input" type="text" value="B3/S23" spellcheck="false" autocomplete="off">
+          <button id="btn-rule" class="btn" type="button" data-i18n="rules.apply">Apply</button>
+        </span>
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="patterns.title">Pattern library</h2>
+      <p class="muted small" data-i18n="patterns.hint">Pick a pattern, then click on the canvas to place it.</p>
+      <div id="placing-bar" class="placing-bar" hidden>
+        <strong id="placing-name"></strong>
+        <span class="btn-row compact">
+          <button id="btn-rotate" class="btn btn-sm" type="button" data-i18n="patterns.rotate">Rotate</button>
+          <button id="btn-flip" class="btn btn-sm" type="button" data-i18n="patterns.flip">Flip</button>
+          <button id="btn-place-done" class="btn btn-sm btn-primary" type="button" data-i18n="patterns.done">Done</button>
+        </span>
+      </div>
+      <div id="patterns"></div>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="io.title">Import / Export (RLE)</h2>
+      <textarea id="rle" rows="5" spellcheck="false" data-i18n-placeholder="io.placeholder"></textarea>
+      <div class="btn-row">
+        <button id="btn-import" class="btn" type="button" data-i18n="io.import">Import</button>
+        <button id="btn-export" class="btn" type="button" data-i18n="io.export">Export</button>
+        <button id="btn-copy" class="btn" type="button" data-i18n="io.copy">Copy</button>
+        <button id="btn-download" class="btn" type="button" data-i18n="io.download">Download</button>
+      </div>
+    </section>
+
+  </aside>
+
+  <section class="stage" aria-label="Game of Life canvas">
+    <canvas id="life" tabindex="0"></canvas>
+    <div class="toolbar" role="toolbar">
+      <button id="tool-draw" class="tool active" type="button" data-i18n-title="tool.draw">
+        <svg viewBox="0 0 24 24"><path d="M3 21l3.8-1 11.5-11.5-2.8-2.8L4 17.2 3 21zM14.9 4.3l2.8 2.8 1.6-1.6a1 1 0 000-1.4L18 2.7a1 1 0 00-1.4 0l-1.7 1.6z"/></svg>
+      </button>
+      <button id="tool-erase" class="tool" type="button" data-i18n-title="tool.erase">
+        <svg viewBox="0 0 24 24"><path d="M16.2 3.6l4.2 4.2a2 2 0 010 2.8L12 19H7.6l-4.2-4.2a2 2 0 010-2.8l9.9-9.9a2 2 0 012.9 1.5zM8.4 17h2.8l4.3-4.3-4.2-4.2-5.3 5.3 2.4 3.2zM4 21h16v2H4z"/></svg>
+      </button>
+      <button id="tool-pan" class="tool" type="button" data-i18n-title="tool.pan">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 3h-2v4h4V7l3 3-3 3v-2h-4v4h2l-3 3-3-3h2v-4H7v2l-3-3 3-3v2h4V5H9l3-3z"/></svg>
+      </button>
+      <span class="toolbar-sep"></span>
+      <button id="btn-zoom-in" class="tool" type="button" data-i18n-title="tool.zoomin">
+        <svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 014.7 9.7l5.3 5.3-1.4 1.4-5.3-5.3A6 6 0 1110 4zm0 2a4 4 0 100 8 4 4 0 000-8zm-1 1.5h2V9h1.5v2H11v1.5H9V11H7.5V9H9V7.5z"/></svg>
+      </button>
+      <button id="btn-zoom-out" class="tool" type="button" data-i18n-title="tool.zoomout">
+        <svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 014.7 9.7l5.3 5.3-1.4 1.4-5.3-5.3A6 6 0 1110 4zm0 2a4 4 0 100 8 4 4 0 000-8zM7.5 9h5v2h-5V9z"/></svg>
+      </button>
+      <button id="btn-fit" class="tool" type="button" data-i18n-title="tool.fit">
+        <svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
+      </button>
+    </div>
+    <div class="hud" aria-live="off">
+      <span class="chip"><span class="muted" data-i18n="hud.gen">Gen</span> <b id="hud-gen">0</b></span>
+      <span class="chip"><span class="muted" data-i18n="hud.pop">Cells</span> <b id="hud-pop">0</b></span>
+      <span class="chip"><b id="hud-gps">—</b></span>
+      <span class="chip"><span class="muted" data-i18n="hud.zoom">Zoom</span> <b id="hud-zoom">6.0 px</b></span>
+      <span class="chip"><b id="hud-rule">B3/S23</b></span>
+      <span class="chip chip-hint" id="hud-hint"></span>
+    </div>
+  </section>
+</main>
+
+<section id="about" class="about">
+  <div class="about-inner">
+    <h2 data-i18n="about.title">About the Game of Life</h2>
+    <p data-i18n="about.p1"></p>
+    <ol class="rules">
+      <li data-i18n="about.r1"></li>
+      <li data-i18n="about.r2"></li>
+      <li data-i18n="about.r3"></li>
+      <li data-i18n="about.r4"></li>
+    </ol>
+    <p data-i18n="about.p2"></p>
+
+    <div class="about-cols">
+      <div>
+        <h3 data-i18n="shortcuts.title">Keyboard shortcuts</h3>
+        <table class="shortcuts">
+          <tr><td><kbd>Space</kbd></td><td data-i18n="shortcuts.space"></td></tr>
+          <tr><td><kbd>N</kbd></td><td data-i18n="shortcuts.n"></td></tr>
+          <tr><td><kbd>C</kbd></td><td data-i18n="shortcuts.c"></td></tr>
+          <tr><td><kbd>R</kbd></td><td data-i18n="shortcuts.r"></td></tr>
+          <tr><td><kbd>G</kbd></td><td data-i18n="shortcuts.g"></td></tr>
+          <tr><td><kbd>F</kbd></td><td data-i18n="shortcuts.f"></td></tr>
+          <tr><td><kbd>D</kbd> <kbd>E</kbd> <kbd>H</kbd></td><td data-i18n="shortcuts.tools"></td></tr>
+          <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td data-i18n="shortcuts.zoom"></td></tr>
+          <tr><td><kbd>X</kbd> <kbd>V</kbd></td><td data-i18n="shortcuts.xv"></td></tr>
+          <tr><td><kbd>Esc</kbd></td><td data-i18n="shortcuts.esc"></td></tr>
+        </table>
+      </div>
+      <div>
+        <h3 data-i18n="tech.title">Under the hood</h3>
+        <ul class="tech">
+          <li data-i18n="tech.1"></li>
+          <li data-i18n="tech.2"></li>
+          <li data-i18n="tech.3"></li>
+          <li data-i18n="tech.4"></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span data-i18n="footer.text">Built with vanilla JavaScript and HTML5 Canvas – no frameworks, no dependencies.</span>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/life.js"></script>
+<script src="js/patterns.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voronoi und Delaunay</title>
+  <meta name="description" content="Interaktive Voronoi-Diagramme und Delaunay-Triangulierungen mit Lloyd-Relaxation. Reines JavaScript, HTML5 Canvas, keine Abhängigkeiten.">
+  <meta name="theme-color" content="#0b0f17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230b0f17'/%3E%3Cg fill='%234ade80'%3E%3Cpath d='M3 3h8l3 7-4 5H3z'/%3E%3Cpath d='M13 3h8v8l-6 1-3-2z' opacity='.7'/%3E%3Cpath d='M11 15l4-4 6 1v9H3v-5l7-1z' opacity='.45'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Voronoi und Delaunay">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2 2h9l3 8-4 5H2z"/>
+      <path d="M13 2h9v9l-6 1-3-2z" opacity=".7"/>
+      <path d="M11 15l4-4 7 1v10H2v-6l7-1z" opacity=".45"/>
+    </svg>
+    <span class="brand-text">Voronoi <strong>&amp; Delaunay</strong></span>
+  </a>
+  <nav class="topbar-actions">
+    <a class="btn btn-ghost" href="#about">Über</a>
+    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Helles / dunkles Design umschalten">☾</button>
+  </nav>
+</header>
+
+<main class="app" id="top">
+  <aside class="sidebar">
+
+    <section class="panel">
+      <h2>Lloyd-Relaxation</h2>
+      <div class="btn-row">
+        <button id="btn-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false">▶ Start</button>
+        <button id="btn-step" class="btn" type="button" title="Ein Lloyd-Schritt (N)">Schritt</button>
+        <button id="btn-reset" class="btn" type="button" title="Ausgangspunkte aus dem Seed neu erzeugen">Zurücksetzen</button>
+      </div>
+      <label class="field">
+        <span class="field-label"><span>Geschwindigkeit</span> <output id="speed-out">10 Schritte/s</output></span>
+        <input id="speed" type="range" min="1" max="60" value="10">
+      </label>
+      <p class="muted small">Jeder Schritt verschiebt alle Punkte in den Schwerpunkt ihrer Zelle. Die Gesamtbewegung sinkt, bis eine zentroidale Voronoi-Zerlegung erreicht ist.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Punkte</h2>
+      <label class="field">
+        <span class="field-label">Verteilung</span>
+        <select id="dist">
+          <option value="uniform">Zufällig gleichverteilt</option>
+          <option value="grid">Gitter mit Jitter</option>
+          <option value="gaussian">Gauß-Cluster</option>
+          <option value="poisson">Poisson-Disk (Dart-Throwing)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label"><span>Anzahl</span> <output id="count-out">200</output></span>
+        <input id="count" type="range" min="0" max="1000" value="500">
+      </label>
+      <label class="field">
+        <span class="field-label">Seed</span>
+        <span class="inline">
+          <input id="seed" type="text" inputmode="numeric" value="1234" spellcheck="false" autocomplete="off">
+          <button id="btn-random" class="btn" type="button" title="Neuen Seed würfeln und Punkte neu erzeugen (R)">🎲 Neu würfeln</button>
+        </span>
+      </label>
+      <div class="btn-row">
+        <button id="btn-clear" class="btn" type="button" title="Alle Punkte entfernen (C)">Leeren</button>
+      </div>
+      <p class="muted small">Klick fügt einen Punkt hinzu, Ziehen verschiebt ihn, Rechtsklick entfernt ihn – die Triangulierung folgt live.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Darstellung</h2>
+      <label class="check"><input id="show-voronoi" type="checkbox" checked> <span>Voronoi-Kanten</span> <kbd>V</kbd></label>
+      <label class="check"><input id="show-fill" type="checkbox" checked> <span>Zellen füllen</span></label>
+      <label class="field sub">
+        <span class="field-label">Färbung</span>
+        <select id="colour">
+          <option value="area">nach Fläche</option>
+          <option value="index">nach Index (Farbton)</option>
+          <option value="neighbours">nach Anzahl der Nachbarn</option>
+        </select>
+      </label>
+      <label class="check"><input id="show-delaunay" type="checkbox"> <span>Delaunay-Dreiecke</span> <kbd>T</kbd></label>
+      <label class="check" id="circles-label"><input id="show-circles" type="checkbox"> <span>Umkreise</span> <kbd>D</kbd></label>
+      <p class="muted small sub" id="circles-note" hidden>Umkreise werden nur bis 200 Punkte gezeichnet.</p>
+      <label class="check"><input id="show-sites" type="checkbox" checked> <span>Punkte</span></label>
+      <label class="check"><input id="show-centroids" type="checkbox"> <span>Zell-Schwerpunkte</span></label>
+    </section>
+
+    <section class="panel">
+      <h2>Export</h2>
+      <div class="btn-row">
+        <button id="btn-svg" class="btn btn-wide" type="button">SVG herunterladen</button>
+      </div>
+      <p class="muted small">Exportiert Zellen, Kanten, Dreiecke und Punkte so, wie sie gerade angezeigt werden.</p>
+    </section>
+
+  </aside>
+
+  <section class="stage" aria-label="Zeichenfläche">
+    <canvas id="view" tabindex="0"></canvas>
+    <div class="hud" aria-live="off">
+      <span class="chip"><span class="muted">Punkte</span> <b id="hud-n">0</b></span>
+      <span class="chip"><span class="muted">Dreiecke</span> <b id="hud-tris">0</b></span>
+      <span class="chip"><span class="muted">Lloyd-Schritt</span> <b id="hud-step">0</b></span>
+      <span class="chip"><span class="muted">Bewegung</span> <b id="hud-move">—</b></span>
+      <span class="chip chip-hint" id="hud-hint">Klick: Punkt hinzufügen · Ziehen: verschieben · Rechtsklick: entfernen</span>
+    </div>
+  </section>
+</main>
+
+<section id="about" class="about">
+  <div class="about-inner">
+    <h2>Über Voronoi und Delaunay</h2>
+    <p>Ein <strong>Voronoi-Diagramm</strong> zerlegt die Ebene in Zellen: Jede Zelle enthält genau die Orte, die ihrem Punkt („Site") näher liegen als jedem anderen. Die <strong>Delaunay-Triangulierung</strong> verbindet genau die Punkte, deren Zellen sich eine Kante teilen. Beide Strukturen sind <em>dual</em> zueinander: Jeder Eckpunkt des Voronoi-Diagramms ist der Umkreismittelpunkt eines Delaunay-Dreiecks, und jede Voronoi-Kante steht senkrecht auf einer Delaunay-Kante.</p>
+    <p>Die Delaunay-Triangulierung ist durch die <strong>Leerer-Umkreis-Eigenschaft</strong> charakterisiert: Der Umkreis eines jeden Dreiecks enthält keinen weiteren Punkt der Menge. Schalte die Umkreise ein (<kbd>D</kbd>), um das bei kleinen Punktmengen zu prüfen. Von allen Triangulierungen maximiert sie den kleinsten Innenwinkel – die Dreiecke sind also so „gutmütig" wie möglich.</p>
+    <p>Die <strong>Lloyd-Relaxation</strong> verschiebt jeden Punkt in den Flächenschwerpunkt seiner Voronoi-Zelle und wiederholt das. Die Zellen werden dabei gleichmäßiger und nähern sich einer <em>zentroidalen Voronoi-Zerlegung</em> (CVT) an, in der jeder Punkt mit dem Schwerpunkt seiner Zelle zusammenfällt – ein bienenwabenähnliches Muster. Die Anzeige „Bewegung" summiert die zurückgelegten Strecken eines Schritts; sie nimmt mit jedem Schritt ab.</p>
+
+    <div class="about-cols">
+      <div>
+        <h3>Tastaturkürzel</h3>
+        <table class="shortcuts">
+          <tr><td><kbd>Space</kbd></td><td>Lloyd-Relaxation starten / pausieren</td></tr>
+          <tr><td><kbd>N</kbd></td><td>Ein Lloyd-Schritt</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Neue Zufallspunkte (neuer Seed)</td></tr>
+          <tr><td><kbd>C</kbd></td><td>Alle Punkte entfernen</td></tr>
+          <tr><td><kbd>T</kbd></td><td>Delaunay-Dreiecke ein/aus</td></tr>
+          <tr><td><kbd>V</kbd></td><td>Voronoi-Kanten ein/aus</td></tr>
+          <tr><td><kbd>D</kbd></td><td>Umkreise ein/aus</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Unter der Haube</h3>
+        <ul class="tech">
+          <li>Delaunay nach <strong>Bowyer-Watson</strong>: Punkte werden nacheinander in ein Super-Dreieck eingefügt; alle Dreiecke, deren Umkreis den neuen Punkt enthält, werden entfernt und die entstandene Höhle sternförmig neu trianguliert.</li>
+          <li>Das Voronoi-Diagramm entsteht als Dual: Für jeden Punkt werden die Umkreismittelpunkte seiner Dreiecke nach Winkel sortiert, Randzellen erhalten weit entfernte Hilfspunkte und werden per <strong>Sutherland–Hodgman</strong> an der Zeichenfläche geclippt.</li>
+          <li>Der Zufall ist mit <span class="formula">mulberry32</span> geseedet – gleicher Seed, gleiches Bild.</li>
+          <li>Die Geometrie liegt in <span class="formula">js/geometry.js</span>, läuft ohne DOM auch in Node und ist mit <span class="formula">node:test</span> abgedeckt.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  Gebaut mit reinem JavaScript und HTML5 Canvas – ohne Frameworks, ohne Abhängigkeiten.
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/geometry.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

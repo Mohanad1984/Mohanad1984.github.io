@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doppelpendel &amp; N-Körper</title>
+  <meta name="description" content="Interaktive Physik im Browser: chaotisches Doppelpendel mit Euler, RK4 und symplektischem Euler samt Energie-Diagramm, sowie N-Körper-Gravitation mit Leapfrog und Barnes-Hut-Quadtree. Reines JavaScript, HTML5 Canvas, keine Abhängigkeiten.">
+  <meta name="theme-color" content="#0b0f17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b0f17'/%3E%3Cpath d='M16 4v9l7 7' fill='none' stroke='%2322d3ee' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='13' r='3.2' fill='%2322d3ee'/%3E%3Ccircle cx='23' cy='20' r='4' fill='%23fbbf24'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Doppelpendel und N-Körper">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v9l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="13" r="3.2" fill="currentColor"/><circle cx="23" cy="20" r="4" fill="currentColor"/></svg>
+    <span class="brand-text"><strong>Doppelpendel</strong> &amp; N-Körper</span>
+  </a>
+  <nav class="tabs" role="tablist" aria-label="Bereiche">
+    <button id="tab-pend" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="side-pend">Doppelpendel <kbd>1</kbd></button>
+    <button id="tab-nbody" class="tab" type="button" role="tab" aria-selected="false" aria-controls="side-nbody">N-Körper <kbd>2</kbd></button>
+  </nav>
+  <nav class="topbar-actions">
+    <a class="btn btn-ghost" href="#about">Über</a>
+    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Helles / dunkles Design umschalten">☾</button>
+  </nav>
+</header>
+
+<main class="app" id="top">
+
+  <!-- ================================================== Seitenleiste Doppelpendel -->
+  <aside class="sidebar" id="side-pend" role="tabpanel" aria-labelledby="tab-pend">
+
+    <section class="panel">
+      <h2>Simulation</h2>
+      <div class="btn-row">
+        <button id="btn-p-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false">▶ Start</button>
+        <button id="btn-p-step" class="btn" type="button" title="Einzelschritt (N)">Schritt</button>
+        <button id="btn-p-reset" class="btn" type="button" title="Zurücksetzen (R)">Zurücksetzen</button>
+      </div>
+      <label class="field">
+        <span class="field-label">Integrator</span>
+        <select id="p-method">
+          <option value="euler">Explizites Euler (1. Ordnung)</option>
+          <option value="rk4" selected>RK4 (4. Ordnung)</option>
+          <option value="symplectic">Semi-implizit (Symplektisches Euler)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label"><span>Zeitschritt dt</span> <output id="p-dt-out">0,005 s</output></span>
+        <input id="p-dt" type="range" min="0" max="100" value="50">
+      </label>
+      <label class="field">
+        <span class="field-label"><span>Teilschritte pro Bild</span> <output id="p-sub-out">4</output></span>
+        <input id="p-sub" type="range" min="1" max="50" value="4">
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>Parameter</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span class="field-label"><span>Masse m₁</span> <output id="p-m1-out">1,0</output></span>
+          <input id="p-m1" type="range" min="0.1" max="5" step="0.1" value="1">
+        </label>
+        <label class="field">
+          <span class="field-label"><span>Masse m₂</span> <output id="p-m2-out">1,0</output></span>
+          <input id="p-m2" type="range" min="0.1" max="5" step="0.1" value="1">
+        </label>
+        <label class="field">
+          <span class="field-label"><span>Länge l₁</span> <output id="p-l1-out">1,00</output></span>
+          <input id="p-l1" type="range" min="0.3" max="2" step="0.05" value="1">
+        </label>
+        <label class="field">
+          <span class="field-label"><span>Länge l₂</span> <output id="p-l2-out">1,00</output></span>
+          <input id="p-l2" type="range" min="0.3" max="2" step="0.05" value="1">
+        </label>
+        <label class="field">
+          <span class="field-label"><span>Winkel θ₁</span> <output id="p-th1-out">90°</output></span>
+          <input id="p-th1" type="range" min="-180" max="180" step="1" value="90">
+        </label>
+        <label class="field">
+          <span class="field-label"><span>Winkel θ₂</span> <output id="p-th2-out">90°</output></span>
+          <input id="p-th2" type="range" min="-180" max="180" step="1" value="90">
+        </label>
+      </div>
+      <label class="field">
+        <span class="field-label"><span>Gravitation g</span> <output id="p-g-out">9,81 m/s²</output></span>
+        <input id="p-g" type="range" min="1" max="25" step="0.01" value="9.81">
+      </label>
+      <p class="muted small">Im Pausenzustand lassen sich die Kugeln direkt auf der Fläche ziehen.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Voreinstellungen</h2>
+      <div id="p-presets" class="preset-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Darstellung</h2>
+      <label class="check"><input id="p-trail" type="checkbox" checked> <span>Spur der zweiten Kugel (T)</span></label>
+      <label class="field">
+        <span class="field-label"><span>Spurlänge</span> <output id="p-trail-len-out">600</output></span>
+        <input id="p-trail-len" type="range" min="50" max="3000" step="50" value="600">
+      </label>
+      <label class="check"><input id="p-energy" type="checkbox" checked> <span>Energie-Diagramm anzeigen</span></label>
+    </section>
+
+    <section class="panel">
+      <h2>Chaos-Demo</h2>
+      <label class="check"><input id="p-chaos" type="checkbox"> <span>Mehrere Pendel mit Δθ₁ = 10⁻⁶ rad</span></label>
+      <label class="field">
+        <span class="field-label"><span>Anzahl Pendel</span> <output id="p-chaos-n-out">20</output></span>
+        <input id="p-chaos-n" type="range" min="2" max="50" step="1" value="20">
+      </label>
+      <div id="p-chaos-result" class="result" hidden></div>
+      <p class="muted small">Die Pendel starten praktisch identisch. Beobachte, wann sich ihre Bahnen um mehr als 0,1 rad unterscheiden – das ist die sensitive Abhängigkeit von den Anfangsbedingungen.</p>
+    </section>
+
+  </aside>
+
+  <!-- ================================================== Seitenleiste N-Körper -->
+  <aside class="sidebar" id="side-nbody" role="tabpanel" aria-labelledby="tab-nbody" hidden>
+
+    <section class="panel">
+      <h2>Simulation</h2>
+      <div class="btn-row">
+        <button id="btn-n-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false">▶ Start</button>
+        <button id="btn-n-step" class="btn" type="button" title="Einzelschritt (N)">Schritt</button>
+        <button id="btn-n-reset" class="btn" type="button" title="Zurücksetzen (R)">Zurücksetzen</button>
+        <button id="btn-n-clear" class="btn" type="button">Leeren</button>
+      </div>
+      <label class="field">
+        <span class="field-label">Integrator</span>
+        <select id="n-integ">
+          <option value="euler">Explizites Euler (1. Ordnung)</option>
+          <option value="leapfrog" selected>Velocity-Verlet / Leapfrog (2. Ordnung)</option>
+          <option value="rk4">RK4 (4. Ordnung)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label"><span>Zeitschritt dt</span> <output id="n-dt-out">0,005</output></span>
+        <input id="n-dt" type="range" min="0" max="100" value="50">
+      </label>
+      <label class="field">
+        <span class="field-label"><span>Teilschritte pro Bild</span> <output id="n-sub-out">2</output></span>
+        <input id="n-sub" type="range" min="1" max="20" value="2">
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>Szenario</h2>
+      <label class="field">
+        <span class="field-label">Voreinstellung</span>
+        <select id="n-preset"></select>
+      </label>
+      <label class="field" id="n-count-field">
+        <span class="field-label"><span id="n-count-label">Körperanzahl</span> <output id="n-count-out">800</output></span>
+        <input id="n-count" type="range" min="100" max="2000" step="10" value="800">
+      </label>
+      <div class="grid-2">
+        <label class="field">
+          <span class="field-label">Seed</span>
+          <input id="n-seed" type="number" min="0" max="999999" step="1" value="1">
+        </label>
+        <label class="field">
+          <span class="field-label">&nbsp;</span>
+          <button id="btn-n-generate" class="btn" type="button">Neu erzeugen</button>
+        </label>
+      </div>
+      <label class="field">
+        <span class="field-label"><span>Masse neuer Körper</span> <output id="n-newmass-out">0,01</output></span>
+        <input id="n-newmass" type="range" min="0" max="100" value="50">
+      </label>
+      <p class="muted small">Werkzeug „Hinzufügen“: Klicken und ziehen setzt einen Körper, der Ziehvektor ist seine Geschwindigkeit.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Kraftberechnung</h2>
+      <div class="radio-row" role="radiogroup" aria-label="Kraftberechnung">
+        <label class="check"><input type="radio" name="n-force" value="brute" checked> <span>Brute Force O(n²)</span></label>
+        <label class="check"><input type="radio" name="n-force" value="barneshut"> <span>Barnes-Hut O(n log n)</span></label>
+      </div>
+      <label class="field" id="n-theta-field">
+        <span class="field-label"><span>Öffnungswinkel θ</span> <output id="n-theta-out">0,50</output></span>
+        <input id="n-theta" type="range" min="0.3" max="1.5" step="0.05" value="0.5">
+      </label>
+      <label class="check" id="n-tree-label"><input id="n-tree" type="checkbox"> <span>Barnes-Hut-Baum zeichnen</span></label>
+      <label class="field">
+        <span class="field-label"><span>Softening ε</span> <output id="n-eps-out">0,010</output></span>
+        <input id="n-eps" type="range" min="0" max="100" value="50">
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>Darstellung</h2>
+      <label class="check"><input id="n-trails" type="checkbox"> <span>Spuren (T)</span></label>
+      <label class="field">
+        <span class="field-label">Farbe nach</span>
+        <select id="n-color">
+          <option value="speed" selected>Geschwindigkeit (blau → rot)</option>
+          <option value="mass">Masse (hell → orange)</option>
+        </select>
+      </label>
+      <label class="check"><input id="n-follow" type="checkbox"> <span>Kamera folgt dem Schwerpunkt</span></label>
+      <p class="muted small">Mausrad zoomt, Rechtsziehen oder das Werkzeug „Bewegen“ verschiebt die Ansicht.</p>
+    </section>
+
+  </aside>
+
+  <!-- ================================================== Zeichenfläche -->
+  <section class="stage" aria-label="Simulationsfläche">
+    <canvas id="cv-pend" tabindex="0" data-tool="drag"></canvas>
+    <canvas id="cv-nbody" tabindex="0" data-tool="add" hidden></canvas>
+
+    <div class="toolbar" id="tools-nbody" role="toolbar" hidden>
+      <button id="tool-add" class="tool active" type="button" title="Körper hinzufügen (ziehen = Geschwindigkeit)" aria-label="Körper hinzufügen">
+        <svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+      </button>
+      <button id="tool-pan" class="tool" type="button" title="Bewegen (Ansicht verschieben)" aria-label="Bewegen">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 3h-2v4h4V7l3 3-3 3v-2h-4v4h2l-3 3-3-3h2v-4H7v2l-3-3 3-3v2h4V5H9l3-3z"/></svg>
+      </button>
+      <span class="toolbar-sep"></span>
+      <button id="btn-zoom-in" class="tool" type="button" title="Vergrößern" aria-label="Vergrößern">
+        <svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 014.7 9.7l5.3 5.3-1.4 1.4-5.3-5.3A6 6 0 1110 4zm0 2a4 4 0 100 8 4 4 0 000-8zm-1 1.5h2V9h1.5v2H11v1.5H9V11H7.5V9H9V7.5z"/></svg>
+      </button>
+      <button id="btn-zoom-out" class="tool" type="button" title="Verkleinern" aria-label="Verkleinern">
+        <svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 014.7 9.7l5.3 5.3-1.4 1.4-5.3-5.3A6 6 0 1110 4zm0 2a4 4 0 100 8 4 4 0 000-8zM7.5 9h5v2h-5V9z"/></svg>
+      </button>
+      <button id="btn-fit" class="tool" type="button" title="Alle Körper einpassen" aria-label="Einpassen">
+        <svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
+      </button>
+    </div>
+
+    <div class="energy-box" id="energy-box" aria-label="Energie-Diagramm">
+      <div class="energy-title"><span>Energie ΔE/E₀ · <span id="e-method">RK4</span></span><b id="e-drift">0</b></div>
+      <canvas id="cv-energy"></canvas>
+    </div>
+
+    <div class="hud" id="hud-pend" aria-live="off">
+      <span class="chip"><span class="muted">t</span> <b id="hud-p-t">0,00 s</b></span>
+      <span class="chip"><span class="muted">E</span> <b id="hud-p-e">—</b></span>
+      <span class="chip"><span class="muted">ΔE/E₀</span> <b id="hud-p-drift">0</b></span>
+      <span class="chip"><b id="hud-p-sps">—</b></span>
+      <span class="chip chip-hint" id="hud-p-hint">Pausiert · Kugeln mit der Maus ziehen</span>
+    </div>
+
+    <div class="hud" id="hud-nbody" aria-live="off" hidden>
+      <span class="chip"><span class="muted">Körper</span> <b id="hud-n-n">0</b></span>
+      <span class="chip"><span class="muted">t</span> <b id="hud-n-t">0,00</b></span>
+      <span class="chip"><span class="muted">ms/Schritt</span> <b id="hud-n-ms">—</b></span>
+      <span class="chip"><span class="muted">Kraftauswertungen</span> <b id="hud-n-ev">—</b></span>
+      <span class="chip"><span class="muted">E</span> <b id="hud-n-e">—</b></span>
+      <span class="chip"><span class="muted">ΔE/E₀</span> <b id="hud-n-drift">0</b></span>
+      <span class="chip"><span class="muted">|p|</span> <b id="hud-n-p">0</b></span>
+      <span class="chip"><span class="muted">Zoom</span> <b id="hud-n-zoom">—</b></span>
+      <span class="chip chip-hint" id="hud-n-hint">Ziehen fügt einen Körper hinzu · Mausrad zoomt · Rechtsziehen verschiebt</span>
+    </div>
+  </section>
+</main>
+
+<section id="about" class="about">
+  <div class="about-inner">
+    <h2>Über die Simulationen</h2>
+    <p>Zwei klassische Probleme der Mechanik, die sich nicht geschlossen lösen lassen und deshalb numerisch integriert werden müssen. Beide Bereiche zeigen live, wie stark die Wahl des Integrators die Ergebnisse beeinflusst.</p>
+    <h3>Doppelpendel</h3>
+    <p>Ein Pendel hängt an einem zweiten. Mit den Winkeln θ₁, θ₂ (von der Senkrechten) und den Winkelgeschwindigkeiten ω₁, ω₂ lauten die Bewegungsgleichungen in Lagrange-Form (Δ = θ₁ − θ₂):</p>
+    <pre class="formula">ω̇₁ = [ −g(2m₁+m₂) sin θ₁ − m₂ g sin(θ₁−2θ₂) − 2 sin Δ · m₂ (ω₂² l₂ + ω₁² l₁ cos Δ) ] / [ l₁ (2m₁ + m₂ − m₂ cos 2Δ) ]
+ω̇₂ = [ 2 sin Δ · (ω₁² l₁ (m₁+m₂) + g (m₁+m₂) cos θ₁ + ω₂² l₂ m₂ cos Δ) ] / [ l₂ (2m₁ + m₂ − m₂ cos 2Δ) ]</pre>
+    <p>Das System ist chaotisch: winzige Unterschiede in den Anfangsbedingungen wachsen exponentiell. Das Energie-Diagramm zeigt, wie explizites Euler Energie erzeugt, RK4 sehr genau bleibt und das symplektische Euler-Verfahren zwar ungenau, aber langzeitstabil mit beschränktem Fehler schwingt.</p>
+    <h3>N-Körper-Gravitation</h3>
+    <p>Jeder Körper zieht jeden anderen an: <code>a_i = Σ G m_j (r_j − r_i) / (|r_j − r_i|² + ε²)^{3/2}</code>. Das Softening ε verhindert Singularitäten bei nahen Begegnungen. Brute Force kostet O(n²) Auswertungen; Barnes-Hut sortiert die Körper in einen Quadtree und fasst weit entfernte Gruppen zu ihrer Schwerpunktmasse zusammen, wenn <code>s / d &lt; θ</code> (Zellgröße s, Abstand d). Der HUD zeigt Rechenzeit und Auswertungen je Schritt, damit der Unterschied sichtbar wird.</p>
+
+    <div class="about-cols">
+      <div>
+        <h3>Tastaturkürzel</h3>
+        <table class="shortcuts">
+          <tr><td><kbd>Space</kbd></td><td>Start / Pause</td></tr>
+          <tr><td><kbd>N</kbd></td><td>Einzelschritt</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Zurücksetzen</td></tr>
+          <tr><td><kbd>T</kbd></td><td>Spuren ein/aus</td></tr>
+          <tr><td><kbd>1</kbd> <kbd>2</kbd></td><td>Doppelpendel / N-Körper</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Unter der Haube</h3>
+        <ul class="tech">
+          <li><code>js/integrators.js</code> – generische Verfahren: Euler, RK4, symplektisches Euler, Velocity-Verlet.</li>
+          <li><code>js/pendulum.js</code> – Bewegungsgleichungen, Energie und Voreinstellungen des Doppelpendels.</li>
+          <li><code>js/nbody.js</code> – Kräfte (Brute Force, Barnes-Hut-Quadtree), Leapfrog/RK4, Energie, Impuls, Szenarien.</li>
+          <li>Alle Engines laufen ohne DOM auch in Node und sind mit <code>node:test</code> abgedeckt.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">Gebaut mit reinem JavaScript und HTML5 Canvas – ohne Frameworks, ohne Abhängigkeiten.</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/integrators.js"></script>
+<script src="js/pendulum.js"></script>
+<script src="js/nbody.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

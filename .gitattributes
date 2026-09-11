@@ -192,3 +192,9 @@ Procfile    text
 ## EXECUTABLES
 *.exe binary
 *.pyc binary
+
+## GEBÜNDELTE DEMOS (tools/sync-demos.js)
+## Blazor-Publish-Ausgabe nie normalisieren oder diffen (fingerprinted, generiert)
+demos/wave-function-collapse/_framework/** binary
+*.wasm binary
+*.dat  binary

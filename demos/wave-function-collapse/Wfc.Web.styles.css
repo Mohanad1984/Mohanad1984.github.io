@@ -1,0 +1,223 @@
+/* /Components/TileGlyph.razor.rz.scp.css */
+.pipe[b-20t8qb2sb2] {
+    fill: none;
+    stroke: #38bdf8;
+    stroke-width: 2.4;
+    stroke-linecap: butt;
+}
+
+.bus[b-20t8qb2sb2] {
+    fill: none;
+    stroke: #fb923c;
+    stroke-width: 3.6;
+    stroke-linecap: butt;
+}
+
+.cap[b-20t8qb2sb2] {
+    fill: #38bdf8;
+}
+
+.chip[b-20t8qb2sb2] {
+    fill: #fde68a;
+}
+/* /Pages/Home.razor.rz.scp.css */
+.wfc-layout[b-e5mxcyf6j0] {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    min-height: 100vh;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+.wfc-controls[b-e5mxcyf6j0] {
+    padding: 1.25rem;
+    background: #111c33;
+    border-right: 1px solid #1e293b;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+h1[b-e5mxcyf6j0] {
+    font-size: 1.25rem;
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+
+h2[b-e5mxcyf6j0] {
+    font-size: 0.85rem;
+    margin: 0 0 0.4rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.lead[b-e5mxcyf6j0], .hint[b-e5mxcyf6j0] {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+.field[b-e5mxcyf6j0] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.field label[b-e5mxcyf6j0] {
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.field-row[b-e5mxcyf6j0] {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+
+.field-row .field[b-e5mxcyf6j0] {
+    flex: 1;
+}
+
+.field-row .grow[b-e5mxcyf6j0] {
+    flex: 1;
+}
+
+input[type="number"][b-e5mxcyf6j0], select[b-e5mxcyf6j0] {
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.9rem;
+}
+
+input[type="range"][b-e5mxcyf6j0] {
+    accent-color: #3b82f6;
+}
+
+.actions[b-e5mxcyf6j0] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+button[b-e5mxcyf6j0] {
+    border-radius: 6px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: 1px solid #334155;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+button:disabled[b-e5mxcyf6j0] {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.btn-primary[b-e5mxcyf6j0] {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
+    font-weight: 600;
+}
+
+.btn-tool[b-e5mxcyf6j0] {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.check[b-e5mxcyf6j0] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: #cbd5e1;
+}
+
+.stats[b-e5mxcyf6j0] {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.2rem 0.75rem;
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.stats dt[b-e5mxcyf6j0] {
+    color: #94a3b8;
+}
+
+.stats dd[b-e5mxcyf6j0] {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.status-solved[b-e5mxcyf6j0] { color: #4ade80; }
+.status-contradiction[b-e5mxcyf6j0] { color: #f87171; }
+
+.option-grid[b-e5mxcyf6j0] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.option[b-e5mxcyf6j0] {
+    padding: 2px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    border-radius: 4px;
+    line-height: 0;
+}
+
+.option svg[b-e5mxcyf6j0] {
+    display: block;
+}
+
+button.option:hover[b-e5mxcyf6j0] {
+    border-color: #3b82f6;
+}
+
+.wfc-canvas[b-e5mxcyf6j0] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.grid[b-e5mxcyf6j0] {
+    width: 100%;
+    max-height: calc(100vh - 3rem);
+    background: #1e293b;
+    border-radius: 8px;
+    shape-rendering: crispEdges;
+}
+
+.cell[b-e5mxcyf6j0] {
+    cursor: pointer;
+}
+
+
+.last[b-e5mxcyf6j0] {
+    fill: none;
+    stroke: #facc15;
+    stroke-width: 0.8;
+}
+
+.selected[b-e5mxcyf6j0] {
+    fill: none;
+    stroke: #3b82f6;
+    stroke-width: 0.8;
+}
+
+@media (max-width: 900px) {
+    .wfc-layout[b-e5mxcyf6j0] {
+        grid-template-columns: 1fr;
+    }
+    .wfc-controls[b-e5mxcyf6j0] {
+        border-right: none;
+        border-bottom: 1px solid #1e293b;
+    }
+}

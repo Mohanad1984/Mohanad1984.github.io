@@ -1,5 +1,9 @@
-{
-  "_hinweis": "Texte der Startseite in drei Sprachen. Wird von js/site.js beim Laden eingesetzt; das HTML enthält denselben Text als Fallback (bei Änderungen bitte beides pflegen, siehe docs/inhalte-pflegen.md). Platzhalter '20xx' in timeline bitte durch echte Jahre ersetzen.",
+/* content/site.js – Texte der Startseite (de/en/ar). Struktur siehe docs/inhalte-pflegen.md.
+ * Wird per <script src="content/site.js"> vor js/site.js geladen und funktioniert damit auch beim
+ * Öffnen per Doppelklick (file://). Bitte JSON-Stil beibehalten: doppelte Anführungszeichen, kein
+ * abschließendes Komma – tools/check-links.js prüft den Inhalt als JSON. */
+window.PORTFOLIO_SITE = {
+  "_hinweis": "Texte der Startseite in drei Sprachen. Wird von js/site.js beim Laden eingesetzt; das HTML enthält denselben Text als Fallback (bei Änderungen bitte beides pflegen, siehe docs/inhalte-pflegen.md). Platzhalter 20xx in timeline bitte durch echte Jahre ersetzen. Die Datei ist bewusst JSON-formatiert (nur der Kopf window.PORTFOLIO_SITE = und das Semikolon am Ende sind JavaScript), damit sie per <script> auch von file:// lädt; npm test prüft sie als JSON.",
   "de": {
     "hero": {
       "role": "Fullstack-Entwickler · .NET & Angular · Mathematiker",
@@ -99,4 +103,4 @@
       { "label": "Xing", "href": "https://www.xing.com/profile/Mohanad_Altahhan" }
     ]
   }
-}
+};

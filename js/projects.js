@@ -1,6 +1,10 @@
-/* projects.js – rendert die Projekte-Seite aus content/projects.json.
- * Sprache = <html lang>; Filter-Chips nach Kategorie; Status-Badge je Karte.
- * Reihenfolge der Karten = Reihenfolge in der JSON (Projekte mit highlight:true zuerst). */
+/* projects.js – rendert die Projekte-Galerie aus content/projects.js (window.PORTFOLIO_PROJECTS).
+ * Die Datendatei wird davor per <script> geladen – kein fetch(), funktioniert auch per file://.
+ * Sprache = <html lang>; Filter-Chips nach Kategorie (auch per ?filter=…); Status-Badge je Karte.
+ * Jede Karte: Vorschaubild (16:10, lazy), Titel, Zusammenfassung, Tags, Badge und die Hauptaktion
+ * „Öffnen ↗“ – gebündelte Demos (Feld demo) und externe Produkte (links.demo) öffnen in neuem Tab;
+ * die ganze Karte ist klickbar. Ohne Link: Platzhalter-Kachel mit Initialen, kein Button.
+ * Reihenfolge der Karten = Reihenfolge in der Datei (Projekte mit highlight:true zuerst). */
 (function () {
   'use strict';
 
@@ -9,18 +13,18 @@
   var rtl = root.dir === 'rtl';
   var grid = document.getElementById('projects-grid');
   var filters = document.getElementById('project-filters');
-  if (!grid || typeof fetch !== 'function') return;
+  if (!grid) return;
 
   var UI = {
     de: { all: 'Alle', produkt: 'Produkte', 'mathe-demo': 'Mathe-Demos', lernprojekt: 'Lernprojekte',
           status: { live: 'Live', lokal: 'Lokal', privat: 'Nicht öffentlich', 'in-arbeit': 'In Arbeit' },
-          demo: 'Demo ansehen', repo: 'Code auf GitHub', soon: 'Demo folgt', empty: 'Keine Projekte in dieser Kategorie.', error: 'Die Projektliste konnte nicht geladen werden.' },
+          open: 'Öffnen ↗', repo: 'Code auf GitHub', preview: 'Vorschau: ', empty: 'Keine Projekte in dieser Kategorie.', error: 'Die Projektliste konnte nicht geladen werden (content/projects.js fehlt oder ist fehlerhaft).' },
     en: { all: 'All', produkt: 'Products', 'mathe-demo': 'Maths demos', lernprojekt: 'Learning projects',
           status: { live: 'Live', lokal: 'Local', privat: 'Private', 'in-arbeit': 'In progress' },
-          demo: 'View demo', repo: 'Code on GitHub', soon: 'Coming soon', empty: 'No projects in this category.', error: 'The project list could not be loaded.' },
+          open: 'Open ↗', repo: 'Code on GitHub', preview: 'Preview: ', empty: 'No projects in this category.', error: 'The project list could not be loaded (content/projects.js missing or invalid).' },
     ar: { all: 'الكل', produkt: 'منتجات', 'mathe-demo': 'عروض رياضية', lernprojekt: 'مشاريع تعلّم',
           status: { live: 'مباشر', lokal: 'محلي', privat: 'غير عام', 'in-arbeit': 'قيد العمل' },
-          demo: 'عرض تجريبي', repo: 'الكود على GitHub', soon: 'قريباً', empty: 'لا توجد مشاريع في هذه الفئة.', error: 'تعذّر تحميل قائمة المشاريع.' }
+          open: 'افتح ↗', repo: 'الكود على GitHub', preview: 'معاينة: ', empty: 'لا توجد مشاريع في هذه الفئة.', error: 'تعذّر تحميل قائمة المشاريع (content/projects.js مفقود أو غير صالح).' }
   };
   var t = UI[lang] || UI.de;
   var CATEGORIES = ['produkt', 'mathe-demo', 'lernprojekt'];
@@ -43,41 +47,88 @@
     return e;
   }
   function pick(obj) { return obj && (obj[lang] || obj.de || obj.en || '') || ''; }
-  function safeHref(url) { return /^https?:\/\//i.test(url) ? url : null; }
+  function externalHref(url) { return /^https?:\/\//i.test(url) ? url : null; }
+  /* Gebündelte Demos und Vorschaubilder: nur relative Pfade innerhalb der Seite */
+  function localHref(p) { return typeof p === 'string' && /^(demos|thumbs)\/[A-Za-z0-9._\/-]+$/.test(p) ? p : null; }
+  function newTab(a) { a.target = '_blank'; a.rel = 'noopener'; return a; }
   function link(href, label, primary) {
     var a = el('a', 'btn btn--small' + (primary ? ' btn--primary' : ''), label);
-    a.href = href; a.target = '_blank'; a.rel = 'noopener';
-    return a;
+    a.href = href;
+    return newTab(a);
+  }
+  /* Initialen für die Platzhalter-Kachel, immer aus dem lateinischen Titel (en/de) */
+  function initials(p) {
+    var title = (p.title && (p.title.en || p.title.de)) || p.id || '?';
+    var words = String(title).split(/[\s–—-]+/).filter(function (w) { return /^[A-Za-z0-9]/.test(w); });
+    if (words.length >= 2) return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+    return (words[0] || title).slice(0, 2);
+  }
+  function placeholder(p) {
+    var ph = el('div', 'gallery__thumb gallery__thumb--placeholder');
+    ph.setAttribute('aria-hidden', 'true');
+    ph.appendChild(el('span', 'gallery__initials', initials(p)));
+    return ph;
+  }
+  function thumb(p, href) {
+    var wrap = href ? newTab(el('a', 'gallery__media')) : el('div', 'gallery__media');
+    if (href) { wrap.href = href; wrap.tabIndex = -1; wrap.setAttribute('aria-hidden', 'true'); }
+    var src = localHref(p.thumb);
+    if (src) {
+      var img = document.createElement('img');
+      img.className = 'gallery__thumb';
+      img.src = src;
+      img.alt = t.preview + pick(p.title);
+      img.width = 1200; img.height = 750;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', function () { wrap.replaceChild(placeholder(p), img); });
+      wrap.appendChild(img);
+    } else wrap.appendChild(placeholder(p));
+    return wrap;
   }
 
   function card(p) {
-    var art = el('article', 'card card--hover project');
+    var art = el('article', 'card card--hover project gallery__card');
     art.setAttribute('data-category', p.category);
+    var L = p.links || {};
+    var href = localHref(p.demo) || externalHref(L.demo || '');
+
+    art.appendChild(thumb(p, href));
+    var body = el('div', 'gallery__body');
     var head = el('div', 'project__head');
     head.appendChild(el('h3', null, pick(p.title)));
     var status = p.status || 'lokal';
     head.appendChild(el('span', 'badge badge--' + status, t.status[status] || status));
-    art.appendChild(head);
+    body.appendChild(head);
     var meta = [t[p.category] || p.category];
     if (p.year) meta.push(String(p.year));
-    art.appendChild(el('div', 'project__meta', meta.join(' · ')));
-    art.appendChild(el('p', 'project__summary', pick(p.summary)));
+    body.appendChild(el('div', 'project__meta', meta.join(' · ')));
+    body.appendChild(el('p', 'project__summary', pick(p.summary)));
     if (Array.isArray(p.tags) && p.tags.length) {
       var ul = el('ul', 'chips');
       p.tags.forEach(function (tag) { ul.appendChild(el('li', 'chip chip--small', tag)); });
-      art.appendChild(ul);
+      body.appendChild(ul);
     }
     var links = el('div', 'project__links');
-    var L = p.links || {};
-    var demo = safeHref(L.demo || '');
-    if (demo) links.appendChild(link(demo, t.demo, true));
+    if (href) links.appendChild(link(href, t.open, true));
     var repos = Array.isArray(L.repo) ? L.repo : (L.repo ? [L.repo] : []);
     repos.forEach(function (r, i) {
-      var href = safeHref(r);
-      if (href) links.appendChild(link(href, repos.length > 1 ? t.repo + ' ' + (i + 1) : t.repo, false));
+      var u = externalHref(r);
+      if (u) links.appendChild(link(u, repos.length > 1 ? t.repo + ' ' + (i + 1) : t.repo, false));
     });
-    if (!demo && !repos.length) links.appendChild(el('span', 'project__soon', t.soon));
-    art.appendChild(links);
+    if (links.childNodes.length) body.appendChild(links);
+    art.appendChild(body);
+
+    if (href) {
+      art.classList.add('gallery__card--link');
+      art.addEventListener('click', function (ev) {
+        if (ev.defaultPrevented || ev.button !== 0) return;
+        var n = ev.target;
+        while (n && n !== art) { if (n.tagName === 'A' || n.tagName === 'BUTTON') return; n = n.parentNode; }
+        if (window.getSelection && String(window.getSelection())) return; /* Text markieren, nicht öffnen */
+        window.open(href, '_blank', 'noopener');
+      });
+    }
     return art;
   }
 
@@ -117,12 +168,8 @@
     apply(CATEGORIES.indexOf(initial) >= 0 ? initial : current);
   }
 
-  fetch('content/projects.json', { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (json) {
-      var list = Array.isArray(json) ? json : json.projects;
-      if (!Array.isArray(list)) throw new Error('projects.json: Liste erwartet');
-      render(list);
-    })
-    .catch(function () { grid.textContent = ''; grid.appendChild(el('p', 'projects-empty', t.error)); });
+  var data = window.PORTFOLIO_PROJECTS;
+  var list = Array.isArray(data) ? data : (data && data.projects);
+  if (Array.isArray(list)) render(list);
+  else { grid.textContent = ''; grid.appendChild(el('p', 'projects-empty', t.error)); }
 }());
