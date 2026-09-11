@@ -1,46 +1,73 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Datenschutzerklärung – Mhd Mohanad Altahhan</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
 <body>
-<main class="content">
-  <h1>Datenschutzerklärung</h1>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-  <section class="card">
-    <p class="text-format">
-      Diese Website dient ausschließlich der persönlichen Präsentation meiner Projekte und Tätigkeiten als Softwareentwickler.
-      Es werden keine personenbezogenen Daten erfasst oder gespeichert. Es werden keine Cookies eingesetzt.
-      Es findet kein Tracking statt.
-    </p>
-    <p class="text-format">
-      Beim Aufruf der Seiten werden automatisch technische Informationen (z.&nbsp;B. Browsertyp, IP-Adresse, Zugriffszeiten)
-      vom Hosting-Anbieter in Server-Protokollen erfasst. Diese Daten werden ausschließlich zur Bereitstellung
-      und Absicherung der Website genutzt und nicht an Dritte weitergegeben.
-    </p>
-    <p class="text-format">
-      Der animierte Hintergrund wird über die Bibliothek tsParticles vom Content Delivery Network jsDelivr geladen.
-      Dabei wird Ihre IP-Adresse technisch bedingt an jsDelivr übermittelt.
-    </p>
-    <p class="text-format">
-      Bei Fragen zum Datenschutz erreichen Sie mich unter
-      <a href="mailto:altahhan@web.de">altahhan@web.de</a>.
-    </p>
-    <p class="text-format">
-      Stand: 12. September 2026
-    </p>
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html" aria-label="Startseite">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">Mohanad Altahhan</span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Hauptnavigation">
+      <ul class="nav__links">
+        <li><a href="index.html#ueber-mich">Über mich</a></li>
+        <li><a href="index.html#werdegang">Werdegang</a></li>
+        <li><a href="index.html#kenntnisse">Kenntnisse</a></li>
+        <li><a href="projekte.html">Projekte</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang" aria-label="Sprache">
+          <a href="index.html" lang="de">DE</a><span class="lang__sep">|</span>
+          <a href="index-en.html" lang="en" hreflang="en">EN</a><span class="lang__sep">|</span>
+          <a href="index-ar.html" lang="ar" hreflang="ar">AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Helles Design">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page">
+    <div class="container">
+      <h1>Datenschutzerklärung</h1>
+      <div class="card prose">
+        <p>Diese Website dient ausschließlich der persönlichen Präsentation meiner Projekte und Tätigkeiten als Softwareentwickler. Es werden keine personenbezogenen Daten erfasst oder gespeichert. Es werden keine Cookies eingesetzt. Es findet kein Tracking statt.</p>
+        <p>Beim Aufruf der Seiten werden automatisch technische Informationen (z.&nbsp;B. Browsertyp, IP-Adresse, Zugriffszeiten) vom Hosting-Anbieter in Server-Protokollen erfasst. Diese Daten werden ausschließlich zur Bereitstellung und Absicherung der Website genutzt und nicht an Dritte weitergegeben.</p>
+        <p>Alle Inhalte, Schriften und Skripte werden direkt von dieser Website geladen; es werden keine Inhalte von Drittanbietern eingebunden. Die Wahl zwischen hellem und dunklem Design wird ausschließlich lokal in Ihrem Browser gespeichert (localStorage) und nicht übertragen.</p>
+        <p>Bei Fragen zum Datenschutz erreichen Sie mich unter <a href="mailto:altahhan@web.de">altahhan@web.de</a>.</p>
+        <p>Stand: 12. September 2026</p>
+      </div>
+      <p class="section__more"><a class="btn" href="index.html">Zurück zur Startseite</a></p>
+    </div>
   </section>
-
-  <p>
-    <a href="index.html">Zurück zur Startseite</a>
-  </p>
 </main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 Mhd Mohanad Altahhan<span class="footer__sep">·</span><a href="datenschutz.html" aria-current="page">Datenschutzerklärung</a><span class="footer__sep">·</span>Keine Cookies, kein Tracking.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
 </body>
 </html>

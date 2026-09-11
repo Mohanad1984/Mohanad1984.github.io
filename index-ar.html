@@ -1,195 +1,223 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>مهند الطحان - Fullstack software developer (.NET, Angular, Azure, Docker)</title>
-  <meta name="description" content="ملف تعريفي لمهند الطحان، مطور برمجيات Fullstack بخبرة في .NET و C# و Angular و Docker و Azure و Microservices. المشاريع، نبذة عني، وسائل التواصل.">
-  <meta name="theme-color" content="#111111">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>محمد مهند الطحان – مطوّر Fullstack ‏(.NET، Angular، Azure) ورياضيّ</title>
+  <meta name="description" content="الملف التعريفي لمحمد مهند الطحان: مطوّر Fullstack بخبرة في .NET و C# و Angular و Azure و Docker، رياضيّ ومدرّس رياضيات سابق. المسيرة المهنية، المهارات، مشاريع مثل مولّد الجداول الدراسية Jadaul والتصورات الرياضية.">
+  <meta name="theme-color" content="#0b1020">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
 <body>
-<nav class="lang-switcher" aria-label="اللغة">
-  <a href="index.html">Deutsch</a> |
-  <a href="index-en.html">English</a> |
-  <a href="index-ar.html" aria-current="page">العربية</a>
-</nav>
+<a class="skip-link" href="#main">الانتقال إلى المحتوى</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-<div id="tsparticles" aria-hidden="true"></div>
-
-<main class="content">
-  <h1>محمد مهند الطحان</h1>
-  <p class="intro">
-    مطوّر برمجيات Full Stack ومهندس نظم بخبرة واسعة، يركّز على:<br>
-    ‎.NET (C#، ASP.NET Core)، Angular، Microservices، Azure، Docker، SQL، و REST APIs.<br>
-    متخصص في تطوير تطبيقات ويب قابلة للتوسع وهندسات سحابية حديثة (Cloud-native).<br>
-    شغوف، منظّم، وروح عمل جماعية – مع التزام بالجودة وسهولة الصيانة وتحقيق قيمة مضافة للعملاء.
-  </p>
-
-  <section class="card">
-    <h2>من أنا</h2>
-
-    <p class="text-format">
-      أنا مطوّر برمجيات Full-Stack أمتلك خبرة عملية في تطوير تطبيقات الويب الحديثة والحلول السحابية.
-      يتركز عملي التقني بشكل أساسي على
-      <span dir="ltr">.NET (C#)</span>،
-      <span dir="ltr">ASP.NET Core</span>،
-      <span dir="ltr">Angular</span>،
-      <span dir="ltr">REST APIs</span>،
-      <span dir="ltr">SQL</span>،
-      <span dir="ltr">Azure</span>
-      و
-      <span dir="ltr">Docker</span>.
-      <br><br>
-
-      أعمل حالياً بدوام كامل منذ عدة سنوات ضمن فريق منظم يعتمد منهجية
-      <span dir="ltr">Scrum</span>
-      وأسلوب العمل
-      <span dir="ltr">Agile</span>،
-      حيث نطوّر حلولاً برمجية قابلة للتوسع، سهلة الصيانة، ومناسبة لاحتياجات العمل على المدى الطويل.
-      <br><br>
-
-      أمتلك خبرة عملية راسخة في هندسة البرمجيات، وكتابة الكود النظيف، وتصميم الحلول التقنية المستدامة،
-      مع تركيز دائم على بناء تطبيقات موثوقة وعملية.
-      كما تجمع خلفيتي بين التفكير التحليلي الناتج عن دراستي الأكاديمية في الرياضيات،
-      وبين التدريب المهني في مجال تطوير التطبيقات البرمجية
-      <span dir="ltr">(Fachinformatiker Anwendungsentwicklung)</span>.
-      <br><br>
-
-      تساعدني هذه الخلفية على تحليل المتطلبات المعقدة وتحويلها إلى حلول تقنية واضحة وفعّالة.
-      وأهتم بشكل خاص بجودة الكود، وتحسين العمليات البرمجية، والعمل القائم على الحلول.
-      <br><br>
-
-      لدي خبرة في الأنظمة المحلية
-      <span dir="ltr">On-Premises</span>
-      وكذلك في الأنظمة السحابية الحديثة
-      <span dir="ltr">Cloud-native</span>،
-      مع تركيز دائم على تقديم قيمة حقيقية للأعمال من خلال حلول برمجية موثوقة وقابلة للتطوير.
-    </p>
-  </section>
-
-  <section class="card">
-      <h2>المهارات</h2>
-
-      <ul class="text-format">
-        <li>
-          تطوير الواجهات الخلفية باستخدام
-          <span dir="ltr">.NET</span>
-          و
-          <span dir="ltr">C#</span>
-          و
-          <span dir="ltr">ASP.NET Core</span>
-          و
-          <span dir="ltr">.NET Framework</span>
-        </li>
-
-        <li>
-          تطوير الواجهات الأمامية باستخدام
-          <span dir="ltr">Angular</span>،
-          <span dir="ltr">HTML</span>،
-          <span dir="ltr">CSS</span>،
-          <span dir="ltr">TypeScript</span>
-          و
-          <span dir="ltr">JavaScript</span>
-        </li>
-
-        <li>
-          تصميم وتطوير
-          <span dir="ltr">REST APIs</span>
-          وخدمات الويب
-        </li>
-
-        <li>
-          التعامل مع قواعد البيانات باستخدام
-          <span dir="ltr">MS SQL Server</span>
-        </li>
-
-        <li>
-          العمل مع الحوسبة السحابية عبر
-          <span dir="ltr">Microsoft Azure</span>
-        </li>
-
-        <li>
-          استخدام
-          <span dir="ltr">Docker</span>
-          و
-          <span dir="ltr">Linux (Ubuntu)</span>
-          في بيئات التطوير والتشغيل
-        </li>
-
-        <li>
-          إدارة الإصدارات باستخدام
-          <span dir="ltr">Git</span>
-        </li>
-
-        <li>
-          خبرة في بنى
-          <span dir="ltr">Microservices</span>
-        </li>
-
-        <li>
-          الاهتمام بمبادئ
-          <span dir="ltr">Clean Code</span>
-          و
-          <span dir="ltr">Test Automation</span>
-        </li>
-
-        <li>
-          العمل ضمن منهجيات التطوير الرشيق
-          <span dir="ltr">Agile</span>
-          باستخدام
-          <span dir="ltr">Scrum</span>
-        </li>
-
-        <li>
-          خبرة في عمليات
-          <span dir="ltr">CI/CD</span>
-          و
-          <span dir="ltr">DevOps</span>
-        </li>
-
-        <li>
-          تفكير تحليلي قوي مدعوم بخلفية أكاديمية في الرياضيات
-        </li>
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index-ar.html" aria-label="الصفحة الرئيسية">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">مهند الطحان</span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+      <ul class="nav__links">
+        <li><a href="#about">من أنا</a></li>
+        <li><a href="#career">المسيرة</a></li>
+        <li><a href="#skills">المهارات</a></li>
+        <li><a href="#projects">المشاريع</a></li>
+        <li><a href="#contact">اتصل بي</a></li>
       </ul>
+      <div class="nav__tools">
+        <div class="lang" aria-label="اللغة">
+          <a href="index.html" lang="de" hreflang="de">DE</a><span class="lang__sep">|</span>
+          <a href="index-en.html" lang="en" hreflang="en">EN</a><span class="lang__sep">|</span>
+          <a href="index-ar.html" aria-current="page" lang="ar">AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="المظهر الفاتح">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="start">
+    <div class="hero__formula" aria-hidden="true">e<sup>iπ</sup> + 1 = 0</div>
+    <div class="container">
+      <p class="hero__eyebrow"><span class="ltr">§ 00</span> · مرحباً، أنا</p>
+      <h1>محمد مهند الطحان</h1>
+      <p class="hero__role" data-site="hero.role">مطوّر <span class="ltr">Fullstack</span> · <span class="ltr">.NET</span> و <span class="ltr">Angular</span> · رياضيّ</p>
+      <p class="hero__claim" data-site="hero.claim">أبني تطبيقات ويب قابلة للتوسع باستخدام <span class="ltr">.NET</span> و <span class="ltr">Angular</span>، منظّمة وقابلة للاختبار والصيانة. خلفيتي في الرياضيات تساعدني على نمذجة المشكلة بوضوح قبل أن أحلّها.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="projects-ar.html">عرض المشاريع</a>
+        <a class="btn" href="#contact">اتصل بي</a>
+      </div>
+      <ul class="hero__facts" aria-label="حقائق">
+        <li class="pill">بكالوريوس رياضيات</li>
+        <li class="pill"><span class="ltr">Fachinformatiker AE</span></li>
+        <li class="pill">مطوّر <span class="ltr">Fullstack</span> منذ 2022</li>
+        <li class="pill">مدرّس رياضيات سابق</li>
+      </ul>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>مشاريعي</h2>
-    <ul class="text-format">
-      <li>
-        <a href="https://jadaul.com/" target="_blank" rel="noopener">Jadaul</a> – مولّد الجدول الدراسي للمدارس
-        (<span dir="ltr">ASP.NET Core, SQL Server, Kendo UI</span>)
-      </li>
-      <li><strong>نظام إدارة المدرسة</strong> – غير متاح للعموم حالياً</li>
-      <li><strong>برنامج نقاط البيع</strong> – غير متاح للعموم حالياً</li>
-      <li><strong>برنامج المحاسبة والمستودعات</strong> – غير متاح للعموم حالياً</li>
-    </ul>
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">§ 01</span>من أنا</h2>
+      <div class="about">
+        <div class="about__story reveal" data-site="about.paragraphs">
+          <p>درست الرياضيات ثم عملت مدرّساً لها. هناك تعلّمت كيف أفكّك الأمور المعقّدة حتى تصبح مفهومة، ولاحظت أن بناء الأدوات يجذبني بقدر ما يجذبني الشرح. ومن خلال التدريب المهني الألماني في تطوير التطبيقات <span class="ltr">(Fachinformatiker Anwendungsentwicklung)</span> انتقلت إلى تطوير البرمجيات.</p>
+          <p>منذ يناير 2022 أعمل بدوام كامل مطوّر <span class="ltr">Fullstack</span> باستخدام <span class="ltr">.NET</span> و <span class="ltr">Angular</span> و <span class="ltr">Azure</span> و <span class="ltr">Docker</span> ضمن فريق <span class="ltr">Scrum</span>. الرياضيات ليست زينة في سيرتي الذاتية بل أداة: تمنحني البنية، وتساعدني في نمذجة متطلبات العمل، وفي إثبات أن الحل لا يعمل فحسب بل صحيح أيضاً، عبر الاختبارات والثوابت الواضحة والحالات الحدّية التي أفكّر فيها مسبقاً.</p>
+          <p>أكثر ما أستمتع به هو بناء بنى برمجية نظيفة وتطبيقات ويب قابلة للتوسع يُسرّ المرء بالعمل عليها حتى بعد سنتين. وإلى جانب ذلك أطوّر منتجاتي الخاصة مثل مولّد الجداول الدراسية <span class="ltr">Jadaul</span> ومجموعة متنامية من التصورات الرياضية، كسور وأسراب وموائع، تجعل الرياضيات مرئية.</p>
+        </div>
+        <aside class="card facts reveal">
+          <h3 data-site="about.factsTitle">باختصار</h3>
+          <ul data-site="about.facts">
+            <li>بكالوريوس رياضيات: التفكير بالبنى والنماذج والبراهين</li>
+            <li>تدريب مهني في تطوير التطبيقات <span class="ltr">(Fachinformatiker Anwendungsentwicklung)</span></li>
+            <li>مطوّر <span class="ltr">Fullstack</span> بدوام كامل منذ يناير 2022</li>
+            <li>التقنيات: <span class="ltr">.NET</span> و <span class="ltr">C#</span> و <span class="ltr">ASP.NET Core</span> و <span class="ltr">Angular</span> و <span class="ltr">Azure</span> و <span class="ltr">Docker</span> و <span class="ltr">SQL Server</span></li>
+            <li>منتجات خاصة: <span class="ltr">Jadaul</span> (جداول دراسية) وتصورات رياضية</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>اتصل بي</h2>
-    <p>
-      <a href="mailto:altahhan@web.de">altahhan@web.de</a>&nbsp;|
-      <a href="https://github.com/Mohanad1984" target="_blank" rel="noopener">GitHub</a>&nbsp;|
-      <a href="https://www.linkedin.com/in/mohanad-altahhan-9832b5178" target="_blank" rel="noopener">LinkedIn</a>&nbsp;|
-      <a href="https://www.xing.com/profile/Mohanad_Altahhan" target="_blank" rel="noopener">Xing</a>
-    </p>
+  <section class="section" id="career">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">§ 02</span>المسيرة المهنية</h2>
+      <ol class="timeline reveal" data-site="timeline">
+        <li class="timeline__item">
+          <span class="timeline__when">20xx</span>
+          <h3>مدرّس رياضيات</h3>
+          <p>تدريس الرياضيات يعني التنظيم والشرح والتحقق من الفهم، وهو تماماً ما تحتاجه البرمجيات الجيدة لاحقاً.</p>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__when">20xx–20xx</span>
+          <h3>تدريب مهني في تطوير التطبيقات <span class="ltr">(Fachinformatiker)</span></h3>
+          <p>الانتقال إلى البرمجيات: برمجة وقواعد بيانات وهندسة برمجيات، مع شهادة <span class="ltr">Fachinformatiker</span>.</p>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__when">منذ 01/2022</span>
+          <h3>مطوّر <span class="ltr">Fullstack</span> بدوام كامل</h3>
+          <p><span class="ltr">.NET</span> و <span class="ltr">Angular</span> و <span class="ltr">Azure</span> و <span class="ltr">Docker</span> ضمن فريق <span class="ltr">Scrum</span>: أنظمة قابلة للتوسع والصيانة من قاعدة البيانات إلى الواجهة.</p>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__when">منذ 2024</span>
+          <h3>منتجات خاصة وتصورات رياضية</h3>
+          <p><span class="ltr">Jadaul</span>، مولّد الجدول الدراسي للمدارس، ومجموعة من العروض الرياضية التفاعلية: كسور وأسراب وموائع وأوتوماتا خلوية.</p>
+        </li>
+      </ol>
+    </div>
   </section>
 
-  <footer class="footer">
-    © 2025–2026 مهند الطحان |
-    <a href="datenschutz.html">سياسة الخصوصية (بالألمانية)</a> |
-    <span class="note">لا ملفات تعريف ارتباط، لا تتبّع.</span>
-  </footer>
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">§ 03</span>المهارات</h2>
+      <div class="skills">
+        <div class="card reveal">
+          <h3>الواجهات الخلفية</h3>
+          <ul class="chips">
+            <li class="chip">.NET</li><li class="chip">C#</li><li class="chip">ASP.NET Core</li><li class="chip">.NET Framework</li><li class="chip">REST APIs</li><li class="chip">Web Services</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>الواجهات الأمامية</h3>
+          <ul class="chips">
+            <li class="chip">Angular</li><li class="chip">TypeScript</li><li class="chip">JavaScript</li><li class="chip">HTML</li><li class="chip">CSS</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>السحابة و <span class="ltr">DevOps</span></h3>
+          <ul class="chips">
+            <li class="chip">Microsoft Azure</li><li class="chip">Docker</li><li class="chip">Linux / Ubuntu</li><li class="chip">CI/CD</li><li class="chip">Git</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>البيانات</h3>
+          <ul class="chips">
+            <li class="chip">MS SQL Server</li><li class="chip">T-SQL</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>المنهجيات</h3>
+          <ul class="chips">
+            <li class="chip">Scrum</li><li class="chip">Clean Code</li><li class="chip">Test Automation</li><li class="chip">Software Architecture</li><li class="chip">Microservices</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">§ 04</span>المشاريع</h2>
+      <p class="section__lead">ثلاثة مشاريع مميزة، والقائمة الكاملة مع جميع العروض الرياضية في صفحة المشاريع.</p>
+      <div class="projects">
+        <article class="card card--hover project reveal">
+          <div class="project__head">
+            <h3>Jadaul</h3>
+            <span class="badge badge--live">مباشر</span>
+          </div>
+          <div class="project__meta">منتج · 2024–2026</div>
+          <p class="project__summary">مولّد الجدول الدراسي للمدارس: من الصفوف والمعلمين والخطة الدراسية يُنتج جدولاً خالياً من التعارضات باستخدام تلوين المخططات والخوارزميات التقريبية، مع تقييم للجودة وتصدير <span class="ltr">PDF</span>.</p>
+          <ul class="chips"><li class="chip chip--small">ASP.NET Core</li><li class="chip chip--small">SQL Server</li><li class="chip chip--small">Kendo UI</li></ul>
+          <div class="project__links"><a class="btn btn--small btn--primary" href="https://jadaul.com" target="_blank" rel="noopener">jadaul.com</a></div>
+        </article>
+        <article class="card card--hover project reveal">
+          <div class="project__head">
+            <h3>تصورات رياضية</h3>
+            <span class="badge badge--lokal">قريباً</span>
+          </div>
+          <div class="project__meta">مجموعة · 2026</div>
+          <p class="project__summary"><span class="ltr">Wave Function Collapse</span> في <span class="ltr">Blazor</span>، مستكشف الكسور، محاكاة الموائع، <span class="ltr">Boids</span>، <span class="ltr">Particle Network</span> وغيرها: عروض تفاعلية تجعل الرياضيات مرئية. نسخة مبسطة من شبكة الجسيمات تعمل في خلفية هذه الصفحة.</p>
+          <ul class="chips"><li class="chip chip--small">JavaScript</li><li class="chip chip--small">Canvas</li><li class="chip chip--small">Blazor WebAssembly</li></ul>
+          <div class="project__links"><a class="btn btn--small" href="projects-ar.html?filter=mathe-demo">كل العروض</a></div>
+        </article>
+        <article class="card card--hover project reveal">
+          <div class="project__head">
+            <h3>نقاط البيع وإدارة المدرسة</h3>
+            <span class="badge badge--privat">غير عام</span>
+          </div>
+          <div class="project__meta">منتجات</div>
+          <p class="project__summary"><span class="ltr">SmartPOS</span>، نظام نقاط بيع سحابي متعدد المستأجرين (قيد التطوير)، ونظام إدارة مدرسة بواجهة <span class="ltr">Angular</span> وواجهة برمجية <span class="ltr">.NET</span>.</p>
+          <ul class="chips"><li class="chip chip--small">.NET</li><li class="chip chip--small">Angular</li><li class="chip chip--small">SQL Server</li></ul>
+          <div class="project__links"><a class="btn btn--small" href="projects-ar.html?filter=produkt">التفاصيل</a></div>
+        </article>
+      </div>
+      <p class="section__more"><a class="btn" href="projects-ar.html">كل المشاريع</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">§ 05</span>اتصل بي</h2>
+      <p class="section__lead">الأسرع عبر البريد الإلكتروني، أو من خلال أحد الحسابات.</p>
+      <div class="contact reveal" data-site="contact">
+        <a class="btn" href="mailto:altahhan@web.de">altahhan@web.de</a>
+        <a class="btn" href="https://github.com/Mohanad1984" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/mohanad-altahhan-9832b5178" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://www.xing.com/profile/Mohanad_Altahhan" target="_blank" rel="noopener">Xing</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
-<script src="js/app.js"></script>
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 محمد مهند الطحان<span class="footer__sep">·</span><a href="datenschutz.html">سياسة الخصوصية (بالألمانية)</a><span class="footer__sep">·</span>لا ملفات تعريف ارتباط، لا تتبّع.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

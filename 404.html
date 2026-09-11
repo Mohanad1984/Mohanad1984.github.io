@@ -1,21 +1,63 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seite nicht gefunden – Mhd Mohanad Altahhan</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1020">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
 <body>
-<main class="content">
-  <h1>404</h1>
-  <section class="card">
-    <h2>Seite nicht gefunden</h2>
-    <p>Die angeforderte Seite existiert nicht.<br>The page you were looking for does not exist.</p>
-    <p><a href="index.html">Zurück zur Startseite</a> · <a href="index-en.html">Home (English)</a> · <a href="index-ar.html">الصفحة الرئيسية</a></p>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html" aria-label="Startseite">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">Mohanad Altahhan</span>
+    </a>
+    <nav class="nav nav--simple" id="site-nav" aria-label="Sprache">
+      <div class="nav__tools">
+        <div class="lang" aria-label="Sprache">
+          <a href="index.html" lang="de">DE</a><span class="lang__sep">|</span>
+          <a href="index-en.html" lang="en" hreflang="en">EN</a><span class="lang__sep">|</span>
+          <a href="index-ar.html" lang="ar" hreflang="ar">AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Helles Design">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page page--center">
+    <div class="container">
+      <p class="big-code" aria-hidden="true">∄</p>
+      <h1>404 – Seite nicht gefunden</h1>
+      <div class="prose">
+        <p>Die angeforderte Seite existiert nicht – die Menge der Treffer ist leer.<br><span lang="en">The page you were looking for does not exist.</span><br><span lang="ar" dir="rtl">الصفحة التي تبحث عنها غير موجودة.</span></p>
+      </div>
+      <div class="link-row">
+        <a class="btn btn--primary" href="index.html">Zurück zur Startseite</a>
+        <a class="btn" href="index-en.html" lang="en">Home (English)</a>
+        <a class="btn" href="index-ar.html" lang="ar">الصفحة الرئيسية</a>
+      </div>
+    </div>
   </section>
 </main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 Mhd Mohanad Altahhan<span class="footer__sep">·</span><a href="datenschutz.html">Datenschutzerklärung</a><span class="footer__sep">·</span>Keine Cookies, kein Tracking.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
 </body>
 </html>

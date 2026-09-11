@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المشاريع – محمد مهند الطحان</title>
+  <meta name="description" content="جميع مشاريع محمد مهند الطحان: منتجات مثل مولّد الجداول الدراسية Jadaul، تصورات رياضية (Wave Function Collapse، كسور، موائع، Boids، أوتوماتا خلوية) ومشاريع تعلّم.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">الانتقال إلى المحتوى</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index-ar.html" aria-label="الصفحة الرئيسية">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">مهند الطحان</span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+      <ul class="nav__links">
+        <li><a href="index-ar.html#about">من أنا</a></li>
+        <li><a href="index-ar.html#career">المسيرة</a></li>
+        <li><a href="index-ar.html#skills">المهارات</a></li>
+        <li><a href="projects-ar.html" aria-current="page">المشاريع</a></li>
+        <li><a href="index-ar.html#contact">اتصل بي</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang" aria-label="اللغة">
+          <a href="projekte.html" lang="de" hreflang="de">DE</a><span class="lang__sep">|</span>
+          <a href="projects-en.html" lang="en" hreflang="en">EN</a><span class="lang__sep">|</span>
+          <a href="projects-ar.html" aria-current="page" lang="ar">AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="المظهر الفاتح">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section page" id="projects">
+    <div class="container">
+      <h1 class="section__title"><span class="section__num">§ 04</span>المشاريع</h1>
+      <p class="section__lead">منتجات خاصة وعروض رياضية ومشاريع تعلّم. العروض الرياضية تعمل حالياً محلياً فقط، وستتبعها نسخ عامة تباعاً.</p>
+      <div class="filters" id="project-filters" role="group" aria-label="تصفية حسب الفئة"></div>
+      <div class="projects" id="projects-grid" aria-live="polite">
+        <noscript><p class="projects-empty">تُحمَّل قائمة المشاريع عبر JavaScript من <a href="content/projects.json">content/projects.json</a>. يرجى تفعيل JavaScript.</p></noscript>
+      </div>
+      <p class="section__more"><a class="btn" href="index-ar.html">العودة إلى الصفحة الرئيسية</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 محمد مهند الطحان<span class="footer__sep">·</span><a href="datenschutz.html">سياسة الخصوصية (بالألمانية)</a><span class="footer__sep">·</span>لا ملفات تعريف ارتباط، لا تتبّع.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/projects.js"></script>
+</body>
+</html>

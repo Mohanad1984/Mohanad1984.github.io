@@ -1,104 +1,223 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mhd Mohanad Altahhan - Fullstack Softwareentwickler (.NET, Angular, Azure, Docker)</title>
-  <meta name="description" content="Portfolio von Mhd Mohanad Altahhan, Fullstack Softwareentwickler mit Erfahrung in .NET, C#, Angular, Docker, Azure und Microservices. Projekte, Profil und Kontakt.">
-  <meta name="theme-color" content="#111111">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mhd Mohanad Altahhan – Fullstack-Entwickler (.NET, Angular, Azure) &amp; Mathematiker</title>
+  <meta name="description" content="Portfolio von Mhd Mohanad Altahhan: Fullstack-Entwickler mit .NET, C#, Angular, Azure und Docker, Mathematiker und ehemaliger Mathelehrer. Werdegang, Kenntnisse, Projekte wie der Stundenplan-Generator Jadaul und Mathe-Visualisierungen.">
+  <meta name="theme-color" content="#0b1020">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
 <body>
-<nav class="lang-switcher" aria-label="Sprache">
-  <a href="index.html" aria-current="page">Deutsch</a> |
-  <a href="index-en.html">English</a> |
-  <a href="index-ar.html">العربية</a>
-</nav>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-<div id="tsparticles" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html" aria-label="Startseite">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">Mohanad Altahhan</span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Hauptnavigation">
+      <ul class="nav__links">
+        <li><a href="#ueber-mich">Über mich</a></li>
+        <li><a href="#werdegang">Werdegang</a></li>
+        <li><a href="#kenntnisse">Kenntnisse</a></li>
+        <li><a href="#projekte">Projekte</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang" aria-label="Sprache">
+          <a href="index.html" aria-current="page" lang="de">DE</a><span class="lang__sep">|</span>
+          <a href="index-en.html" lang="en" hreflang="en">EN</a><span class="lang__sep">|</span>
+          <a href="index-ar.html" lang="ar" hreflang="ar">AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Helles Design">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
 
-<main class="content">
-  <h1>Mohanad Altahhan</h1>
-  <p class="intro">
-    Erfahrener Fullstack-Entwickler und Architekt mit Fokus auf<br>
-    .NET (C#, ASP.NET Core), Angular, Microservices, Azure, Docker, SQL und REST-APIs.<br>
-    Spezialisiert auf skalierbare Webanwendungen und Cloud-native Architekturen.<br>
-    Leidenschaftlich, strukturiert, teamfähig – mit starkem Fokus auf Qualität, Wartbarkeit und Kundennutzen.
-  </p>
-
-  <section class="card">
-    <h2>Über mich</h2>
-    <p class="text-format">
-      Ich bin ein erfahrener Fullstack-Entwickler mit einem klaren Fokus auf moderne Web- und Cloud-Lösungen.<br>
-      Mein technologisches Kernprofil umfasst .NET (C#), ASP.NET Core, Angular, REST-APIs, SQL, Azure und Docker.<br><br>
-
-      In meiner Festanstellung arbeite ich seit mehreren Jahren in einem agilen Scrum-Team an skalierbaren, wartbaren Systemarchitekturen.<br>
-      Dabei bringe ich tiefes Verständnis für Softwarearchitektur, sauberen Code und nachhaltige technische Konzepte ein.<br><br>
-
-      Mein mathematisch-analytisches Denkvermögen – gestützt durch ein Mathematikstudium<br>
-      sowie eine Ausbildung zum Fachinformatiker für Anwendungsentwicklung – ermöglicht es mir,<br>
-      auch komplexe fachliche Anforderungen strukturiert zu erfassen und in effiziente Lösungen zu überführen.<br><br>
-
-      Ich lege großen Wert auf lösungsorientiertes Arbeiten, hohe Codequalität und die kontinuierliche Optimierung von Entwicklungsprozessen.<br>
-      Kommunikation auf Augenhöhe, Teamfähigkeit und fachliche Weiterentwicklung sind für mich selbstverständlich.<br><br>
-
-      Meine Erfahrung umfasst sowohl On-Premises- als auch Cloud-native Architekturen – stets mit dem Ziel,<br>
-      nachhaltige Softwarelösungen zu entwickeln, die langfristigen geschäftlichen Mehrwert schaffen.
-    </p>
+<main id="main">
+  <section class="hero" id="start">
+    <div class="hero__formula" aria-hidden="true">e<sup>iπ</sup> + 1 = 0</div>
+    <div class="container">
+      <p class="hero__eyebrow">§ 00 · Hallo, ich bin</p>
+      <h1>Mhd Mohanad Altahhan</h1>
+      <p class="hero__role" data-site="hero.role">Fullstack-Entwickler · .NET &amp; Angular · Mathematiker</p>
+      <p class="hero__claim" data-site="hero.claim">Ich baue skalierbare Webanwendungen mit .NET und Angular – strukturiert, testbar und wartbar. Mein mathematischer Hintergrund hilft mir, Probleme sauber zu modellieren, bevor ich sie löse.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="projekte.html">Projekte ansehen</a>
+        <a class="btn" href="#kontakt">Kontakt</a>
+      </div>
+      <ul class="hero__facts" aria-label="Fakten">
+        <li class="pill">Mathematik B.Sc.</li>
+        <li class="pill">Fachinformatiker AE</li>
+        <li class="pill">Fullstack seit 2022</li>
+        <li class="pill">Ex-Mathelehrer</li>
+      </ul>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Kenntnisse</h2>
-    <ul class="text-format">
-      <li>.NET (C#, ASP.NET Core, .NET Framework)</li>
-      <li>Frontend: Angular, HTML, CSS, TypeScript, JavaScript</li>
-      <li>REST-APIs &amp; Web Services</li>
-      <li>Cloud: Microsoft Azure</li>
-      <li>Datenbanken: MS SQL Server, T-SQL</li>
-      <li>Containerisierung: Docker, Linux (Ubuntu)</li>
-      <li>Versionskontrolle: Git</li>
-      <li>Softwarearchitektur &amp; Microservices</li>
-      <li>Clean Code &amp; Testautomatisierung</li>
-      <li>Agile Methoden: Scrum</li>
-      <li>CI/CD &amp; DevOps-Prozesse</li>
-      <li>Starke analytische Fähigkeiten (mathematischer Hintergrund)</li>
-    </ul>
+  <section class="section" id="ueber-mich">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">§ 01</span>Über mich</h2>
+      <div class="about">
+        <div class="about__story reveal" data-site="about.paragraphs">
+          <p>Ich habe Mathematik studiert und danach als Mathematiklehrer unterrichtet. Dort habe ich gelernt, komplizierte Dinge so zu zerlegen, dass sie verständlich werden – und gemerkt, dass mich das Bauen von Werkzeugen mindestens so sehr reizt wie das Erklären. Über die Ausbildung zum Fachinformatiker für Anwendungsentwicklung bin ich in die Softwareentwicklung gewechselt.</p>
+          <p>Seit Januar 2022 arbeite ich in Festanstellung als Fullstack-Entwickler mit .NET, Angular, Azure und Docker in einem Scrum-Team. Die Mathematik ist dabei kein Schmuck im Lebenslauf, sondern Werkzeug: Sie gibt mir Struktur, hilft beim Modellieren fachlicher Anforderungen und beim Nachweis, dass eine Lösung nicht nur läuft, sondern stimmt – mit Tests, klaren Invarianten und Grenzfällen, die ich vorher durchdenke.</p>
+          <p>Am liebsten baue ich saubere Architekturen und skalierbare Webanwendungen, die man auch in zwei Jahren noch gern anfasst. Nebenbei entstehen eigene Produkte wie der Stundenplan-Generator Jadaul und eine wachsende Sammlung von Mathe-Visualisierungen – Fraktale, Schwärme, Fluide –, die Mathematik sichtbar machen.</p>
+        </div>
+        <aside class="card facts reveal">
+          <h3 data-site="about.factsTitle">Kurz gesagt</h3>
+          <ul data-site="about.facts">
+            <li>Mathematik B.Sc. – Denken in Strukturen, Modellen und Beweisen</li>
+            <li>Ausbildung zum Fachinformatiker Anwendungsentwicklung</li>
+            <li>Fullstack-Entwickler in Festanstellung seit Januar 2022</li>
+            <li>Stack: .NET, C#, ASP.NET Core, Angular, Azure, Docker, SQL Server</li>
+            <li>Eigene Produkte: Jadaul (Stundenpläne) und Mathe-Visualisierungen</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Meine Projekte</h2>
-    <ul class="text-format">
-      <li>
-        <a href="https://jadaul.com/" target="_blank" rel="noopener">Jadaul</a> – Stundenplan-Generator für Schulen (ASP.NET Core, SQL Server, Kendo UI)
-      </li>
-      <li><strong>Schulverwaltungssystem</strong> – derzeit nicht öffentlich erreichbar</li>
-      <li><strong>Kassensystem (POS)</strong> – derzeit nicht öffentlich erreichbar</li>
-      <li><strong>Buchhaltung &amp; Lagerverwaltung</strong> – derzeit nicht öffentlich erreichbar</li>
-    </ul>
+  <section class="section" id="werdegang">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">§ 02</span>Werdegang</h2>
+      <ol class="timeline reveal" data-site="timeline">
+        <li class="timeline__item">
+          <span class="timeline__when">20xx</span>
+          <h3>Mathematiklehrer</h3>
+          <p>Mathematik unterrichten heißt: strukturieren, erklären, Verständnis prüfen. Genau das, was später gute Software braucht.</p>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__when">20xx–20xx</span>
+          <h3>Ausbildung Fachinformatiker Anwendungsentwicklung</h3>
+          <p>Der Wechsel in die Softwareentwicklung: Programmierung, Datenbanken, Softwaretechnik – mit Abschluss als Fachinformatiker.</p>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__when">seit 01/2022</span>
+          <h3>Fullstack-Entwickler in Festanstellung</h3>
+          <p>.NET, Angular, Azure und Docker in einem Scrum-Team: skalierbare, wartbare Systeme von der Datenbank bis zur Oberfläche.</p>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__when">seit 2024</span>
+          <h3>Eigene Produkte &amp; Mathe-Visualisierungen</h3>
+          <p>Jadaul, der Stundenplan-Generator für Schulen, und eine Sammlung interaktiver Mathe-Demos – Fraktale, Schwärme, Fluide, zelluläre Automaten.</p>
+        </li>
+      </ol>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Kontakt</h2>
-    <p>
-      <a href="mailto:altahhan@web.de">altahhan@web.de</a>&nbsp;|
-      <a href="https://github.com/Mohanad1984" target="_blank" rel="noopener">GitHub</a>&nbsp;|
-      <a href="https://www.linkedin.com/in/mohanad-altahhan-9832b5178" target="_blank" rel="noopener">LinkedIn</a>&nbsp;|
-      <a href="https://www.xing.com/profile/Mohanad_Altahhan" target="_blank" rel="noopener">Xing</a>
-    </p>
+  <section class="section" id="kenntnisse">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">§ 03</span>Kenntnisse</h2>
+      <div class="skills">
+        <div class="card reveal">
+          <h3>Backend</h3>
+          <ul class="chips">
+            <li class="chip">.NET</li><li class="chip">C#</li><li class="chip">ASP.NET Core</li><li class="chip">.NET Framework</li><li class="chip">REST-APIs</li><li class="chip">Web Services</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Frontend</h3>
+          <ul class="chips">
+            <li class="chip">Angular</li><li class="chip">TypeScript</li><li class="chip">JavaScript</li><li class="chip">HTML</li><li class="chip">CSS</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Cloud &amp; DevOps</h3>
+          <ul class="chips">
+            <li class="chip">Microsoft Azure</li><li class="chip">Docker</li><li class="chip">Linux / Ubuntu</li><li class="chip">CI/CD</li><li class="chip">Git</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Daten</h3>
+          <ul class="chips">
+            <li class="chip">MS SQL Server</li><li class="chip">T-SQL</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Methoden</h3>
+          <ul class="chips">
+            <li class="chip">Scrum</li><li class="chip">Clean Code</li><li class="chip">Testautomatisierung</li><li class="chip">Softwarearchitektur</li><li class="chip">Microservices</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <footer class="footer">
-    © 2025–2026 Mhd Mohanad Altahhan |
-    <a href="datenschutz.html">Datenschutzerklärung</a> |
-    <span class="note">Keine Cookies, kein Tracking.</span>
-  </footer>
+  <section class="section" id="projekte">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">§ 04</span>Projekte</h2>
+      <p class="section__lead">Drei Highlights – die vollständige Liste mit allen Mathe-Demos steht auf der Projekte-Seite.</p>
+      <div class="projects">
+        <article class="card card--hover project reveal">
+          <div class="project__head">
+            <h3>Jadaul</h3>
+            <span class="badge badge--live">Live</span>
+          </div>
+          <div class="project__meta">Produkt · 2024–2026</div>
+          <p class="project__summary">Stundenplan-Generator für Schulen: Aus Klassen, Lehrkräften und Stundentafel entsteht per Graphfärbung und Heuristiken ein kollisionsfreier Plan – mit Gütebewertung und PDF-Export.</p>
+          <ul class="chips"><li class="chip chip--small">ASP.NET Core</li><li class="chip chip--small">SQL Server</li><li class="chip chip--small">Kendo UI</li></ul>
+          <div class="project__links"><a class="btn btn--small btn--primary" href="https://jadaul.com" target="_blank" rel="noopener">jadaul.com</a></div>
+        </article>
+        <article class="card card--hover project reveal">
+          <div class="project__head">
+            <h3>Mathe-Visualisierungen</h3>
+            <span class="badge badge--lokal">Demos folgen</span>
+          </div>
+          <div class="project__meta">Sammlung · 2026</div>
+          <p class="project__summary">Wave Function Collapse in Blazor, Fraktal-Explorer, Fluid-Simulation, Boids, Particle Network und mehr – interaktive Demos, die Mathematik sichtbar machen. Eine schlanke Variante des Partikelnetzes läuft im Hintergrund dieser Seite.</p>
+          <ul class="chips"><li class="chip chip--small">JavaScript</li><li class="chip chip--small">Canvas</li><li class="chip chip--small">Blazor WebAssembly</li></ul>
+          <div class="project__links"><a class="btn btn--small" href="projekte.html?filter=mathe-demo">Alle Demos</a></div>
+        </article>
+        <article class="card card--hover project reveal">
+          <div class="project__head">
+            <h3>Kassensystem &amp; Schulverwaltung</h3>
+            <span class="badge badge--privat">Nicht öffentlich</span>
+          </div>
+          <div class="project__meta">Produkte</div>
+          <p class="project__summary">SmartPOS, ein mandantenfähiges SaaS-Kassensystem (im Aufbau), und ein Schulverwaltungssystem mit Angular-Frontend und .NET-API.</p>
+          <ul class="chips"><li class="chip chip--small">.NET</li><li class="chip chip--small">Angular</li><li class="chip chip--small">SQL Server</li></ul>
+          <div class="project__links"><a class="btn btn--small" href="projekte.html?filter=produkt">Details</a></div>
+        </article>
+      </div>
+      <p class="section__more"><a class="btn" href="projekte.html">Alle Projekte</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="kontakt">
+    <div class="container">
+      <h2 class="section__title"><span class="section__num">§ 05</span>Kontakt</h2>
+      <p class="section__lead">Am schnellsten per E-Mail – oder über eines der Profile.</p>
+      <div class="contact reveal" data-site="contact">
+        <a class="btn" href="mailto:altahhan@web.de">altahhan@web.de</a>
+        <a class="btn" href="https://github.com/Mohanad1984" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/mohanad-altahhan-9832b5178" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://www.xing.com/profile/Mohanad_Altahhan" target="_blank" rel="noopener">Xing</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
-<script src="js/app.js"></script>
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 Mhd Mohanad Altahhan<span class="footer__sep">·</span><a href="datenschutz.html">Datenschutzerklärung</a><span class="footer__sep">·</span>Keine Cookies, kein Tracking.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

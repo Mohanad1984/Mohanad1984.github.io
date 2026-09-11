@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects – Mhd Mohanad Altahhan</title>
+  <meta name="description" content="All projects by Mhd Mohanad Altahhan: products such as the timetable generator Jadaul, maths visualisations (Wave Function Collapse, fractals, fluids, boids, cellular automata) and learning projects.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index-en.html" aria-label="Home">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">Mohanad Altahhan</span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav__links">
+        <li><a href="index-en.html#about">About</a></li>
+        <li><a href="index-en.html#career">Career</a></li>
+        <li><a href="index-en.html#skills">Skills</a></li>
+        <li><a href="projects-en.html" aria-current="page">Projects</a></li>
+        <li><a href="index-en.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang" aria-label="Language">
+          <a href="projekte.html" lang="de" hreflang="de">DE</a><span class="lang__sep">|</span>
+          <a href="projects-en.html" aria-current="page" lang="en">EN</a><span class="lang__sep">|</span>
+          <a href="projects-ar.html" lang="ar" hreflang="ar">AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Light theme">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section page" id="projects">
+    <div class="container">
+      <h1 class="section__title"><span class="section__num">§ 04</span>Projects</h1>
+      <p class="section__lead">Own products, maths demos and learning projects. The maths demos currently run locally only – public versions will follow one by one.</p>
+      <div class="filters" id="project-filters" role="group" aria-label="Filter by category"></div>
+      <div class="projects" id="projects-grid" aria-live="polite">
+        <noscript><p class="projects-empty">The project list is loaded via JavaScript from <a href="content/projects.json">content/projects.json</a>. Please enable JavaScript.</p></noscript>
+      </div>
+      <p class="section__more"><a class="btn" href="index-en.html">Back to the home page</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 Mhd Mohanad Altahhan<span class="footer__sep">·</span><a href="datenschutz.html">Privacy policy (German)</a><span class="footer__sep">·</span>No cookies, no tracking.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/projects.js"></script>
+</body>
+</html>

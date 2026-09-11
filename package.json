@@ -1,12 +1,13 @@
 {
   "name": "portfolio-altahhan",
-  "version": "1.0.0",
-  "description": "Persönliche Portfolio-Website von Mhd Mohanad Altahhan – statisches HTML, drei Sprachen, ohne Build.",
+  "version": "2.0.0",
+  "description": "Persönliche Portfolio-Website von Mhd Mohanad Altahhan – statisches HTML, drei Sprachen, ohne Build und ohne externe Abhängigkeiten.",
   "private": true,
   "author": "Mhd Mohanad Altahhan",
   "license": "UNLICENSED",
   "scripts": {
-    "start": "node serve.js"
+    "start": "node serve.js",
+    "test": "node tools/check-links.js"
   },
   "engines": {
     "node": ">=18"
