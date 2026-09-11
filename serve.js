@@ -27,7 +27,13 @@ http.createServer((req, res) => {
   const file = path.normalize(path.join(root, urlPath));
   if (!file.startsWith(root)) { res.writeHead(403); return res.end('Forbidden'); }
   fs.readFile(file, (err, data) => {
-    if (err) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Not found'); }
+    if (err) {
+      // eigene Fehlerseite wie beim späteren Hoster
+      return fs.readFile(path.join(root, '404.html'), (e2, page) => {
+        res.writeHead(404, { 'Content-Type': e2 ? 'text/plain' : types['.html'] });
+        res.end(e2 ? 'Not found' : page);
+      });
+    }
     res.writeHead(200, { 'Content-Type': types[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
     res.end(data);
   });
