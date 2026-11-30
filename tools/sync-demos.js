@@ -105,7 +105,11 @@ function syncBlazor(d) {
     const idx = path.join(dst, 'index.html');
     const html = fs.readFileSync(idx, 'utf8').replace(/<base\s+href="\/"\s*\/?>/i, '<base href="./" />');
     if (!/<base\s+href="\.\/"/.test(html)) throw new Error('<base href="/"> in index.html nicht gefunden');
-    fs.writeFileSync(idx, html);
+    /* Die Galerie verlinkt demos/<slug>/index.html; der Blazor-Router kennt diese Route nicht und zeigte
+     * "Not Found". Deshalb vor dem Start die Adresse auf den Ordner kürzen. */
+    const fix = "<script>/* Blazor-Router kennt die Route index.html nicht: Adresse vor dem Start auf den Ordner kuerzen */" +
+      "if(location.pathname.endsWith('/index.html'))history.replaceState(null,'',location.pathname.slice(0,-10)+location.search+location.hash);</script>";
+    fs.writeFileSync(idx, html.replace('<base href="./" />', '<base href="./" />\n    ' + fix));
   } finally { rmrf(tmp); }
   return true;
 }
