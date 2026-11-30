@@ -150,6 +150,7 @@ window.PORTFOLIO_PROJECTS = [
       "ar": "نظام إدارة مدرسية للمدارس السورية: سجلات الدوام والدرجات والجلاءات والعاملين والديوان، بوابة لأولياء الأمور والتلاميذ، ومطبوعات مطابقة للنماذج الرسمية. الأدوار والصلاحيات عبر مصفوفة، وقواعد المدرسة في ملف المدرسة لا في الكود. نسخة تجريبية لمدرسة واحدة، غير متاحة للعموم."
     },
     "tags": ["ASP.NET Core MVC", ".NET 10", "Dapper", "SQL Server"],
+    "thumb": "thumbs/schulverwaltung.png",
     "links": {},
     "highlight": false
   },
@@ -181,6 +182,7 @@ window.PORTFOLIO_PROJECTS = [
       "ar": "نسخة مطوَّرة (Fork) من نظام متجر، دققتُه وحصّنتُه وأعدتُ بناءه: تسجيل دخول برمز لمرة واحدة مع حدود للمحاولات، مسار طلب ودفع يُتحقَّق منه على الخادم، تصميم خاص ثنائي اللغة بدلاً من القالب الأصلي، ونصوص عربية بترميز Unicode. يعمل محلياً."
     },
     "tags": ["Fork", "ASP.NET MVC 5", ".NET Framework 4.8", "SQL Server"],
+    "thumb": "thumbs/smartshop.png",
     "links": {},
     "highlight": false
   },
@@ -196,6 +198,7 @@ window.PORTFOLIO_PROJECTS = [
       "ar": "قالب لنظام نقاط بيع متعدد المستأجرين، حدّثتُه: الانتقال من .NET 7 إلى .NET 10، تحويل المبالغ المالية من double إلى decimal، حماية لوحة المهام، إزالة بقايا القالب، وأكثر من 200 اختبار وحدة كتبتُها لمنطق الفواتير والمرتجعات والمخزون."
     },
     "tags": ["Fork", "ASP.NET Core", ".NET 10", "EF Core", "SQL Server"],
+    "thumb": "thumbs/advancedpos.png",
     "links": {},
     "highlight": false
   },
@@ -226,6 +229,7 @@ window.PORTFOLIO_PROJECTS = [
       "ar": "قالب منصة تعليم بواجهة Blazor WebAssembly وواجهة برمجية ASP.NET Core، رفعتُها إلى .NET 10 وحصّنتُها على عدة جولات: تحديثات للحزم والأمان، برنامج فحص خاص من 154 اختبار سيناريو، وتصحيح الأخطاء التي كشفها."
     },
     "tags": ["Fork", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "JWT"],
+    "thumb": "thumbs/academix.png",
     "links": {},
     "highlight": false
   },
@@ -241,6 +245,7 @@ window.PORTFOLIO_PROJECTS = [
       "ar": "نظام إدارة مدرسية جاهز مبني على وحدات (Razor Pages، Clean Architecture، نحو 50 مشروعاً)، نقلتُه من .NET 7 إلى .NET 10: زمن الإقلاع انخفض من نحو 15 ثانية إلى 1.5 ثانية، اختبار تقني ومنطقي كامل خرج بـ 98 ملاحظة، ثم حزم أمان منها التحقق من الملكية عند كل عملية كتابة."
     },
     "tags": ["Fork", "Razor Pages", ".NET 10", "Clean Architecture", "Hangfire"],
+    "thumb": "thumbs/smartonlineschool.png",
     "links": {},
     "highlight": false
   },
@@ -256,6 +261,7 @@ window.PORTFOLIO_PROJECTS = [
       "ar": "محرّك خاص للتعرّف على النصوص المطبوعة بالعربية والألمانية والإنجليزية – حتى في الأسطر التي يختلط فيها النص بالرياضيات كما في الكتب المدرسية. النموذج وبيانات التدريب وخط المعالجة كود خاص، دون أي محرّك OCR أو خدمة خارجية وقت التشغيل؛ التدريب بـ PyTorch."
     },
     "tags": ["Python", "PyTorch", "CRNN + CTC", "OpenCV"],
+    "thumb": "thumbs/qari.png",
     "links": {},
     "highlight": false
   },
@@ -271,6 +277,7 @@ window.PORTFOLIO_PROJECTS = [
       "ar": "أداة تحوّل كتاب رياضيات ممسوحاً ضوئياً، عبر نسخة Markdown مكتوبة، إلى مستند Word بصيغ حقيقية (OMML) وأشكال، ثم تدقّقه. واجهة محلية في المتصفح تعرض المسح بجانب النص وقائمة الملاحظات ومقتطعات الأشكال؛ جُرّبت على أربعة عشر كتاباً مدرسياً عربياً للصفوف 4–12."
     },
     "tags": ["Python", "Word / OMML", "Markdown", "OCR"],
+    "thumb": "thumbs/mathbook.png",
     "links": {},
     "highlight": false
   },
@@ -286,6 +293,7 @@ window.PORTFOLIO_PROJECTS = [
       "ar": "مستندات PDF ونماذج PDF قابلة للتعبئة بدعم كامل للعربية – دون أي حزمة خارجية. كاتب PDF وقارئ TrueType وتشكيل OpenType (GSUB/GPOS) وخوارزمية Bidi من يونيكود (UAX #9) والتخطيط و AcroForm كلها تنفيذ خاص؛ كمكتبة وبرنامج سطر أوامر وواجهة ويندوز."
     },
     "tags": ["C#", ".NET 10", "PDF / AcroForm", "OpenType", "Unicode Bidi"],
+    "thumb": "thumbs/pdfformular.png",
     "links": {},
     "highlight": false
   },
@@ -551,6 +559,7 @@ window.PORTFOLIO_PROJECTS = [
       "ar": "مشروع تعلّم مبني على مشروع تعليمي: يؤدي المرشّحون اختبارات اختيار من متعدد لكل مادة، ويدير المشرف المواد والأسئلة والمرشّحين. عدتُ إليه عام 2026: إعداد الاتصال من ملف الإعدادات، استعلامات SQL بمعاملات، وتصحيح تسجيل الدخول وسير الاختبار."
     },
     "tags": ["C#", "WinForms", ".NET Framework 4.8", "SQL Server"],
+    "thumb": "thumbs/quiz-exam-management-system.png",
     "links": { "repo": "https://github.com/Mohanad1984/Quiz_Exam_Management_System" },
     "highlight": false
   },
@@ -566,6 +575,7 @@ window.PORTFOLIO_PROJECTS = [
       "ar": "مشروع تعليمي (WinForms) فيه السيارات والمخزون والموظفون والفوترة ولوحة معلومات، شغّلتُه وأعدتُ العمل عليه: كلمات المرور بتجزئة PBKDF2، استعلامات بمعاملات، فوترة مع خصم المخزون ضمن معاملة واحدة، وترحيل لقاعدة البيانات عند الإقلاع."
     },
     "tags": ["C#", "WinForms", ".NET Framework 4.8", "LocalDB"],
+    "thumb": "thumbs/garagetuto.png",
     "links": {},
     "highlight": false
   },
@@ -581,6 +591,7 @@ window.PORTFOLIO_PROJECTS = [
       "ar": "مشروع تعليمي (ASP.NET Web Forms) فيه قسم إدارة للسيارات والعملاء والإيجارات والإرجاع وقسم للعملاء للحجز. أعدتُ العمل عليه: استعلامات بمعاملات، ملف ارتباط مشفّر لتسجيل الدخول، قفل بعد خمس محاولات فاشلة، الحجز والإرجاع كلٌّ في معاملة واحدة، وغرامة التأخير تُحسب من تاريخ الاستحقاق."
     },
     "tags": ["C#", "ASP.NET Web Forms", ".NET Framework", "LocalDB"],
+    "thumb": "thumbs/onlinecarrental.png",
     "links": {},
     "highlight": false
   },
@@ -596,6 +607,7 @@ window.PORTFOLIO_PROJECTS = [
       "ar": "مشروع تعليمي لنظام بيع وإدارة صغير بدورَي المشرف والبائع. أعدتُ أولاً العمل على نسخة Web Forms الأصلية (استعلامات بمعاملات، كلمات مرور PBKDF2، معاملة عند إغلاق الفاتورة)، ثم أعدتُ بناءه كاملاً كتمرين: Razor Pages على .NET 10 مع Dapper وتسجيل دخول بملف ارتباط وأدوار وصفحة خاصة للإيصال."
     },
     "tags": ["C#", "ASP.NET Web Forms", "Razor Pages", ".NET 10", "Dapper"],
+    "thumb": "thumbs/onlinegrocery.png",
     "links": {},
     "highlight": false
   }
