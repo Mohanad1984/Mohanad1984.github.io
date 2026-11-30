@@ -59,7 +59,7 @@ if (site) {
 const projects = json['projects.js'];
 if (projects) {
   const list = Array.isArray(projects) ? projects : projects.projects;
-  const CAT = ['produkt', 'werkzeug', 'mathe-demo', 'lernprojekt'], ST = ['live', 'lokal', 'privat', 'in-arbeit', 'im-einsatz'];
+  const CAT = ['produkt', 'werkzeug', 'fork', 'mathe-demo', 'lernprojekt'], ST = ['live', 'lokal', 'privat', 'in-arbeit', 'im-einsatz'];
   const pj = path.join(root, 'content/projects.js');
   if (!Array.isArray(list)) fail(pj, 'window.PORTFOLIO_PROJECTS muss eine Liste sein');
   else {
@@ -75,6 +75,14 @@ if (projects) {
       const L = p.links || {};
       const urls = [L.demo].concat(Array.isArray(L.repo) ? L.repo : [L.repo]).filter(Boolean);
       urls.forEach((u) => { if (!/^https?:\/\//.test(u)) fail(pj, tag + ' Link muss mit http(s) beginnen: ' + u); });
+      /* Erklärseite: Datei muss existieren und den Anker enthalten */
+      Object.keys(p.explain || {}).forEach((l) => {
+        const m = /^([a-z0-9-]+\.html)(?:#([a-z0-9-]+))?$/.exec(p.explain[l] || '');
+        if (!m) return fail(pj, tag + ' explain.' + l + ' muss "seite.html#anker" sein: ' + p.explain[l]);
+        const file = path.join(root, m[1]);
+        if (!fs.existsSync(file)) return fail(pj, tag + ' Erklärseite fehlt: ' + m[1]);
+        if (m[2] && !fs.readFileSync(file, 'utf8').includes('id="' + m[2] + '"')) fail(pj, tag + ' Anker fehlt in ' + m[1] + ': #' + m[2]);
+      });
       /* Gebündelte Demo + Vorschaubild: relative Pfade, Datei muss auf der Platte liegen */
       if (p.demo != null) {
         if (!/^demos\/[a-z0-9-]+\/index\.html$/.test(p.demo)) fail(pj, tag + ' demo muss "demos/<slug>/index.html" sein: ' + p.demo);

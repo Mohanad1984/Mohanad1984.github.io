@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>شرح الخوارزميات – محمد مهند الطحان</title>
+  <meta name="description" content="شرح مبسّط بالعربية للخوارزميات الرياضية في معرض المشاريع: لعبة الحياة، الأوتوماتا الخلوية، كسور ماندلبروت، تفاعل وانتشار، لعبة الفوضى، فورونوي وديلوني، الأسراب، البندول المزدوج، الموائع، Marching Squares، شبكة الجسيمات و Wave Function Collapse.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">الانتقال إلى المحتوى</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index-ar.html" aria-label="الصفحة الرئيسية">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">مهند الطحان</span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+      <ul class="nav__links">
+        <li><a href="index-ar.html#about">من أنا</a></li>
+        <li><a href="index-ar.html#career">المسيرة</a></li>
+        <li><a href="index-ar.html#skills">المهارات</a></li>
+        <li><a href="projects-ar.html">المشاريع</a></li>
+        <li><a href="index-ar.html#contact">اتصل بي</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang" aria-label="اللغة">
+          <a href="projekte.html?filter=mathe-demo" lang="de" hreflang="de">DE</a><span class="lang__sep">|</span>
+          <a href="projects-en.html?filter=mathe-demo" lang="en" hreflang="en">EN</a><span class="lang__sep">|</span>
+          <a href="algorithms-ar.html" aria-current="page" lang="ar">AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="المظهر الفاتح">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section page" id="explain">
+    <div class="container">
+      <h1 class="section__title"><span class="section__num">§ 04</span>شرح الخوارزميات</h1>
+      <p class="section__lead">كل عرض رياضي في المعرض تقف وراءه فكرة بسيطة تتكرر آلاف المرات. هنا شرح مختصر لكل واحد منها: ما الفكرة، كيف تعمل الخوارزمية خطوة بخطوة، وما القاعدة الرياضية التي تحكمها. لا تحتاج أكثر من رياضيات المدرسة لتتابع.</p>
+
+      <nav class="explain-toc" aria-label="محتويات الصفحة">
+        <a class="chip" href="#life">لعبة الحياة</a>
+        <a class="chip" href="#automata">الأوتوماتا الخلوية</a>
+        <a class="chip" href="#fractal">كسور ماندلبروت وجوليا</a>
+        <a class="chip" href="#gray-scott">تفاعل وانتشار</a>
+        <a class="chip" href="#chaos">لعبة الفوضى وأنظمة L</a>
+        <a class="chip" href="#voronoi">فورونوي وديلوني</a>
+        <a class="chip" href="#boids">الأسراب</a>
+        <a class="chip" href="#pendulum">البندول المزدوج والأجسام</a>
+        <a class="chip" href="#fluid">محاكاة الموائع</a>
+        <a class="chip" href="#metaballs">الكرات الفوقية</a>
+        <a class="chip" href="#particles">شبكة الجسيمات</a>
+        <a class="chip" href="#wfc">Wave Function Collapse</a>
+      </nav>
+
+      <article class="card explain" id="life">
+        <img class="explain__thumb" src="thumbs/game-of-life.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>لعبة الحياة</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>شبكة من المربعات، كل مربع إما «حي» أو «ميت». لا يوجد لاعب: نضع شكلاً ابتدائياً ثم نترك القاعدة تعمل وحدها. من قاعدة واحدة قصيرة تظهر أشكال تتحرك وتتكاثر وتتصادم، وهذا سرّ جمالها.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li>لكل خلية نعدّ جيرانها الأحياء من بين الخلايا الثماني المحيطة بها.</li>
+            <li>الخلية الحية تبقى حية إذا كان لها جاران أو ثلاثة، وتموت في غير ذلك (وحدة أو ازدحام).</li>
+            <li>الخلية الميتة تولد إذا كان لها ثلاثة جيران أحياء بالضبط.</li>
+            <li>تُحسب كل الخلايا معاً من الحالة القديمة، ثم تُستبدل الشبكة دفعة واحدة.</li>
+          </ol>
+          <h3>الرياضيات وراءها</h3>
+          <div class="formula" dir="ltr">next = 1 &nbsp;⇔&nbsp; n = 3 &nbsp;or&nbsp; (alive and n = 2)</div>
+          <p>حيث <span class="ltr">n</span> عدد الجيران الأحياء. القاعدة تُسمّى <span class="ltr">B3/S23</span>: ولادة عند 3، وبقاء عند 2 أو 3.</p>
+          <p class="explain__try"><strong>جرّب:</strong> ارسم خمس خلايا على شكل «الطائرة الشراعية» وراقبها تمشي قطرياً إلى ما لا نهاية.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/game-of-life/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="automata">
+        <img class="explain__thumb" src="thumbs/cellular-automata.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>الأوتوماتا الخلوية: قواعد ولفرام، نملة لانغتون، Wireworld</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>ثلاثة عوالم صغيرة تتبع القاعدة نفسها: كل خلية تنظر إلى جيرانها فقط ثم تقرر حالتها التالية. المدهش أن قواعد بهذه البساطة تُنتج فوضى، ونظاماً، وحتى دوائر كهربائية تعمل.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li><strong>قواعد ولفرام:</strong> صف واحد من الخلايا. كل خلية تنظر إلى نفسها وجارتيها، أي 8 حالات ممكنة. نكتب نتيجة كل حالة (0 أو 1) فنحصل على عدد ثنائي من 8 خانات، وهو رقم القاعدة من 0 إلى 255.</li>
+            <li><strong>نملة لانغتون:</strong> على مربع أبيض تدور النملة يميناً، وعلى الأسود يساراً، ثم تقلب لون المربع وتتقدم خطوة. بعد نحو عشرة آلاف خطوة عشوائية الشكل تبدأ فجأة ببناء «طريق سريع» منتظم.</li>
+            <li><strong>Wireworld:</strong> أربع حالات: فارغ، سلك، رأس إلكترون، ذيل إلكترون. الرأس يصير ذيلاً، والذيل يصير سلكاً، والسلك يصير رأساً إذا جاوره رأس أو رأسان بالضبط. بهذا تُبنى ديودات وبوابات منطقية.</li>
+          </ol>
+          <h3>الرياضيات وراءها</h3>
+          <div class="formula" dir="ltr">30 = 00011110₂ &nbsp;&nbsp;→&nbsp;&nbsp; 111→0, 110→0, 101→0, 100→1, 011→1, 010→1, 001→1, 000→0</div>
+          <p>القاعدة 30 تُنتج نمطاً يبدو عشوائياً تماماً، والقاعدة 110 ثبت أنها قادرة على أي حساب يقوم به الحاسوب.</p>
+          <p class="explain__try"><strong>جرّب:</strong> بدّل بين القاعدتين 30 و 90 و 110 وقارن الأشكال، ثم شغّل النملة وانتظر الطريق السريع.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/cellular-automata/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="fractal">
+        <img class="explain__thumb" src="thumbs/fractal-explorer.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>كسور ماندلبروت وجوليا</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>كل نقطة على الشاشة هي عدد مركّب <span class="ltr">c</span>. نُجري عليها عملية حسابية واحدة ونكررها: هل تبقى النتيجة صغيرة أم تهرب إلى اللانهاية؟ النقاط التي تبقى تشكّل مجموعة ماندلبروت، وحدودها شكل لا ينتهي تفصيله مهما كبّرت.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li>نبدأ من <span class="ltr">z = 0</span> ونكرر: نربّع <span class="ltr">z</span> ونضيف <span class="ltr">c</span>.</li>
+            <li>إذا تجاوز طول <span class="ltr">z</span> العدد 2 فالنقطة هاربة حتماً، ونتوقف.</li>
+            <li>نلوّن النقطة حسب عدد الخطوات التي احتاجتها لتهرب؛ النقاط التي لا تهرب تبقى سوداء.</li>
+            <li>في مجموعة جوليا نعكس الأدوار: نثبّت <span class="ltr">c</span> ونجعل نقطة الشاشة هي قيمة البداية <span class="ltr">z₀</span>.</li>
+          </ol>
+          <h3>الرياضيات وراءها</h3>
+          <div class="formula" dir="ltr">z<sub>n+1</sub> = z<sub>n</sub>² + c ,&nbsp;&nbsp; z<sub>0</sub> = 0 ,&nbsp;&nbsp; |z<sub>n</sub>| ≤ 2<br>ν = n + 1 − log₂( ln |z<sub>n</sub>| )</div>
+          <p>السطر الأول هو التكرار وشرط البقاء. والسطر الثاني عدد خطوات «كسري» نستعمله للحصول على تدرّج لوني ناعم بلا أشرطة.</p>
+          <p class="explain__try"><strong>جرّب:</strong> كبّر على حافة المجموعة مرات متتالية؛ ستجد نسخاً صغيرة من الشكل الكامل داخل نفسه.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/fractal-explorer/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="gray-scott">
+        <img class="explain__thumb" src="thumbs/reaction-diffusion.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>تفاعل وانتشار: نموذج Gray-Scott</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>مادتان كيميائيتان <span class="ltr">U</span> و <span class="ltr">V</span> على سطح. المادة <span class="ltr">V</span> «تأكل» <span class="ltr">U</span> لتتكاثر، وكلتاهما تنتشران كما ينتشر الحبر في الماء لكن بسرعتين مختلفتين. من هذا التنافس تولد بقع وخطوط تشبه جلد النمر والحمار الوحشي، وهي فكرة آلان تورنغ لتفسير نقوش الحيوانات.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li>في كل خلية من الشبكة نخزّن تركيز <span class="ltr">U</span> وتركيز <span class="ltr">V</span>.</li>
+            <li><strong>الانتشار:</strong> كل خلية تقترب من متوسط جيرانها.</li>
+            <li><strong>التفاعل:</strong> جزيء من <span class="ltr">U</span> مع جزيئين من <span class="ltr">V</span> يصير ثلاثة جزيئات <span class="ltr">V</span>.</li>
+            <li><strong>التغذية والإزالة:</strong> نضيف <span class="ltr">U</span> بمعدل <span class="ltr">f</span> ونزيل <span class="ltr">V</span> بمعدل <span class="ltr">f + k</span>، ثم نكرر.</li>
+          </ol>
+          <h3>الرياضيات وراءها</h3>
+          <div class="formula" dir="ltr">∂u/∂t = D<sub>u</sub>∇²u − u·v² + f·(1 − u)<br>∂v/∂t = D<sub>v</sub>∇²v + u·v² − (f + k)·v</div>
+          <p>الرمز <span class="ltr">∇²</span> (لابلاس) يعني ببساطة: متوسط الجيران ناقص قيمة الخلية نفسها. تغيير صغير في <span class="ltr">f</span> و <span class="ltr">k</span> ينقل النمط من بقع إلى خطوط إلى متاهات.</p>
+          <p class="explain__try"><strong>جرّب:</strong> اختر نمطاً جاهزاً ثم ارسم بالفأرة لتضيف المادة <span class="ltr">V</span> وشاهد النقش ينمو من مكان الرسم.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/reaction-diffusion/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="chaos">
+        <img class="explain__thumb" src="thumbs/chaos-game.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>لعبة الفوضى وأنظمة L</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>طريقتان لرسم الكسور. في الأولى نرمي نرداً ونرسم نقطة، آلاف المرات، فيظهر شكل منتظم من عشوائية تامة. في الثانية نكتب جملة من حروف ونستبدل حروفها مراراً بقاعدة ثابتة، ثم نقرأ الجملة كأوامر رسم، فتنمو نبتة أو ندفة ثلج.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li><strong>لعبة الفوضى:</strong> نختار ثلاثة رؤوس لمثلث ونقطة بداية أياً كانت.</li>
+            <li>نختار رأساً عشوائياً، ننتقل إلى منتصف المسافة نحوه، ونرسم نقطة. نكرر ذلك آلاف المرات فيظهر مثلث سيربنسكي.</li>
+            <li><strong>أنظمة L:</strong> نبدأ بجملة مثل <span class="ltr">F</span> وقاعدة مثل <span class="ltr">F → F+F−−F+F</span>، ونطبّق القاعدة على كل حرف عدة مرات.</li>
+            <li>«السلحفاة» تقرأ الناتج: <span class="ltr">F</span> تقدّم وارسم، <span class="ltr">+</span> دُر يساراً، <span class="ltr">−</span> دُر يميناً.</li>
+          </ol>
+          <h3>الرياضيات وراءها</h3>
+          <div class="formula" dir="ltr">p<sub>n+1</sub> = ½·(p<sub>n</sub> + V<sub>i</sub>) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; (x, y) → (a·x + b·y + e ,&nbsp; c·x + d·y + f)</div>
+          <p>الصيغة الأولى خطوة لعبة الفوضى نحو الرأس <span class="ltr">V<sub>i</sub></span>. الثانية تحويل تآلفي عام؛ بأربعة تحويلات فقط باحتمالات مختلفة نحصل على سرخس بارنسلي.</p>
+          <p class="explain__try"><strong>جرّب:</strong> عدّل الأرقام في جدول التحويلات وشاهد الشكل يتبدل، أو زد عدد مرات التكرار في نظام L وراقب طول الجملة يتضاعف.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/chaos-game/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="voronoi">
+        <img class="explain__thumb" src="thumbs/voronoi-delaunay.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>فورونوي وديلوني</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>تخيّل صيدليات على خريطة مدينة. خلية فورونوي لصيدلية هي كل الأماكن التي تكون هذه الصيدلية أقرب إليها من أي صيدلية أخرى. وإذا وصلنا كل صيدليتين متجاورتين بخط نحصل على شبكة مثلثات اسمها تثليث ديلوني.</p>
+          <h3>كيف تعمل؟ (خوارزمية Bowyer–Watson)</h3>
+          <ol>
+            <li>نبدأ بمثلث كبير جداً يحيط بكل النقاط.</li>
+            <li>نضيف النقاط واحدة واحدة. عند كل نقطة جديدة نحذف كل مثلث تقع النقطة داخل دائرته المحيطة.</li>
+            <li>الحذف يترك فجوة مضلّعة؛ نصل النقطة الجديدة بكل أضلاعها فتمتلئ بمثلثات جديدة.</li>
+            <li>مراكز الدوائر المحيطة بالمثلثات هي رؤوس خلايا فورونوي؛ نصل مراكز المثلثات المتجاورة فنحصل على المخطط.</li>
+          </ol>
+          <h3>الرياضيات وراءها</h3>
+          <div class="formula" dir="ltr">Cell(p<sub>i</sub>) = { x : |x − p<sub>i</sub>| ≤ |x − p<sub>j</sub>| &nbsp;for all j }</div>
+          <p>شرط ديلوني: لا تقع أي نقطة داخل الدائرة المحيطة بأي مثلث. وتنعيم لويد ينقل كل نقطة إلى مركز ثقل خليتها ويكرر، فتتوزع النقاط بانتظام.</p>
+          <p class="explain__try"><strong>جرّب:</strong> أضف نقاطاً بالنقر، ثم شغّل تنعيم لويد وراقب الخلايا تقترب من أشكال سداسية.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/voronoi-delaunay/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="boids">
+        <img class="explain__thumb" src="thumbs/boids.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>الأسراب: Boids</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>سرب الطيور لا قائد له. كل طائر يرى جيرانه القريبين فقط ويتبع ثلاث قواعد بسيطة، ومن مجموعها تظهر حركة السرب المتناسقة.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li><strong>التباعد:</strong> ابتعد عن الجار إذا اقترب أكثر من اللازم.</li>
+            <li><strong>المحاذاة:</strong> وجّه سرعتك نحو متوسط اتجاه جيرانك.</li>
+            <li><strong>التماسك:</strong> اقترب من مركز جيرانك.</li>
+            <li>نجمع القوى الثلاث بأوزانها، نحدّ السرعة القصوى، ونحرّك الطائر، وهكذا في كل إطار.</li>
+          </ol>
+          <h3>الرياضيات وراءها</h3>
+          <div class="formula" dir="ltr">v ← v + w<sub>s</sub>·S + w<sub>a</sub>·A + w<sub>c</sub>·C &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; φ = | Σ v<sub>i</sub> / |v<sub>i</sub>| | / N</div>
+          <p>البحث عن الجيران بمقارنة كل طائر بكل طائر يحتاج <span class="ltr">n(n−1)/2</span> مقارنة. الشجرة الرباعية (<span class="ltr">Quadtree</span>) تقسّم المستوي إلى أربعة مربعات مراراً، فنفحص المربعات القريبة فقط. و <span class="ltr">φ</span> مقياس النظام: 0 فوضى تامة، 1 الجميع في اتجاه واحد.</p>
+          <p class="explain__try"><strong>جرّب:</strong> اجعل وزن المحاذاة صفراً وراقب السرب يتفكك، ثم بدّل بين البحث المباشر والشجرة الرباعية وقارن عدد المقارنات.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/boids/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="pendulum">
+        <img class="explain__thumb" src="thumbs/pendulum-nbody.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>البندول المزدوج والأجسام المتعددة</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>بندول معلّق في طرف بندول آخر. حركته تتبع قوانين نيوتن بدقة، ومع ذلك فإن فرقاً ضئيلاً جداً في زاوية البداية يعطي بعد ثوانٍ حركة مختلفة تماماً. هذه هي «الفوضى». والمثال الثاني كواكب ونجوم تتجاذب كلها مع بعضها.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li>القوانين الفيزيائية تعطينا التسارع في كل لحظة، لا الموضع مباشرة.</li>
+            <li>الحاسوب يتقدم بخطوات زمنية صغيرة <span class="ltr">dt</span>: من التسارع نحسب السرعة الجديدة، ومن السرعة الموضع الجديد.</li>
+            <li>طريقة أويلر أبسط لكنها تُراكم الخطأ فتزداد الطاقة زيفاً؛ طريقة <span class="ltr">RK4</span> تقيس الميل أربع مرات في كل خطوة وتأخذ متوسطاً موزوناً، فتكون أدق بكثير.</li>
+            <li>في الأجسام المتعددة نحسب جاذبية كل جسم على كل جسم. خوارزمية <span class="ltr">Barnes–Hut</span> تعامل المجموعة البعيدة ككتلة واحدة في مركز ثقلها لتختصر الحساب.</li>
+          </ol>
+          <h3>الرياضيات وراءها</h3>
+          <div class="formula" dir="ltr">y<sub>n+1</sub> = y<sub>n</sub> + (dt/6)·(k₁ + 2k₂ + 2k₃ + k₄) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; F = G·m₁·m₂ / r²</div>
+          <p>الحساب المباشر للجاذبية يكلّف <span class="ltr">n²</span> عملية، ومع <span class="ltr">Barnes–Hut</span> ينخفض إلى نحو <span class="ltr">n·log n</span>. ومنحنى الطاقة في العرض يكشف جودة طريقة التكامل: كلما بقي أفقياً كانت الطريقة أفضل.</p>
+          <p class="explain__try"><strong>جرّب:</strong> شغّل مجموعة البندولات المتقاربة وراقبها تبدأ معاً ثم تفترق، وبدّل بين أويلر و <span class="ltr">RK4</span> وانظر إلى منحنى الطاقة.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/pendulum-nbody/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="fluid">
+        <img class="explain__thumb" src="thumbs/fluid-sim.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>محاكاة الموائع: Stable Fluids</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>نقسّم السائل إلى شبكة مربعات، وفي كل مربع نخزّن سرعة الجريان وكمية الصبغة. حركة الفأرة تدفع السائل، والخوارزمية تحسب كيف ينتقل الدفع والصبغة من مربع إلى آخر دون أن «ينفجر» الحساب مهما كبرت الخطوة الزمنية.</p>
+          <h3>كيف تعمل؟ (أربع خطوات في كل إطار)</h3>
+          <ol>
+            <li><strong>القوى:</strong> نضيف دفعة الفأرة إلى السرعة والصبغة.</li>
+            <li><strong>الانتشار:</strong> اللزوجة تجعل كل مربع يقترب من جيرانه.</li>
+            <li><strong>النقل:</strong> لكل مربع نسأل: من أين جاء ما فيه الآن؟ نرجع خطوة إلى الوراء عكس السرعة ونأخذ القيمة من هناك. هذه الحيلة هي سبب الاستقرار.</li>
+            <li><strong>الإسقاط:</strong> نصحّح السرعة حتى يكون ما يدخل كل مربع مساوياً لما يخرج منه، فالسائل لا ينضغط.</li>
+          </ol>
+          <h3>الرياضيات وراءها</h3>
+          <div class="formula" dir="ltr">∇·u = 0 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ∇²p = ∇·u &nbsp;&nbsp;→&nbsp;&nbsp; u ← u − ∇p</div>
+          <p>الشرط الأول يقول إن التباعد صفر (لا انضغاط). لتحقيقه نحلّ معادلة بواسون للضغط <span class="ltr">p</span> بالتكرار، ثم نطرح تدرّج الضغط من السرعة.</p>
+          <p class="explain__try"><strong>جرّب:</strong> اسحب الفأرة بسرعة لتصنع دوامات، وراقب في لوحة القيم كيف ينخفض التباعد بعد خطوة الإسقاط.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/fluid-sim/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="metaballs">
+        <img class="explain__thumb" src="thumbs/metaballs.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>الكرات الفوقية و Marching Squares</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>كرات تندمج عند اقترابها كقطرات الزئبق. كل كرة تنشر حولها «حقلاً» قوياً قربها وضعيفاً بعيداً عنها، ونرسم الخط الذي يساوي الحقل عنده قيمة معيّنة، تماماً كخطوط الارتفاع على الخرائط. السؤال: كيف نرسم هذا الخط بسرعة؟</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li>نحسب قيمة الحقل عند زوايا شبكة من المربعات.</li>
+            <li>كل زاوية إما داخل الشكل (قيمتها فوق العتبة) أو خارجه. أربع زوايا تعطي 16 حالة ممكنة للمربع.</li>
+            <li>جدول جاهز يخبرنا لكل حالة أيّ الأضلاع يقطعها الخط.</li>
+            <li>نحدّد نقطة القطع على الضلع بدقة بالاستيفاء الخطي بين قيمتي الزاويتين، ثم نصل القطع في خط متصل.</li>
+          </ol>
+          <h3>الرياضيات وراءها</h3>
+          <div class="formula" dir="ltr">f(x, y) = Σ r<sub>i</sub>² / ((x − x<sub>i</sub>)² + (y − y<sub>i</sub>)²) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; t = (T − f<sub>a</sub>) / (f<sub>b</sub> − f<sub>a</sub>)</div>
+          <p>الشكل هو المنطقة التي فيها <span class="ltr">f ≥ T</span>، و <span class="ltr">t</span> موضع القطع على الضلع بين الزاويتين <span class="ltr">a</span> و <span class="ltr">b</span>. عدد الحالات <span class="ltr">2⁴ = 16</span>، وحالتان منها (السرج) لهما حلّان فنحسمهما بقيمة مركز المربع.</p>
+          <p class="explain__try"><strong>جرّب:</strong> أطفئ الاستيفاء لترى الخط متدرّجاً كالسلالم، ثم أعد تشغيله ليصير ناعماً.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/metaballs/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="particles">
+        <img class="explain__thumb" src="thumbs/particle-network.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>شبكة الجسيمات: الرياضيات مرئية</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>نقاط تتحرك وترتد عن الحواف، ونرسم خطاً بين كل نقطتين متقاربتين، فتظهر شبكة حيّة كالتي في خلفية هذا الموقع. ثم نطلب من النقاط أن تصطف على منحنى رياضي: دائرة، وردة، قلب.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li>كل نقطة لها موضع وسرعة؛ في كل إطار نضيف السرعة إلى الموضع ونعكسها عند الحافة.</li>
+            <li>لكل زوج نحسب المسافة بنظرية فيثاغورس، وإذا كانت أصغر من <span class="ltr">R</span> نرسم خطاً يزداد وضوحه كلما اقتربتا.</li>
+            <li>الفأرة تدفع النقاط القريبة بقوة تضعف مع المسافة، والاحتكاك يُهدّئ السرعة تدريجياً.</li>
+            <li>عند اختيار شكل، تُعطى كل نقطة هدفاً على المنحنى ويشدّها إليه «نابض».</li>
+          </ol>
+          <h3>الرياضيات وراءها</h3>
+          <div class="formula" dir="ltr">d = √(Δx² + Δy²) ,&nbsp;&nbsp; α = 1 − d/R &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; x = sin(a·t + δ) ,&nbsp; y = sin(b·t) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; r = cos(k·θ)</div>
+          <p>الأولى المسافة وشفافية الخط، والثانية منحنى ليساجو، والثالثة الوردة في الإحداثيات القطبية. عدد الأزواج <span class="ltr">n(n−1)/2</span>، ولهذا نستعمل الشجرة الرباعية عند كثرة النقاط.</p>
+          <p class="explain__try"><strong>جرّب:</strong> افتح لوحة الرياضيات في العرض وراقب القيم تتغير حيّةً، وغيّر <span class="ltr">k</span> في الوردة لترى عدد البتلات يتبدل.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/particle-network/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="wfc">
+        <img class="explain__thumb" src="thumbs/wave-function-collapse.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Wave Function Collapse</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>تشبه حلّ السودوكو. لدينا مجموعة بلاطات (قطع أنابيب مثلاً) وقاعدة واحدة: حواف البلاطات المتجاورة يجب أن تتطابق. في البداية كل خانة يمكن أن تكون أي بلاطة، ثم نحسم الخانات واحدة واحدة حتى تمتلئ الشبكة بنقش متصل بلا أخطاء.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li>نختار الخانة الأقل احتمالات، أي الأقل «إنتروبيا».</li>
+            <li><strong>الحسم:</strong> نختار لها بلاطة واحدة عشوائياً حسب أوزان البلاطات.</li>
+            <li><strong>النشر:</strong> نحذف من الجيران كل بلاطة لم تعد تتطابق، ثم من جيران الجيران، حتى يستقر كل شيء.</li>
+            <li>نكرر. وإذا بقيت خانة بلا أي احتمال فهذا تناقض، فنعيد المحاولة ببذرة عشوائية جديدة.</li>
+          </ol>
+          <h3>الرياضيات وراءها</h3>
+          <div class="formula" dir="ltr">H = log(Σ w<sub>i</sub>) − (Σ w<sub>i</sub>·log w<sub>i</sub>) / Σ w<sub>i</sub></div>
+          <p>هذه إنتروبيا شانون للخانة، و <span class="ltr">w<sub>i</sub></span> أوزان البلاطات التي ما زالت ممكنة فيها. كلما قلّت الاحتمالات صغرت <span class="ltr">H</span>، ولذلك نبدأ دائماً من الخانة الأصغر إنتروبيا لنتجنّب التناقضات.</p>
+          <p class="explain__try"><strong>جرّب:</strong> فعّل «تلوين الإنتروبيا» واضغط «خطوة» مرات متتالية لترى كيف ينتشر الحسم من خانة إلى جيرانها.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/wave-function-collapse/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <p class="section__more"><a class="btn" href="projects-ar.html?filter=mathe-demo">كل العروض الرياضية</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 محمد مهند الطحان<span class="footer__sep">·</span><a href="datenschutz.html">سياسة الخصوصية (بالألمانية)</a><span class="footer__sep">·</span>لا ملفات تعريف ارتباط، لا تتبّع.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

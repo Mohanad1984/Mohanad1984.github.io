@@ -102,7 +102,7 @@ window.PORTFOLIO_PROJECTS = [
 | Feld | Werte |
 |---|---|
 | `id` | eindeutig, nur Kleinbuchstaben/Bindestrich |
-| `category` | `produkt`, `werkzeug`, `mathe-demo`, `lernprojekt` (bestimmt den Filter-Chip) |
+| `category` | `produkt`, `werkzeug`, `fork`, `mathe-demo`, `lernprojekt` (bestimmt den Filter-Chip) |
 | `year` | Text oder `null` (wird dann nicht angezeigt) |
 | `status` | `live`, `lokal`, `privat`, `in-arbeit`, `im-einsatz` (bestimmt Farbe und Text des Badges) |
 | `title`, `summary` | je ein Objekt mit `de`, `en`, `ar`; 1–2 Sätze für `summary` |
@@ -112,6 +112,7 @@ window.PORTFOLIO_PROJECTS = [
 | `links.demo` | optional, externe URL (Produkte wie Jadaul) → ebenfalls „Öffnen ↗“ |
 | `links.repo` | optional, eine URL **oder** eine Liste von URLs → Button(s) „Code auf GitHub“ |
 | `highlight` | `true` = wird in der Galerie vor allen anderen gezeigt |
+| `explain` | optional, `{ "ar": "algorithms-ar.html#anker" }` → Knopf „الشرح“ auf der arabischen Galerie; die Erklärtexte stehen direkt in `algorithms-ar.html` |
 
 Karten ohne `thumb` bekommen eine Platzhalter-Kachel mit Initialen; Karten ohne `demo` und
 ohne `links.demo` (z. B. SMS-Portal, SmartShop) haben keinen Button.

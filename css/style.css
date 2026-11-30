@@ -840,3 +840,52 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
   .card { padding: 1.2rem; }
   .section { padding: 3rem 0; }
 }
+
+/* ------------------------------------------------ Erklärseite (algorithms-ar) */
+.explain-toc { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2rem; }
+.explain-toc .chip { text-decoration: none; color: var(--text); }
+.explain-toc .chip:hover { border-color: var(--accent); color: var(--accent); }
+.explain {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 1.5rem;
+  scroll-margin-top: 5.5rem;
+}
+.explain__thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.explain__body h2 { margin: 0 0 .6rem; font-size: 1.35rem; }
+.explain__body h3 {
+  margin: 1.1rem 0 .35rem;
+  font-size: .95rem;
+  color: var(--accent);
+}
+.explain__body p, .explain__body li { line-height: 1.9; }
+.explain__body p { margin: 0 0 .6rem; }
+.explain__body ol { margin: 0; padding-inline-start: 1.4rem; }
+.explain__body li { margin-bottom: .3rem; }
+.explain__try { color: var(--muted); }
+.formula {
+  margin: .5rem 0 .8rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--accent-2);
+  border-radius: 10px;
+  background: var(--hover);
+  font-family: var(--font-math);
+  font-size: 1.08rem;
+  line-height: 1.8;
+  text-align: left;
+  overflow-x: auto;
+  unicode-bidi: isolate;
+}
+@media (max-width: 760px) {
+  .explain { grid-template-columns: minmax(0, 1fr); }
+}
