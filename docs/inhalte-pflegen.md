@@ -102,7 +102,7 @@ window.PORTFOLIO_PROJECTS = [
 | Feld | Werte |
 |---|---|
 | `id` | eindeutig, nur Kleinbuchstaben/Bindestrich |
-| `category` | `produkt`, `mathe-demo`, `lernprojekt` (bestimmt den Filter-Chip) |
+| `category` | `produkt`, `werkzeug`, `mathe-demo`, `lernprojekt` (bestimmt den Filter-Chip) |
 | `year` | Text oder `null` (wird dann nicht angezeigt) |
 | `status` | `live`, `lokal`, `privat`, `in-arbeit`, `im-einsatz` (bestimmt Farbe und Text des Badges) |
 | `title`, `summary` | je ein Objekt mit `de`, `en`, `ar`; 1–2 Sätze für `summary` |
@@ -114,12 +114,12 @@ window.PORTFOLIO_PROJECTS = [
 | `highlight` | `true` = wird in der Galerie vor allen anderen gezeigt |
 
 Karten ohne `thumb` bekommen eine Platzhalter-Kachel mit Initialen; Karten ohne `demo` und
-ohne `links.demo` (SmartPOS, Schulverwaltung, Quiz-Plattform) haben keinen Button.
+ohne `links.demo` (z. B. SMS-Portal, SmartShop) haben keinen Button.
 `npm test` verlangt, dass jede in `demo`/`thumb` genannte Datei wirklich existiert, und dass
 `status: "live"` nur mit `demo` oder `links.demo` vorkommt.
 Die Reihenfolge in der Datei ist die Reihenfolge auf der Seite (Highlights zuerst).
 Ein Filter lässt sich verlinken: `projekte.html?filter=mathe-demo` (auch `produkt`,
-`lernprojekt`); so verweisen die Startseiten-Karten auf die passende Kategorie.
+`werkzeug`, `lernprojekt`); so verweisen die Startseiten-Karten auf die passende Kategorie.
 
 ### Ein Projekt ohne Demo hinzufügen (z. B. ein Produkt)
 

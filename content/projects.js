@@ -3,8 +3,8 @@
  * beim Öffnen per Doppelklick (file://). Bitte JSON-Stil beibehalten: doppelte Anführungszeichen,
  * kein abschließendes Komma – tools/check-links.js prüft den Inhalt als JSON.
  *
- * Felder: id, category (produkt | mathe-demo | lernprojekt), year (Text oder null),
- *         status (live | lokal | privat | in-arbeit), title {de,en,ar}, summary {de,en,ar}, tags [],
+ * Felder: id, category (produkt | werkzeug | mathe-demo | lernprojekt), year (Text oder null),
+ *         status (live | lokal | privat | in-arbeit | im-einsatz), title {de,en,ar}, summary {de,en,ar}, tags [],
  *         demo  = relativer Pfad zur gebündelten Demo ("demos/<slug>/index.html", siehe tools/demos.config.js),
  *         thumb = Vorschaubild ("thumbs/<slug>.png", erzeugt von tools/make-thumbs.js),
  *         links {demo?: externe URL, repo?: URL oder Liste}, highlight (true = zuerst anzeigen).
@@ -42,47 +42,173 @@ window.PORTFOLIO_PROJECTS = [
     "highlight": true
   },
   {
-    "id": "smartpos",
+    "id": "khutwa",
+    "category": "produkt",
+    "year": "2026",
+    "status": "live",
+    "title": { "de": "Khutwa (خطوة) – Mathe-Lernplattform", "en": "Khutwa (خطوة) – maths learning platform", "ar": "خطوة – منصة تعلّم الرياضيات" },
+    "summary": {
+      "de": "Interaktive Lernplattform für Mathematik nach dem syrischen Lehrplan: Lehrkräfte bauen Lektionen aus Theorie-Karten, Schritt-Puzzles und Auswahlaufgaben, Schülerinnen und Schüler gehen den Lernweg Schritt für Schritt. Arabisch von rechts nach links, Formeln mit KaTeX. Online erreichbar, Anmeldung erforderlich.",
+      "en": "Interactive maths learning platform following the Syrian curriculum: teachers assemble lessons from theory cards, step puzzles and multiple-choice tasks, students walk through the learning path step by step. Arabic right-to-left, formulas with KaTeX. Online, sign-in required.",
+      "ar": "منصة تفاعلية لتعلّم الرياضيات وفق المنهاج السوري: يبني المعلّم الدرس من بطاقات شرح وألغاز خطوات وأسئلة اختيار، ويسير الطالب في مسار التعلّم خطوة بخطوة. واجهة عربية من اليمين إلى اليسار وصيغ رياضية بـ KaTeX. متاحة على الإنترنت وتتطلب تسجيل الدخول."
+    },
+    "tags": ["Angular 21", "ASP.NET Core 10", "SQL Server", "KaTeX"],
+    "thumb": "thumbs/khutwa.png",
+    "links": { "demo": "https://khutwa.m-groups.eu/login" },
+    "highlight": false
+  },
+  {
+    "id": "smartmathgen",
     "category": "produkt",
     "year": "2026",
     "status": "in-arbeit",
-    "title": { "de": "SmartPOS – SaaS-Kassensystem", "en": "SmartPOS – SaaS point-of-sale system", "ar": "SmartPOS – نظام نقاط بيع سحابي" },
+    "title": { "de": "SmartMathGen – Arbeitsblatt-Generator für Mathematik", "en": "SmartMathGen – maths worksheet generator", "ar": "SmartMathGen – مولّد أوراق عمل الرياضيات" },
     "summary": {
-      "de": "Mandantenfähiges Kassensystem als SaaS: Artikel, Belege, Zahlungen und Auswertungen in einer modernen .NET-Anwendung mit SQL Server. Aktuell im Aufbau.",
-      "en": "Multi-tenant point-of-sale system as SaaS: items, receipts, payments and reports in a modern .NET application on SQL Server. Currently under construction.",
-      "ar": "نظام نقاط بيع سحابي (SaaS) متعدد المستأجرين: الأصناف والفواتير والمدفوعات والتقارير في تطبيق .NET حديث مع SQL Server. قيد التطوير حالياً."
+      "de": "Aus Thema, Optionen und Startwert (Seed) entstehen Mathematikaufgaben, deren Lösung konstruktiv miterzeugt wird – als druckfertiges A4-Arbeitsblatt mit Antwortblatt und Lehrerexemplar. Themenkatalog nach dem syrischen Lehrplan, Arabisch zuerst, dazu Deutsch und Englisch. Desktop-App mit Formelsatz in KaTeX.",
+      "en": "Topic, options and a seed go in, maths exercises come out – each with a solution that is constructed alongside it – as a print-ready A4 worksheet with answer sheet and teacher copy. Topic catalogue following the Syrian curriculum, Arabic first, plus German and English. Desktop app with KaTeX typesetting.",
+      "ar": "من الموضوع والخيارات وقيمة البذرة (Seed) تتولّد مسائل رياضيات يُبنى حلّها معها – على شكل ورقة عمل A4 جاهزة للطباعة مع ورقة الإجابات ونسخة المعلّم. فهرس المواضيع وفق المنهاج السوري، بالعربية أولاً ثم الألمانية والإنجليزية. تطبيق سطح مكتب مع تنضيد الصيغ بـ KaTeX."
     },
-    "tags": [".NET", "SQL Server", "SaaS"],
+    "tags": [".NET 10", "WPF", "Blazor Hybrid", "KaTeX"],
+    "thumb": "thumbs/smartmathgen.png",
+    "links": {},
+    "highlight": false
+  },
+  {
+    "id": "araberp",
+    "category": "produkt",
+    "year": "2026",
+    "status": "in-arbeit",
+    "title": { "de": "ArabERP – Buchhaltung, Lager und Verkauf für den arabischen Markt", "en": "ArabERP – accounting, inventory and sales for the Arab market", "ar": "ArabERP – محاسبة ومستودعات ونقاط بيع للسوق العربي" },
+    "summary": {
+      "de": "Windows-Desktop-ERP für Syrien, Jordanien und den Libanon: doppelte Buchführung, Lager, Verkaufsbildschirm (POS) und Berichte, mehrere Währungen mit Tageskurs, Oberfläche auf Arabisch und Englisch. Seitenlayout, PDF- und Excel-Ausgabe sind eigener Code; abgesichert durch über 1 300 automatische Tests.",
+      "en": "Windows desktop ERP for Syria, Jordan and Lebanon: double-entry accounting, inventory, a point-of-sale screen and reports, several currencies with daily rates, user interface in Arabic and English. Page layout, PDF and Excel output are my own code; backed by more than 1,300 automated tests.",
+      "ar": "برنامج ERP لسطح المكتب (ويندوز) لسوريا والأردن ولبنان: محاسبة بالقيد المزدوج، مستودعات، شاشة بيع (POS) وتقارير، عدة عملات بسعر صرف يومي، وواجهة بالعربية والإنجليزية. تخطيط الصفحات وإخراج PDF و Excel كود خاص، مع أكثر من 1300 اختبار آلي."
+    },
+    "tags": ["C#", ".NET 10", "WPF", "EF Core", "SQL Server"],
+    "thumb": "thumbs/araberp.png",
+    "links": {},
+    "highlight": false
+  },
+  {
+    "id": "smartpos",
+    "category": "produkt",
+    "year": "2026",
+    "status": "live",
+    "title": { "de": "SmartPOS – Faktura und Warenwirtschaft als SaaS", "en": "SmartPOS – invoicing and inventory as SaaS", "ar": "SmartPOS – فوترة وإدارة مخزون سحابية" },
+    "summary": {
+      "de": "Mandantenfähige Faktura- und Warenwirtschaftssoftware als SaaS: Artikel, Rechnungen, Zahlungseingänge mit offenen Posten und Auswertungen – gebaut mit Blazor auf .NET 10 und SQL Server. Online erreichbar, Anmeldung erforderlich.",
+      "en": "Multi-tenant invoicing and inventory software as SaaS: items, invoices, incoming payments with open items and reports – built with Blazor on .NET 10 and SQL Server. Online, sign-in required.",
+      "ar": "برنامج فوترة وإدارة مخزون سحابي (SaaS) متعدد المستأجرين: الأصناف والفواتير والمقبوضات مع الذمم المفتوحة والتقارير – مبني بـ Blazor على .NET 10 مع SQL Server. متاح على الإنترنت ويتطلب تسجيل الدخول."
+    },
+    "tags": ["Blazor", ".NET 10", "SQL Server", "SaaS"],
+    "thumb": "thumbs/smartpos.png",
+    "links": { "demo": "https://pos.m-groups.eu/login" },
+    "highlight": false
+  },
+  {
+    "id": "noteh",
+    "category": "produkt",
+    "year": "2026",
+    "status": "in-arbeit",
+    "title": { "de": "Noteh (نوطة) – Arbeitsblätter für Lehrkräfte", "en": "Noteh (نوطة) – worksheets for teachers", "ar": "نوطة – أوراق عمل للمعلّمين" },
+    "summary": {
+      "de": "Web-Editor, mit dem Lehrkräfte druckfertige A4-Arbeitsblätter und Unterrichtsnotizen erstellen: Bausteine, Vorlagen, Schulkopf und Formeln, Arabisch von rechts nach links, Ausgabe als PDF. Gemeinschaftsprojekt im Dreierteam, derzeit als Beta.",
+      "en": "Web editor for teachers to create print-ready A4 worksheets and lesson notes: building blocks, templates, school header and formulas, Arabic right-to-left, PDF output. A joint project by a team of three, currently in beta.",
+      "ar": "محرّر ويب يُعدّ به المعلّمون أوراق عمل ونوطات A4 جاهزة للطباعة: قوالب وعناصر جاهزة وترويسة المدرسة وصيغ رياضية، بالعربية من اليمين إلى اليسار، مع إخراج PDF. مشروع مشترك لفريق من ثلاثة، حالياً نسخة تجريبية."
+    },
+    "tags": ["Angular 21", "ASP.NET Core 10", "PostgreSQL", "KaTeX"],
+    "thumb": "thumbs/noteh.png",
     "links": {},
     "highlight": false
   },
   {
     "id": "schulverwaltung",
     "category": "produkt",
-    "year": null,
-    "status": "privat",
-    "title": { "de": "Schulverwaltungssystem", "en": "School management system", "ar": "نظام إدارة المدرسة" },
+    "year": "2024–2026",
+    "status": "in-arbeit",
+    "title": { "de": "SMS-Portal – Schulverwaltung", "en": "SMS Portal – school management", "ar": "SMS Portal – نظام إدارة المدرسة" },
     "summary": {
-      "de": "Verwaltung von Schülern, Klassen und Noten mit einem Angular-Frontend und einer .NET-API. Nicht öffentlich erreichbar.",
-      "en": "Administration of students, classes and grades with an Angular front end and a .NET API. Not publicly available.",
-      "ar": "إدارة الطلاب والصفوف والدرجات بواجهة Angular وواجهة برمجية .NET. غير متاح للعموم."
+      "de": "Schulverwaltung für syrische Schulen: Register für Anwesenheit, Noten, Zeugnisse, Personal und Schriftverkehr, ein Portal für Eltern und Schüler und Drucke nach den amtlichen Vorlagen. Rollen und Rechte über eine Matrix, schulische Regeln im Schulprofil statt im Code. Pilotversion für eine Schule, nicht öffentlich.",
+      "en": "School management for Syrian schools: registers for attendance, grades, report cards, staff and correspondence, a portal for parents and students, and printouts that follow the official forms. Roles and permissions via a matrix, school rules kept in the school profile rather than in code. Pilot version for one school, not public.",
+      "ar": "نظام إدارة مدرسية للمدارس السورية: سجلات الدوام والدرجات والجلاءات والعاملين والديوان، بوابة لأولياء الأمور والتلاميذ، ومطبوعات مطابقة للنماذج الرسمية. الأدوار والصلاحيات عبر مصفوفة، وقواعد المدرسة في ملف المدرسة لا في الكود. نسخة تجريبية لمدرسة واحدة، غير متاحة للعموم."
     },
-    "tags": [".NET", "Angular"],
+    "tags": ["ASP.NET Core MVC", ".NET 10", "Dapper", "SQL Server"],
     "links": {},
     "highlight": false
   },
   {
     "id": "quiz-plattform",
     "category": "produkt",
-    "year": null,
-    "status": "in-arbeit",
+    "year": "2026",
+    "status": "live",
     "title": { "de": "Quiz-Plattform", "en": "Quiz platform", "ar": "منصة اختبارات" },
     "summary": {
-      "de": "Plattform für Prüfungen und Quizze: Fragenpools, verschiedene Testarten, automatische Bewertung von Auswahlfragen und manuelle Korrektur durch Prüfende. In Arbeit.",
-      "en": "Platform for exams and quizzes: question pools, several test types, automatic grading of multiple-choice questions and manual grading by examiners. Work in progress.",
-      "ar": "منصة للاختبارات والمسابقات: بنوك أسئلة، أنواع اختبارات متعددة، تصحيح تلقائي لأسئلة الاختيار وتصحيح يدوي من قبل المصحّح. قيد العمل."
+      "de": "Plattform für Prüfungen und Quizze: Fragenpools, verschiedene Testarten, automatische Bewertung von Auswahlfragen und manuelle Korrektur durch Prüfende. Online erreichbar, Anmeldung erforderlich.",
+      "en": "Platform for exams and quizzes: question pools, several test types, automatic grading of multiple-choice questions and manual grading by examiners. Online, sign-in required.",
+      "ar": "منصة للاختبارات والمسابقات: بنوك أسئلة، أنواع اختبارات متعددة، تصحيح تلقائي لأسئلة الاختيار وتصحيح يدوي من قبل المصحّح. متاحة على الإنترنت وتتطلب تسجيل الدخول."
     },
-    "tags": [".NET", "Angular"],
+    "tags": ["ASP.NET Core", "Angular", "SQL Server"],
+    "thumb": "thumbs/quiz-plattform.png",
+    "links": { "demo": "https://quiz.m-groups.eu/login" },
+    "highlight": false
+  },
+  {
+    "id": "smartshop",
+    "category": "produkt",
+    "year": "2026",
+    "status": "lokal",
+    "title": { "de": "SmartShop (Fork) – Onlineshop mit Verwaltungsbereich", "en": "SmartShop (fork) – online shop with back office", "ar": "SmartShop (نسخة مطوَّرة) – متجر إلكتروني مع لوحة إدارة" },
+    "summary": {
+      "de": "Fork eines zugekauften Shopsystems, von mir geprüft, abgesichert und umgebaut: Anmeldung per Einmalcode mit Versuchs- und Ratenbegrenzung, serverseitig geprüfter Bestell- und Zahlungsablauf, eigenes zweisprachiges Design ohne das ursprüngliche Theme, arabische Texte durchgängig in Unicode. Läuft lokal.",
+      "en": "Fork of a purchased shop system that I audited, hardened and rebuilt: one-time-code sign-in with attempt and rate limits, server-side validated order and payment flow, my own bilingual design without the original theme, Arabic text in Unicode throughout. Runs locally.",
+      "ar": "نسخة مطوَّرة (Fork) من نظام متجر مُشترى، دققتُه وحصّنتُه وأعدتُ بناءه: تسجيل دخول برمز لمرة واحدة مع حدود للمحاولات، مسار طلب ودفع يُتحقَّق منه على الخادم، تصميم خاص ثنائي اللغة بدلاً من القالب الأصلي، ونصوص عربية بترميز Unicode. يعمل محلياً."
+    },
+    "tags": ["Fork", "ASP.NET MVC 5", ".NET Framework 4.8", "SQL Server"],
+    "links": {},
+    "highlight": false
+  },
+  {
+    "id": "qari",
+    "category": "werkzeug",
+    "year": "2026",
+    "status": "in-arbeit",
+    "title": { "de": "Qari (قارئ) – eigene OCR-Engine", "en": "Qari (قارئ) – my own OCR engine", "ar": "قارئ – محرّك OCR خاص" },
+    "summary": {
+      "de": "Selbst entwickelte Texterkennung für gedruckten Text in Arabisch, Deutsch und Englisch – auch für Zeilen, in denen sich Text und Mathematik mischen, wie in Schulbüchern. Modell, Trainingsdaten und Pipeline sind eigener Code, zur Laufzeit ohne fremde OCR-Engine und ohne fremden Dienst; trainiert mit PyTorch.",
+      "en": "A self-built text recognition engine for printed Arabic, German and English – including lines that mix text and mathematics, as found in school books. Model, training data and pipeline are my own code, with no third-party OCR engine or service at run time; trained with PyTorch.",
+      "ar": "محرّك خاص للتعرّف على النصوص المطبوعة بالعربية والألمانية والإنجليزية – حتى في الأسطر التي يختلط فيها النص بالرياضيات كما في الكتب المدرسية. النموذج وبيانات التدريب وخط المعالجة كود خاص، دون أي محرّك OCR أو خدمة خارجية وقت التشغيل؛ التدريب بـ PyTorch."
+    },
+    "tags": ["Python", "PyTorch", "CRNN + CTC", "OpenCV"],
+    "links": {},
+    "highlight": false
+  },
+  {
+    "id": "mathbook",
+    "category": "werkzeug",
+    "year": "2026",
+    "status": "lokal",
+    "title": { "de": "mathbook – vom Schulbuch-Scan zum Word-Dokument", "en": "mathbook – from scanned textbook to Word document", "ar": "mathbook – من مسح الكتاب المدرسي إلى مستند Word" },
+    "summary": {
+      "de": "Werkzeug, das ein gescanntes Mathematik-Schulbuch über eine abgetippte Markdown-Fassung in ein Word-Dokument mit echten Formeln (OMML) und Abbildungen verwandelt und es prüft. Lokale Browser-Oberfläche mit Scan neben Text, Befundliste und Abbildungs-Ausschnitten; erprobt an vierzehn arabischen Schulbüchern der Klassen 4–12.",
+      "en": "A tool that turns a scanned maths textbook, via a typed Markdown version, into a Word document with real formulas (OMML) and figures, and checks the result. Local browser UI with scan next to text, a findings list and figure crops; proven on fourteen Arabic textbooks for grades 4–12.",
+      "ar": "أداة تحوّل كتاب رياضيات ممسوحاً ضوئياً، عبر نسخة Markdown مكتوبة، إلى مستند Word بصيغ حقيقية (OMML) وأشكال، ثم تدقّقه. واجهة محلية في المتصفح تعرض المسح بجانب النص وقائمة الملاحظات ومقتطعات الأشكال؛ جُرّبت على أربعة عشر كتاباً مدرسياً عربياً للصفوف 4–12."
+    },
+    "tags": ["Python", "Word / OMML", "Markdown", "OCR"],
+    "links": {},
+    "highlight": false
+  },
+  {
+    "id": "pdfformular",
+    "category": "werkzeug",
+    "year": "2026",
+    "status": "lokal",
+    "title": { "de": "PdfFormular – PDF-Bibliothek mit Arabisch-Unterstützung", "en": "PdfFormular – PDF library with Arabic support", "ar": "PdfFormular – مكتبة PDF تدعم العربية" },
+    "summary": {
+      "de": "PDF-Dokumente und ausfüllbare PDF-Formulare mit voller Arabisch-Unterstützung – ohne ein einziges Fremdpaket. PDF-Schreiber, TrueType-Leser, OpenType-Formung (GSUB/GPOS), Unicode-Bidi-Algorithmus (UAX #9), Layout und AcroForm sind eigene Umsetzung; als Bibliothek, Kommandozeilenprogramm und Windows-Oberfläche.",
+      "en": "PDF documents and fillable PDF forms with full Arabic support – without a single third-party package. PDF writer, TrueType reader, OpenType shaping (GSUB/GPOS), the Unicode bidi algorithm (UAX #9), layout and AcroForm are all my own implementation; available as a library, a command-line tool and a Windows UI.",
+      "ar": "مستندات PDF ونماذج PDF قابلة للتعبئة بدعم كامل للعربية – دون أي حزمة خارجية. كاتب PDF وقارئ TrueType وتشكيل OpenType (GSUB/GPOS) وخوارزمية Bidi من يونيكود (UAX #9) والتخطيط و AcroForm كلها تنفيذ خاص؛ كمكتبة وبرنامج سطر أوامر وواجهة ويندوز."
+    },
+    "tags": ["C#", ".NET 10", "PDF / AcroForm", "OpenType", "Unicode Bidi"],
     "links": {},
     "highlight": false
   },
