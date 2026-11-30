@@ -8,7 +8,7 @@
  *         demo  = relativer Pfad zur gebündelten Demo ("demos/<slug>/index.html", siehe tools/demos.config.js),
  *         thumb = Vorschaubild ("thumbs/<slug>.png", erzeugt von tools/make-thumbs.js),
  *         links {demo?: externe URL, repo?: URL oder Liste}, highlight (true = zuerst anzeigen),
- *         explain {ar?: "algorithms-ar.html#anker"} = Knopf „الشرح“ zur Erklärseite (nur in der genannten Sprache).
+ *         explain {ar?: "algorithms-ar.html#anker", en?: "algorithms-en.html#anker"} = Knopf zur Erklärseite (nur in den genannten Sprachen).
  * Reihenfolge hier = Reihenfolge auf der Seite. Anleitung: docs/inhalte-pflegen.md. */
 window.PORTFOLIO_PROJECTS = [
   {
@@ -304,7 +304,7 @@ window.PORTFOLIO_PROJECTS = [
     "demo": "demos/wave-function-collapse/index.html",
     "thumb": "thumbs/wave-function-collapse.png",
     "links": {},
-    "explain": { "ar": "algorithms-ar.html#wfc" },
+    "explain": { "ar": "algorithms-ar.html#wfc", "en": "algorithms-en.html#wfc" },
     "highlight": true
   },
   {
@@ -322,7 +322,7 @@ window.PORTFOLIO_PROJECTS = [
     "demo": "demos/fractal-explorer/index.html",
     "thumb": "thumbs/fractal-explorer.png",
     "links": {},
-    "explain": { "ar": "algorithms-ar.html#fractal" },
+    "explain": { "ar": "algorithms-ar.html#fractal", "en": "algorithms-en.html#fractal" },
     "highlight": false
   },
   {
@@ -340,7 +340,7 @@ window.PORTFOLIO_PROJECTS = [
     "demo": "demos/reaction-diffusion/index.html",
     "thumb": "thumbs/reaction-diffusion.png",
     "links": {},
-    "explain": { "ar": "algorithms-ar.html#gray-scott" },
+    "explain": { "ar": "algorithms-ar.html#gray-scott", "en": "algorithms-en.html#gray-scott" },
     "highlight": false
   },
   {
@@ -358,7 +358,7 @@ window.PORTFOLIO_PROJECTS = [
     "demo": "demos/fluid-sim/index.html",
     "thumb": "thumbs/fluid-sim.png",
     "links": {},
-    "explain": { "ar": "algorithms-ar.html#fluid" },
+    "explain": { "ar": "algorithms-ar.html#fluid", "en": "algorithms-en.html#fluid" },
     "highlight": false
   },
   {
@@ -376,7 +376,7 @@ window.PORTFOLIO_PROJECTS = [
     "demo": "demos/boids/index.html",
     "thumb": "thumbs/boids.png",
     "links": {},
-    "explain": { "ar": "algorithms-ar.html#boids" },
+    "explain": { "ar": "algorithms-ar.html#boids", "en": "algorithms-en.html#boids" },
     "highlight": false
   },
   {
@@ -394,7 +394,7 @@ window.PORTFOLIO_PROJECTS = [
     "demo": "demos/pendulum-nbody/index.html",
     "thumb": "thumbs/pendulum-nbody.png",
     "links": {},
-    "explain": { "ar": "algorithms-ar.html#pendulum" },
+    "explain": { "ar": "algorithms-ar.html#pendulum", "en": "algorithms-en.html#pendulum" },
     "highlight": false
   },
   {
@@ -412,7 +412,7 @@ window.PORTFOLIO_PROJECTS = [
     "demo": "demos/voronoi-delaunay/index.html",
     "thumb": "thumbs/voronoi-delaunay.png",
     "links": {},
-    "explain": { "ar": "algorithms-ar.html#voronoi" },
+    "explain": { "ar": "algorithms-ar.html#voronoi", "en": "algorithms-en.html#voronoi" },
     "highlight": false
   },
   {
@@ -430,7 +430,7 @@ window.PORTFOLIO_PROJECTS = [
     "demo": "demos/metaballs/index.html",
     "thumb": "thumbs/metaballs.png",
     "links": {},
-    "explain": { "ar": "algorithms-ar.html#metaballs" },
+    "explain": { "ar": "algorithms-ar.html#metaballs", "en": "algorithms-en.html#metaballs" },
     "highlight": false
   },
   {
@@ -448,7 +448,7 @@ window.PORTFOLIO_PROJECTS = [
     "demo": "demos/chaos-game/index.html",
     "thumb": "thumbs/chaos-game.png",
     "links": {},
-    "explain": { "ar": "algorithms-ar.html#chaos" },
+    "explain": { "ar": "algorithms-ar.html#chaos", "en": "algorithms-en.html#chaos" },
     "highlight": false
   },
   {
@@ -466,7 +466,7 @@ window.PORTFOLIO_PROJECTS = [
     "demo": "demos/cellular-automata/index.html",
     "thumb": "thumbs/cellular-automata.png",
     "links": {},
-    "explain": { "ar": "algorithms-ar.html#automata" },
+    "explain": { "ar": "algorithms-ar.html#automata", "en": "algorithms-en.html#automata" },
     "highlight": false
   },
   {
@@ -484,7 +484,7 @@ window.PORTFOLIO_PROJECTS = [
     "demo": "demos/particle-network/index.html",
     "thumb": "thumbs/particle-network.png",
     "links": {},
-    "explain": { "ar": "algorithms-ar.html#particles" },
+    "explain": { "ar": "algorithms-ar.html#particles", "en": "algorithms-en.html#particles" },
     "highlight": true
   },
   {
@@ -502,7 +502,7 @@ window.PORTFOLIO_PROJECTS = [
     "demo": "demos/game-of-life/index.html",
     "thumb": "thumbs/game-of-life.png",
     "links": {},
-    "explain": { "ar": "algorithms-ar.html#life" },
+    "explain": { "ar": "algorithms-ar.html#life", "en": "algorithms-en.html#life" },
     "highlight": false
   },
   {

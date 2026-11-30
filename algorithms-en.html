@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the algorithms work – Mhd Mohanad Altahhan</title>
+  <meta name="description" content="Plain-English explanations of the maths algorithms in the project gallery: Game of Life, cellular automata, Mandelbrot and Julia sets, reaction-diffusion, the chaos game, Voronoi and Delaunay, boids, the double pendulum, fluid simulation, marching squares, the particle network and Wave Function Collapse.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index-en.html" aria-label="Home">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">Mohanad Altahhan</span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav__links">
+        <li><a href="index-en.html#about">About</a></li>
+        <li><a href="index-en.html#career">Career</a></li>
+        <li><a href="index-en.html#skills">Skills</a></li>
+        <li><a href="projects-en.html">Projects</a></li>
+        <li><a href="index-en.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang" aria-label="Language">
+          <a href="projekte.html?filter=mathe-demo" lang="de" hreflang="de">DE</a><span class="lang__sep">|</span>
+          <a href="algorithms-en.html" aria-current="page" lang="en">EN</a><span class="lang__sep">|</span>
+          <a href="algorithms-ar.html" lang="ar" hreflang="ar" data-keep-hash>AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Light theme">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section page" id="explain">
+    <div class="container">
+      <h1 class="section__title"><span class="section__num">§ 04</span>How the algorithms work</h1>
+      <p class="section__lead">Behind every maths demo in the gallery there is one simple idea, repeated thousands of times. Here is a short explanation of each: what the idea is, how the algorithm proceeds step by step, and which rule governs it. School mathematics is all you need to follow along.</p>
+
+      <nav class="explain-toc" aria-label="On this page">
+        <a class="chip" href="#life">Game of Life</a>
+        <a class="chip" href="#automata">Cellular automata</a>
+        <a class="chip" href="#fractal">Mandelbrot &amp; Julia</a>
+        <a class="chip" href="#gray-scott">Reaction-diffusion</a>
+        <a class="chip" href="#chaos">Chaos game &amp; L-systems</a>
+        <a class="chip" href="#voronoi">Voronoi &amp; Delaunay</a>
+        <a class="chip" href="#boids">Boids</a>
+        <a class="chip" href="#pendulum">Double pendulum &amp; N-body</a>
+        <a class="chip" href="#fluid">Fluid simulation</a>
+        <a class="chip" href="#metaballs">Metaballs</a>
+        <a class="chip" href="#particles">Particle network</a>
+        <a class="chip" href="#wfc">Wave Function Collapse</a>
+      </nav>
+
+      <article class="card explain" id="life">
+        <img class="explain__thumb" src="thumbs/game-of-life.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Game of Life</h2>
+          <h3>The idea</h3>
+          <p>A grid of squares, each one either “alive” or “dead”. There is no player: you set a starting pattern and let the rule run by itself. From one short rule, shapes emerge that move, multiply and collide – that is what makes it fascinating.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li>For every cell, count its live neighbours among the eight surrounding cells.</li>
+            <li>A live cell stays alive with two or three neighbours; otherwise it dies (loneliness or overcrowding).</li>
+            <li>A dead cell is born if it has exactly three live neighbours.</li>
+            <li>All cells are computed from the old state together, then the whole grid is replaced at once.</li>
+          </ol>
+          <h3>The maths behind it</h3>
+          <div class="formula" dir="ltr">next = 1 &nbsp;⇔&nbsp; n = 3 &nbsp;or&nbsp; (alive and n = 2)</div>
+          <p>Here n is the number of live neighbours. The rule is called B3/S23: birth at 3, survival at 2 or 3.</p>
+          <p class="explain__try"><strong>Try it:</strong> draw the five cells of a “glider” and watch it walk diagonally forever.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/game-of-life/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="automata">
+        <img class="explain__thumb" src="thumbs/cellular-automata.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Cellular automata: Wolfram rules, Langton's ant, Wireworld</h2>
+          <h3>The idea</h3>
+          <p>Three small worlds that follow the same principle: each cell looks only at its neighbours and then decides its next state. The surprise is that rules this simple produce chaos, order, and even working electric circuits.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li><strong>Wolfram rules:</strong> a single row of cells. Each cell looks at itself and its two neighbours – 8 possible situations. Writing down the outcome of each (0 or 1) gives an 8-digit binary number: the rule number, from 0 to 255.</li>
+            <li><strong>Langton's ant:</strong> on a white square the ant turns right, on a black one left; then it flips the colour of the square and moves one step. After about ten thousand seemingly random steps it suddenly starts building a regular “highway”.</li>
+            <li><strong>Wireworld:</strong> four states – empty, wire, electron head, electron tail. A head becomes a tail, a tail becomes wire, and wire becomes a head if exactly one or two neighbours are heads. That is enough to build diodes and logic gates.</li>
+          </ol>
+          <h3>The maths behind it</h3>
+          <div class="formula" dir="ltr">30 = 00011110₂ &nbsp;&nbsp;→&nbsp;&nbsp; 111→0, 110→0, 101→0, 100→1, 011→1, 010→1, 001→1, 000→0</div>
+          <p>Rule 30 produces a pattern that looks completely random; rule 110 has been proven capable of any computation a computer can perform.</p>
+          <p class="explain__try"><strong>Try it:</strong> switch between rules 30, 90 and 110 and compare the pictures, then start the ant and wait for the highway.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/cellular-automata/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="fractal">
+        <img class="explain__thumb" src="thumbs/fractal-explorer.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Mandelbrot and Julia sets</h2>
+          <h3>The idea</h3>
+          <p>Every point on the screen is a complex number c. We apply one arithmetic step to it over and over: does the result stay small or does it escape to infinity? The points that stay form the Mandelbrot set, and its border is a shape whose detail never ends, however far you zoom in.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li>Start with z = 0 and repeat: square z and add c.</li>
+            <li>As soon as the length of z exceeds 2, the point is certain to escape, and we stop.</li>
+            <li>Colour the point by the number of steps it needed to escape; points that never escape stay black.</li>
+            <li>For a Julia set the roles are swapped: c is fixed and the screen point is the starting value z₀.</li>
+          </ol>
+          <h3>The maths behind it</h3>
+          <div class="formula" dir="ltr">z<sub>n+1</sub> = z<sub>n</sub>² + c ,&nbsp;&nbsp; z<sub>0</sub> = 0 ,&nbsp;&nbsp; |z<sub>n</sub>| ≤ 2<br>ν = n + 1 − log₂( ln |z<sub>n</sub>| )</div>
+          <p>The first line is the iteration and the condition for staying. The second is a “fractional” step count, used to get smooth colour gradients without bands.</p>
+          <p class="explain__try"><strong>Try it:</strong> zoom into the edge of the set several times; you will find small copies of the whole shape inside itself.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/fractal-explorer/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="gray-scott">
+        <img class="explain__thumb" src="thumbs/reaction-diffusion.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Reaction-diffusion: the Gray-Scott model</h2>
+          <h3>The idea</h3>
+          <p>Two chemicals U and V on a surface. V “eats” U in order to multiply, and both spread like ink in water, but at different speeds. From this competition spots and stripes emerge that resemble the coat of a leopard or a zebra – Alan Turing's idea for explaining animal patterns.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li>Every grid cell stores the concentration of U and of V.</li>
+            <li><strong>Diffusion:</strong> each cell moves towards the average of its neighbours.</li>
+            <li><strong>Reaction:</strong> one particle of U and two of V become three of V.</li>
+            <li><strong>Feed and kill:</strong> U is added at rate f, V is removed at rate f + k. Then repeat.</li>
+          </ol>
+          <h3>The maths behind it</h3>
+          <div class="formula" dir="ltr">∂u/∂t = D<sub>u</sub>∇²u − u·v² + f·(1 − u)<br>∂v/∂t = D<sub>v</sub>∇²v + u·v² − (f + k)·v</div>
+          <p>The symbol ∇² (the Laplacian) simply means: the average of the neighbours minus the cell's own value. A small change in f and k moves the pattern from spots to stripes to mazes.</p>
+          <p class="explain__try"><strong>Try it:</strong> pick a preset, then paint with the mouse to add V and watch the pattern grow from where you drew.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/reaction-diffusion/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="chaos">
+        <img class="explain__thumb" src="thumbs/chaos-game.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>The chaos game and L-systems</h2>
+          <h3>The idea</h3>
+          <p>Two ways of drawing fractals. In the first we roll a die and plot a point, thousands of times, and an orderly shape appears out of pure randomness. In the second we write a string of letters, replace its letters again and again by a fixed rule, and then read the string as drawing commands – and a plant or a snowflake grows.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li><strong>Chaos game:</strong> choose the three corners of a triangle and any starting point.</li>
+            <li>Pick a corner at random, move halfway towards it and plot a point. Repeat thousands of times and the Sierpinski triangle appears.</li>
+            <li><strong>L-systems:</strong> start with a string such as F and a rule such as F → F+F−−F+F, and apply the rule to every letter several times.</li>
+            <li>The “turtle” reads the result: F means move forward and draw, + turn left, − turn right.</li>
+          </ol>
+          <h3>The maths behind it</h3>
+          <div class="formula" dir="ltr">p<sub>n+1</sub> = ½·(p<sub>n</sub> + V<sub>i</sub>) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; (x, y) → (a·x + b·y + e ,&nbsp; c·x + d·y + f)</div>
+          <p>The first formula is one chaos-game step towards corner V<sub>i</sub>. The second is a general affine map; just four such maps with different probabilities give the Barnsley fern.</p>
+          <p class="explain__try"><strong>Try it:</strong> change the numbers in the table of maps and watch the shape change, or raise the number of iterations of an L-system and see the string double in length.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/chaos-game/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="voronoi">
+        <img class="explain__thumb" src="thumbs/voronoi-delaunay.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Voronoi and Delaunay</h2>
+          <h3>The idea</h3>
+          <p>Imagine pharmacies on a city map. The Voronoi cell of a pharmacy is every place that is closer to it than to any other pharmacy. Connect every two neighbouring pharmacies with a line and you get a mesh of triangles called the Delaunay triangulation.</p>
+          <h3>How it works (the Bowyer–Watson algorithm)</h3>
+          <ol>
+            <li>Start with one huge triangle that contains all points.</li>
+            <li>Add the points one by one. For each new point, delete every triangle whose circumcircle contains it.</li>
+            <li>The deletion leaves a polygonal hole; connect the new point to each of its edges and the hole is filled with new triangles.</li>
+            <li>The circumcentres of the triangles are the corners of the Voronoi cells; connecting the centres of adjacent triangles gives the diagram.</li>
+          </ol>
+          <h3>The maths behind it</h3>
+          <div class="formula" dir="ltr">Cell(p<sub>i</sub>) = { x : |x − p<sub>i</sub>| ≤ |x − p<sub>j</sub>| &nbsp;for all j }</div>
+          <p>The Delaunay condition: no point lies inside the circumcircle of any triangle. Lloyd relaxation moves each point to the centroid of its cell and repeats, so the points spread out evenly.</p>
+          <p class="explain__try"><strong>Try it:</strong> add points by clicking, then run Lloyd relaxation and watch the cells approach hexagons.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/voronoi-delaunay/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="boids">
+        <img class="explain__thumb" src="thumbs/boids.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Flocking: boids</h2>
+          <h3>The idea</h3>
+          <p>A flock of birds has no leader. Each bird sees only its nearby neighbours and follows three simple rules; together they produce the coordinated motion of the flock.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li><strong>Separation:</strong> move away from a neighbour that comes too close.</li>
+            <li><strong>Alignment:</strong> steer towards the average heading of your neighbours.</li>
+            <li><strong>Cohesion:</strong> move towards the centre of your neighbours.</li>
+            <li>Add the three forces with their weights, cap the speed, move the bird – every frame.</li>
+          </ol>
+          <h3>The maths behind it</h3>
+          <div class="formula" dir="ltr">v ← v + w<sub>s</sub>·S + w<sub>a</sub>·A + w<sub>c</sub>·C &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; φ = | Σ v<sub>i</sub> / |v<sub>i</sub>| | / N</div>
+          <p>Finding neighbours by comparing every bird with every other takes n(n−1)/2 comparisons. A quadtree splits the plane into four squares again and again, so only nearby squares are checked. φ measures order: 0 is complete chaos, 1 means everyone heads the same way.</p>
+          <p class="explain__try"><strong>Try it:</strong> set the alignment weight to zero and watch the flock fall apart, then switch between brute force and the quadtree and compare the number of checks.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/boids/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="pendulum">
+        <img class="explain__thumb" src="thumbs/pendulum-nbody.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Double pendulum and N-body</h2>
+          <h3>The idea</h3>
+          <p>A pendulum hanging from the end of another pendulum. Its motion follows Newton's laws exactly, and yet a tiny difference in the starting angle gives a completely different motion a few seconds later. That is “chaos”. The second example is planets and stars that all attract one another.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li>The laws of physics give us the acceleration at every instant, not the position directly.</li>
+            <li>The computer advances in small time steps dt: from the acceleration it computes the new velocity, from the velocity the new position.</li>
+            <li>Euler's method is the simplest but accumulates error, so the energy grows artificially; RK4 samples the slope four times per step and takes a weighted average, which is far more accurate.</li>
+            <li>For many bodies we compute the gravity of every body on every other. The Barnes–Hut algorithm treats a distant group as a single mass at its centre of mass to shorten the work.</li>
+          </ol>
+          <h3>The maths behind it</h3>
+          <div class="formula" dir="ltr">y<sub>n+1</sub> = y<sub>n</sub> + (dt/6)·(k₁ + 2k₂ + 2k₃ + k₄) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; F = G·m₁·m₂ / r²</div>
+          <p>Computing gravity directly costs n² operations; with Barnes–Hut it drops to about n·log n. The energy curve in the demo reveals the quality of the integrator: the flatter it stays, the better the method.</p>
+          <p class="explain__try"><strong>Try it:</strong> start the ensemble of nearly identical pendulums and watch them begin together and then drift apart; switch between Euler and RK4 and look at the energy curve.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/pendulum-nbody/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="fluid">
+        <img class="explain__thumb" src="thumbs/fluid-sim.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Fluid simulation: Stable Fluids</h2>
+          <h3>The idea</h3>
+          <p>We divide the liquid into a grid of squares and store the flow velocity and the amount of dye in each one. Moving the mouse pushes the liquid, and the algorithm works out how the push and the dye travel from square to square – without the computation “blowing up”, however large the time step.</p>
+          <h3>How it works (four steps per frame)</h3>
+          <ol>
+            <li><strong>Forces:</strong> add the mouse push to velocity and dye.</li>
+            <li><strong>Diffusion:</strong> viscosity makes each square move towards its neighbours.</li>
+            <li><strong>Advection:</strong> for each square we ask: where did its current content come from? We step backwards against the velocity and take the value from there. This trick is the reason for the stability.</li>
+            <li><strong>Projection:</strong> correct the velocity so that what flows into each square equals what flows out – a liquid cannot be compressed.</li>
+          </ol>
+          <h3>The maths behind it</h3>
+          <div class="formula" dir="ltr">∇·u = 0 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ∇²p = ∇·u &nbsp;&nbsp;→&nbsp;&nbsp; u ← u − ∇p</div>
+          <p>The first condition says the divergence is zero (no compression). To achieve it we solve the Poisson equation for the pressure p by iteration and then subtract the pressure gradient from the velocity.</p>
+          <p class="explain__try"><strong>Try it:</strong> drag the mouse quickly to make vortices, and watch in the readout how the divergence drops after the projection step.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/fluid-sim/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="metaballs">
+        <img class="explain__thumb" src="thumbs/metaballs.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Metaballs and marching squares</h2>
+          <h3>The idea</h3>
+          <p>Balls that merge when they come close, like drops of mercury. Each ball spreads a “field” around itself that is strong nearby and weak far away, and we draw the line along which the field equals a chosen value – exactly like contour lines on a map. The question is how to draw that line quickly.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li>Compute the field at the corners of a grid of squares.</li>
+            <li>Each corner is either inside the shape (value above the threshold) or outside. Four corners give 16 possible cases per square.</li>
+            <li>A ready-made table says, for each case, which edges the line crosses.</li>
+            <li>The exact crossing point on an edge is found by linear interpolation between the two corner values; then the pieces are joined into one continuous line.</li>
+          </ol>
+          <h3>The maths behind it</h3>
+          <div class="formula" dir="ltr">f(x, y) = Σ r<sub>i</sub>² / ((x − x<sub>i</sub>)² + (y − y<sub>i</sub>)²) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; t = (T − f<sub>a</sub>) / (f<sub>b</sub> − f<sub>a</sub>)</div>
+          <p>The shape is the region where f ≥ T, and t is the crossing position on the edge between corners a and b. There are 2⁴ = 16 cases; two of them (the saddles) have two solutions and are decided by the value at the centre of the square.</p>
+          <p class="explain__try"><strong>Try it:</strong> switch interpolation off to see the line turn into stair steps, then switch it back on to make it smooth.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/metaballs/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="particles">
+        <img class="explain__thumb" src="thumbs/particle-network.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Particle network: maths made visible</h2>
+          <h3>The idea</h3>
+          <p>Points move and bounce off the edges, and we draw a line between every two points that are close together – a living network like the one in the background of this site. Then we ask the points to line up along a mathematical curve: a circle, a rose, a heart.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li>Each point has a position and a velocity; every frame the velocity is added to the position and reversed at an edge.</li>
+            <li>For each pair we compute the distance with Pythagoras' theorem; if it is smaller than R we draw a line that gets clearer the closer the points are.</li>
+            <li>The mouse pushes nearby points with a force that weakens with distance, and friction gradually calms the speed.</li>
+            <li>When a shape is chosen, each point is given a target on the curve and a “spring” pulls it there.</li>
+          </ol>
+          <h3>The maths behind it</h3>
+          <div class="formula" dir="ltr">d = √(Δx² + Δy²) ,&nbsp;&nbsp; α = 1 − d/R &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; x = sin(a·t + δ) ,&nbsp; y = sin(b·t) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; r = cos(k·θ)</div>
+          <p>The first is the distance and the opacity of the line, the second a Lissajous curve, the third the rose in polar coordinates. The number of pairs is n(n−1)/2, which is why a quadtree is used when there are many points.</p>
+          <p class="explain__try"><strong>Try it:</strong> open the maths panel in the demo and watch the values change live, and change k in the rose to see the number of petals change.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/particle-network/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="wfc">
+        <img class="explain__thumb" src="thumbs/wave-function-collapse.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Wave Function Collapse</h2>
+          <h3>The idea</h3>
+          <p>It resembles solving a sudoku. We have a set of tiles (pieces of pipe, for example) and one rule: the edges of neighbouring tiles must match. At first every cell could be any tile; then the cells are decided one by one until the grid is filled with a connected pattern free of errors.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li>Pick the cell with the fewest remaining options – the one with the lowest “entropy”.</li>
+            <li><strong>Collapse:</strong> choose one tile for it at random, according to the tile weights.</li>
+            <li><strong>Propagate:</strong> remove from the neighbours every tile that no longer fits, then from their neighbours, until everything settles.</li>
+            <li>Repeat. If a cell is left with no option at all, that is a contradiction, and we try again with a new random seed.</li>
+          </ol>
+          <h3>The maths behind it</h3>
+          <div class="formula" dir="ltr">H = log(Σ w<sub>i</sub>) − (Σ w<sub>i</sub>·log w<sub>i</sub>) / Σ w<sub>i</sub></div>
+          <p>This is the Shannon entropy of a cell, where w<sub>i</sub> are the weights of the tiles still possible there. The fewer the options, the smaller H – so we always start from the cell with the lowest entropy to avoid contradictions.</p>
+          <p class="explain__try"><strong>Try it:</strong> switch on the entropy colouring and press “Step” repeatedly to see how a decision spreads from a cell to its neighbours.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/wave-function-collapse/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <p class="section__more"><a class="btn" href="projects-en.html?filter=mathe-demo">All maths demos</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 Mhd Mohanad Altahhan<span class="footer__sep">·</span><a href="datenschutz.html">Privacy policy (German)</a><span class="footer__sep">·</span>No cookies, no tracking.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
+<script>/* Sprachwechsel behält den Abschnitt bei */
+document.querySelectorAll('a[data-keep-hash]').forEach(function (a) {
+  a.addEventListener('click', function () { if (location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash; });
+});</script>
+</body>
+</html>

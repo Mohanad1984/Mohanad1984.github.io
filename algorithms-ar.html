@@ -37,7 +37,7 @@
       <div class="nav__tools">
         <div class="lang" aria-label="اللغة">
           <a href="projekte.html?filter=mathe-demo" lang="de" hreflang="de">DE</a><span class="lang__sep">|</span>
-          <a href="projects-en.html?filter=mathe-demo" lang="en" hreflang="en">EN</a><span class="lang__sep">|</span>
+          <a href="algorithms-en.html" lang="en" hreflang="en" data-keep-hash>EN</a><span class="lang__sep">|</span>
           <a href="algorithms-ar.html" aria-current="page" lang="ar">AR</a>
         </div>
         <button class="icon-btn theme-toggle" type="button" aria-label="المظهر الفاتح">☀</button>
@@ -84,7 +84,7 @@
           <div class="formula" dir="ltr">next = 1 &nbsp;⇔&nbsp; n = 3 &nbsp;or&nbsp; (alive and n = 2)</div>
           <p>حيث <span class="ltr">n</span> عدد الجيران الأحياء. القاعدة تُسمّى <span class="ltr">B3/S23</span>: ولادة عند 3، وبقاء عند 2 أو 3.</p>
           <p class="explain__try"><strong>جرّب:</strong> ارسم خمس خلايا على شكل «الطائرة الشراعية» وراقبها تمشي قطرياً إلى ما لا نهاية.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/game-of-life/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+          <p><a class="btn btn--small btn--primary" href="demos/game-of-life/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -104,7 +104,7 @@
           <div class="formula" dir="ltr">30 = 00011110₂ &nbsp;&nbsp;→&nbsp;&nbsp; 111→0, 110→0, 101→0, 100→1, 011→1, 010→1, 001→1, 000→0</div>
           <p>القاعدة 30 تُنتج نمطاً يبدو عشوائياً تماماً، والقاعدة 110 ثبت أنها قادرة على أي حساب يقوم به الحاسوب.</p>
           <p class="explain__try"><strong>جرّب:</strong> بدّل بين القاعدتين 30 و 90 و 110 وقارن الأشكال، ثم شغّل النملة وانتظر الطريق السريع.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/cellular-automata/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+          <p><a class="btn btn--small btn--primary" href="demos/cellular-automata/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -125,7 +125,7 @@
           <div class="formula" dir="ltr">z<sub>n+1</sub> = z<sub>n</sub>² + c ,&nbsp;&nbsp; z<sub>0</sub> = 0 ,&nbsp;&nbsp; |z<sub>n</sub>| ≤ 2<br>ν = n + 1 − log₂( ln |z<sub>n</sub>| )</div>
           <p>السطر الأول هو التكرار وشرط البقاء. والسطر الثاني عدد خطوات «كسري» نستعمله للحصول على تدرّج لوني ناعم بلا أشرطة.</p>
           <p class="explain__try"><strong>جرّب:</strong> كبّر على حافة المجموعة مرات متتالية؛ ستجد نسخاً صغيرة من الشكل الكامل داخل نفسه.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/fractal-explorer/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+          <p><a class="btn btn--small btn--primary" href="demos/fractal-explorer/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -146,7 +146,7 @@
           <div class="formula" dir="ltr">∂u/∂t = D<sub>u</sub>∇²u − u·v² + f·(1 − u)<br>∂v/∂t = D<sub>v</sub>∇²v + u·v² − (f + k)·v</div>
           <p>الرمز <span class="ltr">∇²</span> (لابلاس) يعني ببساطة: متوسط الجيران ناقص قيمة الخلية نفسها. تغيير صغير في <span class="ltr">f</span> و <span class="ltr">k</span> ينقل النمط من بقع إلى خطوط إلى متاهات.</p>
           <p class="explain__try"><strong>جرّب:</strong> اختر نمطاً جاهزاً ثم ارسم بالفأرة لتضيف المادة <span class="ltr">V</span> وشاهد النقش ينمو من مكان الرسم.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/reaction-diffusion/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+          <p><a class="btn btn--small btn--primary" href="demos/reaction-diffusion/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -167,7 +167,7 @@
           <div class="formula" dir="ltr">p<sub>n+1</sub> = ½·(p<sub>n</sub> + V<sub>i</sub>) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; (x, y) → (a·x + b·y + e ,&nbsp; c·x + d·y + f)</div>
           <p>الصيغة الأولى خطوة لعبة الفوضى نحو الرأس <span class="ltr">V<sub>i</sub></span>. الثانية تحويل تآلفي عام؛ بأربعة تحويلات فقط باحتمالات مختلفة نحصل على سرخس بارنسلي.</p>
           <p class="explain__try"><strong>جرّب:</strong> عدّل الأرقام في جدول التحويلات وشاهد الشكل يتبدل، أو زد عدد مرات التكرار في نظام L وراقب طول الجملة يتضاعف.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/chaos-game/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+          <p><a class="btn btn--small btn--primary" href="demos/chaos-game/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -188,7 +188,7 @@
           <div class="formula" dir="ltr">Cell(p<sub>i</sub>) = { x : |x − p<sub>i</sub>| ≤ |x − p<sub>j</sub>| &nbsp;for all j }</div>
           <p>شرط ديلوني: لا تقع أي نقطة داخل الدائرة المحيطة بأي مثلث. وتنعيم لويد ينقل كل نقطة إلى مركز ثقل خليتها ويكرر، فتتوزع النقاط بانتظام.</p>
           <p class="explain__try"><strong>جرّب:</strong> أضف نقاطاً بالنقر، ثم شغّل تنعيم لويد وراقب الخلايا تقترب من أشكال سداسية.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/voronoi-delaunay/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+          <p><a class="btn btn--small btn--primary" href="demos/voronoi-delaunay/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -209,7 +209,7 @@
           <div class="formula" dir="ltr">v ← v + w<sub>s</sub>·S + w<sub>a</sub>·A + w<sub>c</sub>·C &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; φ = | Σ v<sub>i</sub> / |v<sub>i</sub>| | / N</div>
           <p>البحث عن الجيران بمقارنة كل طائر بكل طائر يحتاج <span class="ltr">n(n−1)/2</span> مقارنة. الشجرة الرباعية (<span class="ltr">Quadtree</span>) تقسّم المستوي إلى أربعة مربعات مراراً، فنفحص المربعات القريبة فقط. و <span class="ltr">φ</span> مقياس النظام: 0 فوضى تامة، 1 الجميع في اتجاه واحد.</p>
           <p class="explain__try"><strong>جرّب:</strong> اجعل وزن المحاذاة صفراً وراقب السرب يتفكك، ثم بدّل بين البحث المباشر والشجرة الرباعية وقارن عدد المقارنات.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/boids/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+          <p><a class="btn btn--small btn--primary" href="demos/boids/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -230,7 +230,7 @@
           <div class="formula" dir="ltr">y<sub>n+1</sub> = y<sub>n</sub> + (dt/6)·(k₁ + 2k₂ + 2k₃ + k₄) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; F = G·m₁·m₂ / r²</div>
           <p>الحساب المباشر للجاذبية يكلّف <span class="ltr">n²</span> عملية، ومع <span class="ltr">Barnes–Hut</span> ينخفض إلى نحو <span class="ltr">n·log n</span>. ومنحنى الطاقة في العرض يكشف جودة طريقة التكامل: كلما بقي أفقياً كانت الطريقة أفضل.</p>
           <p class="explain__try"><strong>جرّب:</strong> شغّل مجموعة البندولات المتقاربة وراقبها تبدأ معاً ثم تفترق، وبدّل بين أويلر و <span class="ltr">RK4</span> وانظر إلى منحنى الطاقة.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/pendulum-nbody/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+          <p><a class="btn btn--small btn--primary" href="demos/pendulum-nbody/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -251,7 +251,7 @@
           <div class="formula" dir="ltr">∇·u = 0 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ∇²p = ∇·u &nbsp;&nbsp;→&nbsp;&nbsp; u ← u − ∇p</div>
           <p>الشرط الأول يقول إن التباعد صفر (لا انضغاط). لتحقيقه نحلّ معادلة بواسون للضغط <span class="ltr">p</span> بالتكرار، ثم نطرح تدرّج الضغط من السرعة.</p>
           <p class="explain__try"><strong>جرّب:</strong> اسحب الفأرة بسرعة لتصنع دوامات، وراقب في لوحة القيم كيف ينخفض التباعد بعد خطوة الإسقاط.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/fluid-sim/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+          <p><a class="btn btn--small btn--primary" href="demos/fluid-sim/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -272,7 +272,7 @@
           <div class="formula" dir="ltr">f(x, y) = Σ r<sub>i</sub>² / ((x − x<sub>i</sub>)² + (y − y<sub>i</sub>)²) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; t = (T − f<sub>a</sub>) / (f<sub>b</sub> − f<sub>a</sub>)</div>
           <p>الشكل هو المنطقة التي فيها <span class="ltr">f ≥ T</span>، و <span class="ltr">t</span> موضع القطع على الضلع بين الزاويتين <span class="ltr">a</span> و <span class="ltr">b</span>. عدد الحالات <span class="ltr">2⁴ = 16</span>، وحالتان منها (السرج) لهما حلّان فنحسمهما بقيمة مركز المربع.</p>
           <p class="explain__try"><strong>جرّب:</strong> أطفئ الاستيفاء لترى الخط متدرّجاً كالسلالم، ثم أعد تشغيله ليصير ناعماً.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/metaballs/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+          <p><a class="btn btn--small btn--primary" href="demos/metaballs/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -293,7 +293,7 @@
           <div class="formula" dir="ltr">d = √(Δx² + Δy²) ,&nbsp;&nbsp; α = 1 − d/R &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; x = sin(a·t + δ) ,&nbsp; y = sin(b·t) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; r = cos(k·θ)</div>
           <p>الأولى المسافة وشفافية الخط، والثانية منحنى ليساجو، والثالثة الوردة في الإحداثيات القطبية. عدد الأزواج <span class="ltr">n(n−1)/2</span>، ولهذا نستعمل الشجرة الرباعية عند كثرة النقاط.</p>
           <p class="explain__try"><strong>جرّب:</strong> افتح لوحة الرياضيات في العرض وراقب القيم تتغير حيّةً، وغيّر <span class="ltr">k</span> في الوردة لترى عدد البتلات يتبدل.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/particle-network/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+          <p><a class="btn btn--small btn--primary" href="demos/particle-network/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -314,7 +314,7 @@
           <div class="formula" dir="ltr">H = log(Σ w<sub>i</sub>) − (Σ w<sub>i</sub>·log w<sub>i</sub>) / Σ w<sub>i</sub></div>
           <p>هذه إنتروبيا شانون للخانة، و <span class="ltr">w<sub>i</sub></span> أوزان البلاطات التي ما زالت ممكنة فيها. كلما قلّت الاحتمالات صغرت <span class="ltr">H</span>، ولذلك نبدأ دائماً من الخانة الأصغر إنتروبيا لنتجنّب التناقضات.</p>
           <p class="explain__try"><strong>جرّب:</strong> فعّل «تلوين الإنتروبيا» واضغط «خطوة» مرات متتالية لترى كيف ينتشر الحسم من خانة إلى جيرانها.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/wave-function-collapse/index.html" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+          <p><a class="btn btn--small btn--primary" href="demos/wave-function-collapse/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -331,5 +331,9 @@
 
 <script src="js/background.js"></script>
 <script src="js/ui.js"></script>
+<script>/* Sprachwechsel behält den Abschnitt bei */
+document.querySelectorAll('a[data-keep-hash]').forEach(function (a) {
+  a.addEventListener('click', function () { if (location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash; });
+});</script>
 </body>
 </html>

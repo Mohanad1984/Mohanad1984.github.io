@@ -19,7 +19,7 @@
     de: { all: 'Alle', produkt: 'Produkte', werkzeug: 'Werkzeuge', fork: 'Weiterentwickelt', 'mathe-demo': 'Mathe-Demos', lernprojekt: 'Lernprojekte',
           status: { live: 'Live', lokal: 'Lokal', privat: 'Nicht öffentlich', 'in-arbeit': 'In Arbeit', 'im-einsatz': 'Im Einsatz' },
           open: 'Öffnen ↗', repo: 'Code auf GitHub', preview: 'Vorschau: ', empty: 'Keine Projekte in dieser Kategorie.', error: 'Die Projektliste konnte nicht geladen werden (content/projects.js fehlt oder ist fehlerhaft).' },
-    en: { all: 'All', produkt: 'Products', werkzeug: 'Tools', fork: 'Reworked', 'mathe-demo': 'Maths demos', lernprojekt: 'Learning projects',
+    en: { all: 'All', produkt: 'Products', werkzeug: 'Tools', fork: 'Reworked', explain: 'How it works', 'mathe-demo': 'Maths demos', lernprojekt: 'Learning projects',
           status: { live: 'Live', lokal: 'Local', privat: 'Private', 'in-arbeit': 'In progress', 'im-einsatz': 'In production' },
           open: 'Open ↗', repo: 'Code on GitHub', preview: 'Preview: ', empty: 'No projects in this category.', error: 'The project list could not be loaded (content/projects.js missing or invalid).' },
     ar: { all: 'الكل', produkt: 'منتجات', werkzeug: 'أدوات', fork: 'أعدتُ تطويرها', explain: 'الشرح', 'mathe-demo': 'عروض رياضية', lernprojekt: 'مشاريع تعلّم',
@@ -91,7 +91,9 @@
     var art = el('article', 'card card--hover project gallery__card');
     art.setAttribute('data-category', p.category);
     var L = p.links || {};
-    var href = localHref(p.demo) || externalHref(L.demo || '');
+    /* Gebündelte Demos sind dreisprachig (tools/demo-i18n): in der Sprache dieser Seite öffnen */
+    var local = localHref(p.demo);
+    var href = (local ? local + '?lang=' + lang : null) || externalHref(L.demo || '');
 
     art.appendChild(thumb(p, href));
     var body = el('div', 'gallery__body');
