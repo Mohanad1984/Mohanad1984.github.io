@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="de" dir="ltr" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Conway's Game of Life</title>
-  <meta name="description" content="Interactive Conway's Game of Life: draw cells, place classic patterns, change the rules and watch life evolve. Vanilla JavaScript, HTML5 Canvas, no dependencies.">
+  <title>Conways Game of Life – das Spiel des Lebens</title>
+  <meta name="description" content="Interaktives Game of Life von Conway: Zellen zeichnen, bekannte Muster setzen, Regeln ändern und zusehen, wie sich das Leben entwickelt. Reines JavaScript, HTML5 Canvas, ohne Abhängigkeiten.">
   <meta name="theme-color" content="#0b0f17">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Crect width='3' height='3' rx='.4' fill='%230b0f17'/%3E%3Cg fill='%234ade80'%3E%3Crect x='1' width='1' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect y='2' width='3' height='1'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
@@ -12,14 +12,15 @@
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#top" aria-label="Game of Life">
+  <a class="brand" href="#top" aria-label="Game of Life – zum Seitenanfang" data-i18n-attr="aria-label:brand.aria">
     <svg class="brand-mark" viewBox="0 0 3 3" aria-hidden="true"><rect x="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect y="2" width="3" height="1"/></svg>
-    <span class="brand-text">Conway's <strong>Game of Life</strong></span>
+    <span class="brand-text" data-i18n-html="brand.html">Conways <strong>Game of Life</strong></span>
   </a>
   <nav class="topbar-actions">
-    <a class="btn btn-ghost" href="#about" data-i18n="nav.about">About</a>
-    <button id="btn-lang" class="btn btn-ghost" type="button" data-i18n-title="lang.toggle">DE</button>
-    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" data-i18n-title="theme.toggle">☾</button>
+    <a class="btn btn-ghost nav-explain" href="#explain" data-i18n="nav.explain">So funktioniert es</a>
+    <a class="btn btn-ghost nav-about" href="#about" data-i18n="nav.about">Über</a>
+    <div data-lang-switch></div>
+    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Helles / dunkles Design umschalten" data-i18n-attr="title:theme.toggle;aria-label:theme.toggle">☾</button>
   </nav>
 </header>
 
@@ -29,61 +30,61 @@
     <section class="panel">
       <h2 data-i18n="sim.title">Simulation</h2>
       <div class="btn-row">
-        <button id="btn-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false">▶ Play</button>
-        <button id="btn-step" class="btn" type="button" data-i18n="sim.step">Step</button>
-        <button id="btn-clear" class="btn" type="button" data-i18n="sim.clear">Clear</button>
-        <button id="btn-random" class="btn" type="button" data-i18n="sim.random">Random</button>
+        <button id="btn-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false">▶ Start</button>
+        <button id="btn-step" class="btn" type="button" data-i18n="sim.step">Schritt</button>
+        <button id="btn-clear" class="btn" type="button" data-i18n="sim.clear">Leeren</button>
+        <button id="btn-random" class="btn" type="button" data-i18n="sim.random">Zufall</button>
       </div>
       <label class="field">
-        <span class="field-label"><span data-i18n="sim.speed">Speed</span> <output id="speed-out">10 gen/s</output></span>
+        <span class="field-label"><span data-i18n="sim.speed">Geschwindigkeit</span> <output id="speed-out" class="mixed">10 Gen/s</output></span>
         <input id="speed" type="range" min="0" max="100" value="33">
       </label>
       <label class="field">
-        <span class="field-label"><span data-i18n="sim.density">Random density</span> <output id="density-out">30 %</output></span>
+        <span class="field-label"><span data-i18n="sim.density">Zufallsdichte</span> <output id="density-out">30 %</output></span>
         <input id="density" type="range" min="1" max="90" value="30">
       </label>
     </section>
 
     <section class="panel">
-      <h2 data-i18n="world.title">World</h2>
+      <h2 data-i18n="world.title">Welt</h2>
       <label class="field">
-        <span class="field-label" data-i18n="world.size">Grid size</span>
+        <span class="field-label" data-i18n="world.size">Rastergröße</span>
         <select id="size">
-          <option value="s">120 × 70</option>
-          <option value="m" selected>240 × 140</option>
-          <option value="l">480 × 280</option>
-          <option value="xl">960 × 560</option>
+          <option value="s">&lrm;120 × 70&lrm;</option>
+          <option value="m" selected>&lrm;240 × 140&lrm;</option>
+          <option value="l">&lrm;480 × 280&lrm;</option>
+          <option value="xl">&lrm;960 × 560&lrm;</option>
         </select>
       </label>
-      <label class="check"><input id="wrap" type="checkbox" checked> <span data-i18n="world.wrap">Wrap around edges (torus)</span></label>
-      <label class="check"><input id="showgrid" type="checkbox" checked> <span data-i18n="world.grid">Show grid lines</span></label>
-      <label class="check"><input id="trails" type="checkbox" checked> <span data-i18n="world.trails">Colour cells by age</span></label>
+      <label class="check"><input id="wrap" type="checkbox" checked> <span data-i18n="world.wrap">Ränder verbinden (Torus)</span></label>
+      <label class="check"><input id="showgrid" type="checkbox" checked> <span data-i18n="world.grid">Gitterlinien anzeigen</span></label>
+      <label class="check"><input id="trails" type="checkbox" checked> <span data-i18n="world.trails">Zellen nach Alter färben</span></label>
     </section>
 
     <section class="panel">
-      <h2 data-i18n="rules.title">Rules</h2>
+      <h2 data-i18n="rules.title">Regeln</h2>
       <label class="field">
-        <span class="field-label" data-i18n="rules.preset">Preset</span>
+        <span class="field-label" data-i18n="rules.preset">Vorlage</span>
         <select id="rule-preset"></select>
       </label>
       <label class="field">
-        <span class="field-label" data-i18n="rules.custom">Rule string</span>
+        <span class="field-label" data-i18n="rules.custom">Regel-String</span>
         <span class="inline">
-          <input id="rule-input" type="text" value="B3/S23" spellcheck="false" autocomplete="off">
-          <button id="btn-rule" class="btn" type="button" data-i18n="rules.apply">Apply</button>
+          <input id="rule-input" class="ltr" type="text" value="B3/S23" spellcheck="false" autocomplete="off">
+          <button id="btn-rule" class="btn" type="button" data-i18n="rules.apply">Anwenden</button>
         </span>
       </label>
     </section>
 
     <section class="panel">
-      <h2 data-i18n="patterns.title">Pattern library</h2>
-      <p class="muted small" data-i18n="patterns.hint">Pick a pattern, then click on the canvas to place it.</p>
+      <h2 data-i18n="patterns.title">Muster-Bibliothek</h2>
+      <p class="muted small" data-i18n="patterns.hint">Muster wählen und dann auf die Fläche klicken.</p>
       <div id="placing-bar" class="placing-bar" hidden>
         <strong id="placing-name"></strong>
         <span class="btn-row compact">
-          <button id="btn-rotate" class="btn btn-sm" type="button" data-i18n="patterns.rotate">Rotate</button>
-          <button id="btn-flip" class="btn btn-sm" type="button" data-i18n="patterns.flip">Flip</button>
-          <button id="btn-place-done" class="btn btn-sm btn-primary" type="button" data-i18n="patterns.done">Done</button>
+          <button id="btn-rotate" class="btn btn-sm" type="button" data-i18n="patterns.rotate">Drehen</button>
+          <button id="btn-flip" class="btn btn-sm" type="button" data-i18n="patterns.flip">Spiegeln</button>
+          <button id="btn-place-done" class="btn btn-sm btn-primary" type="button" data-i18n="patterns.done">Fertig</button>
         </span>
       </div>
       <div id="patterns"></div>
@@ -91,46 +92,46 @@
 
     <section class="panel">
       <h2 data-i18n="io.title">Import / Export (RLE)</h2>
-      <textarea id="rle" rows="5" spellcheck="false" data-i18n-placeholder="io.placeholder"></textarea>
+      <textarea id="rle" class="ltr" rows="5" spellcheck="false" placeholder="RLE hier einfügen, z. B. von conwaylife.com …" data-i18n-attr="placeholder:io.placeholder"></textarea>
       <div class="btn-row">
-        <button id="btn-import" class="btn" type="button" data-i18n="io.import">Import</button>
-        <button id="btn-export" class="btn" type="button" data-i18n="io.export">Export</button>
-        <button id="btn-copy" class="btn" type="button" data-i18n="io.copy">Copy</button>
-        <button id="btn-download" class="btn" type="button" data-i18n="io.download">Download</button>
+        <button id="btn-import" class="btn" type="button" data-i18n="io.import">Importieren</button>
+        <button id="btn-export" class="btn" type="button" data-i18n="io.export">Exportieren</button>
+        <button id="btn-copy" class="btn" type="button" data-i18n="io.copy">Kopieren</button>
+        <button id="btn-download" class="btn" type="button" data-i18n="io.download">Herunterladen</button>
       </div>
     </section>
 
   </aside>
 
-  <section class="stage" aria-label="Game of Life canvas">
+  <section class="stage" aria-label="Zeichenfläche des Game of Life" data-i18n-attr="aria-label:stage.aria">
     <canvas id="life" tabindex="0"></canvas>
-    <div class="toolbar" role="toolbar">
-      <button id="tool-draw" class="tool active" type="button" data-i18n-title="tool.draw">
-        <svg viewBox="0 0 24 24"><path d="M3 21l3.8-1 11.5-11.5-2.8-2.8L4 17.2 3 21zM14.9 4.3l2.8 2.8 1.6-1.6a1 1 0 000-1.4L18 2.7a1 1 0 00-1.4 0l-1.7 1.6z"/></svg>
+    <div class="toolbar" role="toolbar" aria-label="Werkzeuge" data-i18n-attr="aria-label:toolbar.aria">
+      <button id="tool-draw" class="tool active" type="button" title="Zeichnen (D)" aria-label="Zeichnen (D)" data-i18n-attr="title:tool.draw;aria-label:tool.draw">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l3.8-1 11.5-11.5-2.8-2.8L4 17.2 3 21zM14.9 4.3l2.8 2.8 1.6-1.6a1 1 0 000-1.4L18 2.7a1 1 0 00-1.4 0l-1.7 1.6z"/></svg>
       </button>
-      <button id="tool-erase" class="tool" type="button" data-i18n-title="tool.erase">
-        <svg viewBox="0 0 24 24"><path d="M16.2 3.6l4.2 4.2a2 2 0 010 2.8L12 19H7.6l-4.2-4.2a2 2 0 010-2.8l9.9-9.9a2 2 0 012.9 1.5zM8.4 17h2.8l4.3-4.3-4.2-4.2-5.3 5.3 2.4 3.2zM4 21h16v2H4z"/></svg>
+      <button id="tool-erase" class="tool" type="button" title="Radieren (E)" aria-label="Radieren (E)" data-i18n-attr="title:tool.erase;aria-label:tool.erase">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.2 3.6l4.2 4.2a2 2 0 010 2.8L12 19H7.6l-4.2-4.2a2 2 0 010-2.8l9.9-9.9a2 2 0 012.9 1.5zM8.4 17h2.8l4.3-4.3-4.2-4.2-5.3 5.3 2.4 3.2zM4 21h16v2H4z"/></svg>
       </button>
-      <button id="tool-pan" class="tool" type="button" data-i18n-title="tool.pan">
-        <svg viewBox="0 0 24 24"><path d="M12 2l3 3h-2v4h4V7l3 3-3 3v-2h-4v4h2l-3 3-3-3h2v-4H7v2l-3-3 3-3v2h4V5H9l3-3z"/></svg>
+      <button id="tool-pan" class="tool" type="button" title="Verschieben (H)" aria-label="Verschieben (H)" data-i18n-attr="title:tool.pan;aria-label:tool.pan">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 3h-2v4h4V7l3 3-3 3v-2h-4v4h2l-3 3-3-3h2v-4H7v2l-3-3 3-3v2h4V5H9l3-3z"/></svg>
       </button>
       <span class="toolbar-sep"></span>
-      <button id="btn-zoom-in" class="tool" type="button" data-i18n-title="tool.zoomin">
-        <svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 014.7 9.7l5.3 5.3-1.4 1.4-5.3-5.3A6 6 0 1110 4zm0 2a4 4 0 100 8 4 4 0 000-8zm-1 1.5h2V9h1.5v2H11v1.5H9V11H7.5V9H9V7.5z"/></svg>
+      <button id="btn-zoom-in" class="tool" type="button" title="Vergrößern (+)" aria-label="Vergrößern (+)" data-i18n-attr="title:tool.zoomin;aria-label:tool.zoomin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 014.7 9.7l5.3 5.3-1.4 1.4-5.3-5.3A6 6 0 1110 4zm0 2a4 4 0 100 8 4 4 0 000-8zm-1 1.5h2V9h1.5v2H11v1.5H9V11H7.5V9H9V7.5z"/></svg>
       </button>
-      <button id="btn-zoom-out" class="tool" type="button" data-i18n-title="tool.zoomout">
-        <svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 014.7 9.7l5.3 5.3-1.4 1.4-5.3-5.3A6 6 0 1110 4zm0 2a4 4 0 100 8 4 4 0 000-8zM7.5 9h5v2h-5V9z"/></svg>
+      <button id="btn-zoom-out" class="tool" type="button" title="Verkleinern (−)" aria-label="Verkleinern (−)" data-i18n-attr="title:tool.zoomout;aria-label:tool.zoomout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 014.7 9.7l5.3 5.3-1.4 1.4-5.3-5.3A6 6 0 1110 4zm0 2a4 4 0 100 8 4 4 0 000-8zM7.5 9h5v2h-5V9z"/></svg>
       </button>
-      <button id="btn-fit" class="tool" type="button" data-i18n-title="tool.fit">
-        <svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
+      <button id="btn-fit" class="tool" type="button" title="Einpassen (F)" aria-label="Einpassen (F)" data-i18n-attr="title:tool.fit;aria-label:tool.fit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
       </button>
     </div>
     <div class="hud" aria-live="off">
-      <span class="chip"><span class="muted" data-i18n="hud.gen">Gen</span> <b id="hud-gen">0</b></span>
-      <span class="chip"><span class="muted" data-i18n="hud.pop">Cells</span> <b id="hud-pop">0</b></span>
+      <span class="chip"><span class="muted" data-i18n="hud.gen">Gen</span> <b id="hud-gen" class="ltr">0</b></span>
+      <span class="chip"><span class="muted" data-i18n="hud.pop">Zellen</span> <b id="hud-pop" class="ltr">0</b></span>
       <span class="chip"><b id="hud-gps">—</b></span>
-      <span class="chip"><span class="muted" data-i18n="hud.zoom">Zoom</span> <b id="hud-zoom">6.0 px</b></span>
-      <span class="chip"><b id="hud-rule">B3/S23</b></span>
+      <span class="chip"><span class="muted" data-i18n="hud.zoom">Zoom</span> <b id="hud-zoom" class="ltr">6.0 px</b></span>
+      <span class="chip"><b id="hud-rule" class="ltr">B3/S23</b></span>
       <span class="chip chip-hint" id="hud-hint"></span>
     </div>
   </section>
@@ -138,39 +139,62 @@
 
 <section id="about" class="about">
   <div class="about-inner">
-    <h2 data-i18n="about.title">About the Game of Life</h2>
-    <p data-i18n="about.p1"></p>
+
+    <div id="explain" class="explain-panel">
+      <h2 data-i18n="explain.title">So funktioniert es</h2>
+
+      <h3 data-i18n="explain.idea.h">Die Idee</h3>
+      <p data-i18n="explain.idea.p">Ein Raster aus Kästchen, jedes ist entweder „lebendig“ oder „tot“. Es gibt keinen Spieler: Man legt ein Startmuster fest und lässt dann die Regel allein arbeiten. Aus einer einzigen kurzen Regel entstehen Formen, die wandern, sich vermehren und zusammenstoßen – genau das macht den Reiz aus.</p>
+
+      <h3 data-i18n="explain.how.h">So arbeitet der Algorithmus</h3>
+      <ol>
+        <li data-i18n="explain.how.1">Für jede Zelle werden die lebenden Nachbarn unter den acht umliegenden Zellen gezählt.</li>
+        <li data-i18n="explain.how.2">Eine lebende Zelle bleibt mit zwei oder drei Nachbarn am Leben; sonst stirbt sie (Einsamkeit oder Überbevölkerung).</li>
+        <li data-i18n="explain.how.3">Eine tote Zelle wird geboren, wenn sie genau drei lebende Nachbarn hat.</li>
+        <li data-i18n="explain.how.4">Alle Zellen werden gemeinsam aus dem alten Zustand berechnet, dann wird das ganze Raster auf einmal ersetzt.</li>
+      </ol>
+
+      <h3 data-i18n="explain.math.h">Die Mathematik dahinter</h3>
+      <div class="formula" dir="ltr">next = 1 &nbsp;⇔&nbsp; n = 3 &nbsp;or&nbsp; (alive and n = 2)</div>
+      <p data-i18n-html="explain.math.p">Dabei ist <span class="ltr">n</span> die Zahl der lebenden Nachbarn, und <span class="ltr">next = 1</span> bedeutet: Die Zelle lebt in der nächsten Generation. Die Regel heißt <span class="ltr">B3/S23</span>: Geburt bei 3, Überleben bei 2 oder 3.</p>
+
+      <h3 data-i18n="explain.try.h">Ausprobieren</h3>
+      <p class="explain-try" data-i18n-html="explain.try.p">Drücke „Pause“ und dann „Leeren“. Wähle in der Muster-Bibliothek unter „Raumschiffe“ den „Gleiter“ und setze ihn mit einem Klick auf die Fläche – oder zeichne seine fünf Zellen selbst. Drücke „Start“ und sieh zu, wie er diagonal immer weiter wandert; mit „Ränder verbinden (Torus)“ kommt er auf der anderen Seite wieder herein. Drücke danach „Zufall“ und wähle unter „Regeln“ eine andere Vorlage, zum Beispiel <span class="ltr">Seeds (B2/S)</span>: Eine andere Regel ergibt ein völlig anderes Bild.</p>
+    </div>
+
+    <h2 data-i18n="about.title">Über das Game of Life</h2>
+    <p data-i18n="about.p1">Conways Game of Life ist ein zellulärer Automat, den der britische Mathematiker John Horton Conway 1970 entworfen hat. Es ist ein Spiel ohne Spieler: Man wählt eine Anfangskonfiguration und beobachtet dann, wie sie sich entwickelt. Jede Zelle des Rasters ist entweder lebendig oder tot, und jede neue Generation wird aus der vorherigen mit vier einfachen Regeln berechnet:</p>
     <ol class="rules">
-      <li data-i18n="about.r1"></li>
-      <li data-i18n="about.r2"></li>
-      <li data-i18n="about.r3"></li>
-      <li data-i18n="about.r4"></li>
+      <li data-i18n="about.r1">Eine lebende Zelle mit weniger als zwei lebenden Nachbarn stirbt (Einsamkeit).</li>
+      <li data-i18n="about.r2">Eine lebende Zelle mit zwei oder drei lebenden Nachbarn überlebt.</li>
+      <li data-i18n="about.r3">Eine lebende Zelle mit mehr als drei lebenden Nachbarn stirbt (Überbevölkerung).</li>
+      <li data-i18n="about.r4">Eine tote Zelle mit genau drei lebenden Nachbarn wird geboren (Fortpflanzung).</li>
     </ol>
-    <p data-i18n="about.p2"></p>
+    <p data-i18n-html="about.p2">Als Regel-String geschrieben ist das <span class="ltr">B3/S23</span> – Geburt bei 3 Nachbarn, Überleben bei 2 oder 3. Trotz seiner Einfachheit ist das Game of Life Turing-vollständig: Gleiter, Kanonen und Logikgatter lassen sich zu beliebigen Berechnungen kombinieren. Probiere die anderen Regelsätze in der Seitenleiste aus und sieh, wie eine einzige Ziffer alles verändert.</p>
 
     <div class="about-cols">
       <div>
-        <h3 data-i18n="shortcuts.title">Keyboard shortcuts</h3>
+        <h3 data-i18n="shortcuts.title">Tastaturkürzel</h3>
         <table class="shortcuts">
-          <tr><td><kbd>Space</kbd></td><td data-i18n="shortcuts.space"></td></tr>
-          <tr><td><kbd>N</kbd></td><td data-i18n="shortcuts.n"></td></tr>
-          <tr><td><kbd>C</kbd></td><td data-i18n="shortcuts.c"></td></tr>
-          <tr><td><kbd>R</kbd></td><td data-i18n="shortcuts.r"></td></tr>
-          <tr><td><kbd>G</kbd></td><td data-i18n="shortcuts.g"></td></tr>
-          <tr><td><kbd>F</kbd></td><td data-i18n="shortcuts.f"></td></tr>
-          <tr><td><kbd>D</kbd> <kbd>E</kbd> <kbd>H</kbd></td><td data-i18n="shortcuts.tools"></td></tr>
-          <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td data-i18n="shortcuts.zoom"></td></tr>
-          <tr><td><kbd>X</kbd> <kbd>V</kbd></td><td data-i18n="shortcuts.xv"></td></tr>
-          <tr><td><kbd>Esc</kbd></td><td data-i18n="shortcuts.esc"></td></tr>
+          <tr><td><kbd>Space</kbd></td><td data-i18n="shortcuts.space">Start / Pause</td></tr>
+          <tr><td><kbd>N</kbd></td><td data-i18n="shortcuts.n">Nächste Generation</td></tr>
+          <tr><td><kbd>C</kbd></td><td data-i18n="shortcuts.c">Raster leeren</td></tr>
+          <tr><td><kbd>R</kbd></td><td data-i18n="shortcuts.r">Zufällig füllen</td></tr>
+          <tr><td><kbd>G</kbd></td><td data-i18n="shortcuts.g">Gitterlinien ein/aus</td></tr>
+          <tr><td><kbd>F</kbd></td><td data-i18n="shortcuts.f">Einpassen</td></tr>
+          <tr><td><kbd>D</kbd> <kbd>E</kbd> <kbd>H</kbd></td><td data-i18n="shortcuts.tools">Zeichnen / Radieren / Verschieben</td></tr>
+          <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td data-i18n="shortcuts.zoom">Vergrößern / Verkleinern</td></tr>
+          <tr><td><kbd>X</kbd> <kbd>V</kbd></td><td data-i18n="shortcuts.xv">Muster drehen / spiegeln</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td data-i18n="shortcuts.esc">Platzieren beenden</td></tr>
         </table>
       </div>
       <div>
-        <h3 data-i18n="tech.title">Under the hood</h3>
+        <h3 data-i18n="tech.title">Unter der Haube</h3>
         <ul class="tech">
-          <li data-i18n="tech.1"></li>
-          <li data-i18n="tech.2"></li>
-          <li data-i18n="tech.3"></li>
-          <li data-i18n="tech.4"></li>
+          <li data-i18n-html="tech.1">Die Welt ist ein flaches <span class="ltr">Uint8Array</span>; jede Generation entsteht in einer engen Nachbarzähl-Schleife mit optionalem Torus-Umbruch.</li>
+          <li data-i18n-html="tech.2">Gerendert wird auf einem einzigen <span class="ltr">HTML5 Canvas</span>. Zellen werden nach Alter gebündelt, Farbwechsel berühren nie das <span class="ltr">DOM</span>.</li>
+          <li data-i18n-html="tech.3">Muster nutzen das Standardformat <span class="ltr">RLE</span> – alles aus dem <span class="ltr">LifeWiki</span> lässt sich einfügen, eigene Kreationen lassen sich exportieren.</li>
+          <li data-i18n-html="tech.4"><span class="ltr">Pointer Events</span> steuern Zeichnen, Verschieben und Pinch-Zoom auf Touch-Geräten. Die Engine ist mit Unit-Tests abgedeckt.</li>
         </ul>
       </div>
     </div>
@@ -178,11 +202,13 @@
 </section>
 
 <footer class="footer">
-  <span data-i18n="footer.text">Built with vanilla JavaScript and HTML5 Canvas – no frameworks, no dependencies.</span>
+  <span data-i18n-html="footer.html">Gebaut mit reinem <span class="ltr">JavaScript</span> und <span class="ltr">HTML5 Canvas</span> – ohne Frameworks, ohne Abhängigkeiten.</span>
 </footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="js/i18n.js"></script>
+<script src="js/lang.js"></script>
 <script src="js/life.js"></script>
 <script src="js/patterns.js"></script>
 <script src="js/app.js"></script>

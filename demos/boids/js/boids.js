@@ -101,30 +101,29 @@
   const RULE_KEYS = ['separationWeight', 'separationRadius', 'alignmentWeight', 'alignmentRadius',
     'cohesionWeight', 'cohesionRadius', 'fov', 'maxSpeed', 'minSpeed', 'maxForce'];
 
-  /** Regelparameter der Vorlagen (Radien in px, Geschwindigkeiten in px/s, Kräfte in px/s², fov in Grad). */
+  /**
+   * Regelparameter der Vorlagen (Radien in px, Geschwindigkeiten in px/s, Kräfte in px/s², fov in Grad).
+   * Der Objektschlüssel ist der stabile Name einer Vorlage; die Oberfläche übersetzt ihn (Schlüssel
+   * `preset.<name>` in js/lang.js). Dieses Modul enthält bewusst keine Anzeigetexte.
+   */
   const PRESETS = {
     klassisch: {
-      name: 'Klassisch',
       params: { separationWeight: 1.5, separationRadius: 25, alignmentWeight: 1.0, alignmentRadius: 50,
         cohesionWeight: 1.0, cohesionRadius: 50, fov: 270, maxSpeed: 120, minSpeed: 40, maxForce: 200 }
     },
     eng: {
-      name: 'Enger Schwarm',
       params: { separationWeight: 1.2, separationRadius: 14, alignmentWeight: 1.6, alignmentRadius: 60,
         cohesionWeight: 2.2, cohesionRadius: 90, fov: 300, maxSpeed: 110, minSpeed: 50, maxForce: 260 }
     },
     fisch: {
-      name: 'Fischschule',
       params: { separationWeight: 2.0, separationRadius: 18, alignmentWeight: 2.2, alignmentRadius: 45,
         cohesionWeight: 1.0, cohesionRadius: 70, fov: 330, maxSpeed: 90, minSpeed: 60, maxForce: 320 }
     },
     muecken: {
-      name: 'Mücken (chaotisch)',
       params: { separationWeight: 2.5, separationRadius: 30, alignmentWeight: 0.1, alignmentRadius: 30,
         cohesionWeight: 1.6, cohesionRadius: 130, fov: 360, maxSpeed: 190, minSpeed: 60, maxForce: 700 }
     },
     vogelzug: {
-      name: 'Vogelzug (stark ausgerichtet)',
       params: { separationWeight: 1.0, separationRadius: 26, alignmentWeight: 3.0, alignmentRadius: 100,
         cohesionWeight: 0.6, cohesionRadius: 100, fov: 240, maxSpeed: 140, minSpeed: 100, maxForce: 150 }
     }

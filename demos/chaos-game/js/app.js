@@ -1,11 +1,32 @@
-/* app.js – Oberfläche, Rendering und Eingabe für Chaos-Spiel und L-Systeme. Benötigt ifs.js und lsystem.js. */
+/* app.js – Oberfläche, Rendering und Eingabe für Chaos-Spiel und L-Systeme.
+ * Benötigt i18n.js, lang.js, ifs.js und lsystem.js. Alle sichtbaren Texte kommen aus js/lang.js (I18n.t). */
 (function () {
   'use strict';
 
+  /* Sprache zuerst: setzt lang/dir, übersetzt das feste HTML und baut den Umschalter DE | EN | AR. */
+  I18n.init();
+  const t = I18n.t;
+
   const $ = (id) => document.getElementById(id);
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-  const fmt = new Intl.NumberFormat('de-DE');
-  const fmtDec = (v, d) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  /* Zahlen: deutsch 1.000.000 und 1,5 – englisch und arabisch 1,000,000 und 1.5 (immer westliche Ziffern). */
+  const numLocale = () => (I18n.lang() === 'de' ? 'de-DE' : 'en-US');
+  let fmt = new Intl.NumberFormat(numLocale());
+  const fmtDec = (v, d) => v.toLocaleString(numLocale(), { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  /** Wortlaut zu einem Fehler der Rechenmodule: Sie liefern einen Schlüssel (err.key) und Werte (err.params).
+   *  Zahlen werden in der Schreibweise der Sprache gesetzt, Regeltext bleibt links nach rechts (Unicode-Isolat). */
+  const LRI = String.fromCharCode(0x2066), PDI = String.fromCharCode(0x2069);
+  function errorText(err) {
+    if (!err || !err.key) return String((err && err.message) || err);
+    const vars = {};
+    for (const k in err.params) {
+      const v = err.params[k];
+      vars[k] = typeof v === 'number' ? fmt.format(v) : LRI + v + PDI;
+    }
+    return t(err.key, vars);
+  }
 
   /* ----------------------------------------------------------------- toast */
 
@@ -68,13 +89,13 @@
 
   function exportPng(canvas, name) {
     canvas.toBlob((blob) => {
-      if (!blob) { toast('Export fehlgeschlagen', true); return; }
+      if (!blob) { toast(t('toast.export.failed'), true); return; }
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = name;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
-      toast('PNG gespeichert: ' + name);
+      toast(t('toast.export.saved', { name: name }));
     }, 'image/png');
   }
 
@@ -94,7 +115,9 @@
     running: false, done: false, raf: 0,
     rng: null, state: null, maps: null, polygon: null, mode: 'affine',
     tx: null,      // Transformation Welt → Pixel: {sx, sy, ox, oy, minX, minY}
-    lastPaint: 0
+    lastPaint: 0,
+    status: 'ready', // Schlüssel status.* – der Wortlaut wird bei jedem Sprachwechsel neu gesetzt
+    hudMaps: null    // null (noch kein Lauf), { count } oder { n, r } – ebenfalls sprachabhängig
   };
   ifs.ctx = ifs.canvas.getContext('2d', { alpha: false });
 
@@ -145,15 +168,14 @@
       inp.type = 'number'; inp.step = k === 'p' ? '0.01' : '0.01';
       inp.value = map ? String(+(+map[k]).toFixed(4)) : (k === 'p' ? '0.25' : (k === 'a' || k === 'd' ? '0.5' : '0'));
       inp.dataset.col = k;
-      inp.setAttribute('aria-label', 'Koeffizient ' + k);
       td.appendChild(inp);
       tr.appendChild(td);
     }
     const del = document.createElement('td');
     const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'row-del'; btn.textContent = '×'; btn.title = 'Abbildung entfernen';
+    btn.type = 'button'; btn.className = 'row-del'; btn.textContent = '×';
     btn.addEventListener('click', () => {
-      if ($('ifs-rows').children.length <= 1) { toast('Mindestens eine Abbildung wird benötigt', true); return; }
+      if ($('ifs-rows').children.length <= 1) { toast(t('toast.map.min'), true); return; }
       tr.remove(); renumberRows(); onMapsChanged();
     });
     del.appendChild(btn);
@@ -162,8 +184,17 @@
     renumberRows();
   }
 
+  /** Nummeriert die Zeilen und setzt deren Beschriftungen (aria-label, Tooltip) in der aktuellen Sprache. */
   function renumberRows() {
-    Array.from($('ifs-rows').children).forEach((tr, i) => { tr.firstChild.textContent = String(i + 1); });
+    Array.from($('ifs-rows').children).forEach((tr, i) => {
+      tr.firstChild.textContent = String(i + 1);
+      for (const inp of tr.querySelectorAll('input')) {
+        inp.setAttribute('aria-label', t('ifs.coef.aria', { k: inp.dataset.col, n: i + 1 }));
+      }
+      const btn = tr.querySelector('.row-del');
+      btn.title = t('ifs.row.remove');
+      btn.setAttribute('aria-label', t('ifs.row.remove'));
+    });
   }
 
   function fillTable(maps) {
@@ -193,18 +224,22 @@
 
   /* --------------------------------------------------------- Vorlagen */
 
-  function buildIfsPresets() {
-    const sel = $('ifs-preset');
+  /** Füllt eine Vorlagen-Auswahl mit den übersetzten Namen (p.key) und behält die bisherige Auswahl. */
+  function buildPresetOptions(sel, presets, customKey) {
+    const current = sel.value;
     sel.innerHTML = '';
-    for (const p of IFS.PRESETS) {
+    for (const p of presets) {
       const o = document.createElement('option');
-      o.value = p.id; o.textContent = p.name;
+      o.value = p.id; o.textContent = t(p.key);
       sel.appendChild(o);
     }
     const custom = document.createElement('option');
-    custom.value = '__custom'; custom.textContent = 'Eigene Abbildungen …';
+    custom.value = '__custom'; custom.textContent = t(customKey);
     sel.appendChild(custom);
+    if (current) sel.value = current;
   }
+
+  function buildIfsPresets() { buildPresetOptions($('ifs-preset'), IFS.PRESETS, 'preset.ifs.custom'); }
 
   function applyIfsPreset(id) {
     const p = IFS.PRESETS.find((x) => x.id === id);
@@ -267,21 +302,22 @@
 
     if (ifs.mode === 'affine') {
       const maps = readMaps();
-      if (!maps.length) { toast('Keine Abbildungen vorhanden', true); return; }
-      if (!(IFS.totalProbability(maps) > 0)) { toast('Alle Wahrscheinlichkeiten sind 0 – bitte „Normalisieren“ oder Werte setzen', true); return; }
+      if (!maps.length) { toast(t('toast.map.none'), true); return; }
+      if (!(IFS.totalProbability(maps) > 0)) { toast(t('toast.prob.zero'), true); return; }
       ifs.maps = maps;
-      $('ifs-hud-maps').textContent = String(maps.length);
+      ifs.hudMaps = { count: maps.length };
     } else {
       ifs.polygon = { n: +$('ifs-n').value, r: $('ifs-r').value / 1000, noRepeat: $('ifs-norepeat').checked };
-      $('ifs-hud-maps').textContent = ifs.polygon.n + '-Eck, r = ' + fmtDec(ifs.polygon.r, 3);
+      ifs.hudMaps = { n: ifs.polygon.n, r: ifs.polygon.r };
     }
+    renderHudMaps();
 
     const seed = currentSeed();
     // Warm-up mit eigenem Generator für die Hülle, damit der Hauptlauf mit dem reinen Seed beginnt.
     const warmState = ifs.mode === 'polygon' ? {} : { x: 0, y: 0 };
     const warm = generatePoints(5000, IFS.mulberry32(seed ^ 0x5bd1e995), warmState);
     let b = IFS.bounds(warm);
-    if (!(b.width > 0) && !(b.height > 0)) { toast('Das System kollabiert auf einen Punkt – prüfe die Koeffizienten', true); }
+    if (!(b.width > 0) && !(b.height > 0)) { toast(t('toast.collapse'), true); }
     b = IFS.padBounds(b, 0.04);
     const pad = 0.03;
     const scale = Math.min((ifs.W * (1 - 2 * pad)) / b.width, (ifs.H * (1 - 2 * pad)) / b.height);
@@ -307,21 +343,36 @@
     buildLut();
     ifs.maxDensity = 0; ifs.count = 0; ifs.done = false;
     ifs.running = true;
-    setIfsStatus('läuft …', true);
+    setIfsStatus('running');
     ifs.raf = requestAnimationFrame(ifsFrame);
   }
 
   function stopIfs() {
     ifs.running = false;
     cancelAnimationFrame(ifs.raf);
-    if (ifs.count > 0 && !ifs.done) setIfsStatus('angehalten', false);
+    if (ifs.count > 0 && !ifs.done) setIfsStatus('paused');
   }
 
-  function setIfsStatus(text, running) {
+  /** Status des Laufs: 'ready' | 'running' | 'paused' | 'done'. Gemerkt wird der Schlüssel, nicht der Wortlaut. */
+  function setIfsStatus(status) {
+    ifs.status = status;
+    renderIfsStatus();
+  }
+
+  function renderIfsStatus() {
+    const running = ifs.status === 'running';
     const el = $('ifs-hud-status');
-    el.textContent = text;
-    el.classList.toggle('running', !!running);
-    $('ifs-run').textContent = running ? '▶ Neu zeichnen' : '▶ Zeichnen';
+    el.textContent = t('status.' + ifs.status, { n: fmt.format(ifs.count) });
+    el.classList.toggle('running', running);
+    $('ifs-run').textContent = t(running ? 'btn.redraw' : 'btn.draw');
+  }
+
+  /** HUD-Feld „Abbildungen“: Anzahl der Abbildungen oder Beschreibung des Polygons. */
+  function renderHudMaps() {
+    const h = ifs.hudMaps;
+    $('ifs-hud-maps').textContent = !h ? '–'
+      : h.count != null ? String(h.count)
+        : t('hud.polygon', { n: h.n, r: fmtDec(h.r, 3) });
   }
 
   let chunk = 20000;
@@ -352,7 +403,7 @@
 
     if (ifs.count >= ifs.target) {
       ifs.running = false; ifs.done = true;
-      setIfsStatus('fertig · ' + fmt.format(ifs.count) + ' Punkte', false);
+      setIfsStatus('done');
       return;
     }
     ifs.raf = requestAnimationFrame(ifsFrame);
@@ -389,17 +440,17 @@
   /* ------------------------------------------------------- IFS Ereignisse */
 
   $('ifs-run').addEventListener('click', startIfs);
-  $('ifs-stop').addEventListener('click', () => { if (ifs.running) stopIfs(); else toast('Es läuft gerade nichts'); });
+  $('ifs-stop').addEventListener('click', () => { if (ifs.running) stopIfs(); else toast(t('toast.idle')); });
   $('ifs-export').addEventListener('click', () => {
-    if (!ifs.count) { toast('Noch nichts gezeichnet', true); return; }
-    exportPng(ifs.canvas, 'chaos-spiel-' + ($('ifs-preset').value.replace('__', '')) + '-seed' + $('ifs-seed').value.trim() + '.png');
+    if (!ifs.count) { toast(t('toast.empty'), true); return; }
+    exportPng(ifs.canvas, t('file.ifs') + '-' + ($('ifs-preset').value.replace('__', '')) + '-seed' + $('ifs-seed').value.trim() + '.png');
   });
   $('ifs-points').addEventListener('input', () => {
     const p = sliderToPoints(+$('ifs-points').value);
     $('ifs-points-out').textContent = fmt.format(p);
     ifs.target = p;
     // Läuft ein Lauf, wird das Ziel live angepasst; ist er fertig und das Ziel höher, wird fortgesetzt.
-    if (ifs.done && p > ifs.count) { ifs.done = false; ifs.running = true; setIfsStatus('läuft …', true); ifs.raf = requestAnimationFrame(ifsFrame); }
+    if (ifs.done && p > ifs.count) { ifs.done = false; ifs.running = true; setIfsStatus('running'); ifs.raf = requestAnimationFrame(ifsFrame); }
   });
   $('ifs-seed').addEventListener('change', onIfsParamChanged);
   $('ifs-seed-random').addEventListener('click', () => {
@@ -407,8 +458,11 @@
     startIfs();
   });
   $('ifs-palette').addEventListener('change', repaintIfs);
-  $('ifs-gamma').addEventListener('input', () => {
+  function updateGammaLabel() {
     $('ifs-gamma-out').textContent = fmtDec($('ifs-gamma').value / 100, 1);
+  }
+  $('ifs-gamma').addEventListener('input', () => {
+    updateGammaLabel();
     repaintIfs();
   });
   $('ifs-preset').addEventListener('change', () => {
@@ -428,7 +482,7 @@
       tr.querySelector('input[data-col="p"]').value = String(+maps[i].p.toFixed(4));
     });
     updatePSum();
-    toast('Wahrscheinlichkeiten normalisiert');
+    toast(t('toast.normalized'));
     if ($('ifs-auto').checked) startIfs();
   });
   for (const id of ['ifs-n', 'ifs-r']) {
@@ -442,24 +496,14 @@
     canvas: $('cv-lsys'), ctx: null,
     segments: null, str: '',
     seed: 1,
+    ms: null,        // Dauer des letzten Zeichnens in Millisekunden (für die Anzeige nach einem Sprachwechsel)
     suppressPresetReset: false
   };
   ls.ctx = ls.canvas.getContext('2d');
 
   const LS_WARN = 300000, LS_MAX = 2500000;
 
-  function buildLsPresets() {
-    const sel = $('ls-preset');
-    sel.innerHTML = '';
-    for (const p of LSystem.PRESETS) {
-      const o = document.createElement('option');
-      o.value = p.id; o.textContent = p.name;
-      sel.appendChild(o);
-    }
-    const custom = document.createElement('option');
-    custom.value = '__custom'; custom.textContent = 'Eigenes L-System …';
-    sel.appendChild(custom);
-  }
+  function buildLsPresets() { buildPresetOptions($('ls-preset'), LSystem.PRESETS, 'preset.ls.custom'); }
 
   function applyLsPreset(id) {
     const p = LSystem.PRESETS.find((x) => x.id === id);
@@ -493,12 +537,12 @@
   function updateLsEstimate() {
     const out = $('ls-estimate');
     let g;
-    try { g = lsGrammar(); } catch (err) { out.textContent = err.message; out.className = 'note small error'; return false; }
+    try { g = lsGrammar(); } catch (err) { out.textContent = errorText(err); out.className = 'note small error'; return false; }
     const est = LSystem.estimateLength(g.axiom, g.rules, g.iterations);
-    let text = 'Zeichenkette nach ' + g.iterations + ' Iterationen: ≈ ' + fmt.format(est) + ' Zeichen';
+    let text = t('ls.est', { n: g.iterations, len: fmt.format(est) });
     let cls = 'note small';
-    if (est > LS_MAX) { text += ' – zu lang, wird nicht gezeichnet (max. ' + fmt.format(LS_MAX) + ')'; cls += ' error'; }
-    else if (est > LS_WARN) { text += ' – Achtung, das Zeichnen kann einige Sekunden dauern'; cls += ' warn'; }
+    if (est > LS_MAX) { text += t('ls.est.toolong', { max: fmt.format(LS_MAX) }); cls += ' error'; }
+    else if (est > LS_WARN) { text += t('ls.est.warn'); cls += ' warn'; }
     out.textContent = text;
     out.className = cls;
     return est <= LS_MAX;
@@ -506,25 +550,32 @@
 
   function drawLSystem() {
     let g;
-    try { g = lsGrammar(); } catch (err) { toast(err.message, true); return; }
-    if (!g.axiom) { toast('Bitte ein Axiom eingeben', true); return; }
+    try { g = lsGrammar(); } catch (err) { toast(errorText(err), true); return; }
+    if (!g.axiom) { toast(t('toast.axiom'), true); return; }
     const est = LSystem.estimateLength(g.axiom, g.rules, g.iterations);
-    if (est > LS_MAX) { toast('Zeichenkette zu lang (≈ ' + fmt.format(est) + ' Zeichen) – Iterationen verringern', true); return; }
+    if (est > LS_MAX) { toast(t('toast.toolong', { len: fmt.format(est) }), true); return; }
 
     const t0 = performance.now();
     let str;
     try {
       str = LSystem.expand(g.axiom, g.rules, g.iterations, { rng: IFS.mulberry32(ls.seed), maxLength: LS_MAX * 1.2 });
-    } catch (err) { toast(err.message, true); return; }
+    } catch (err) { toast(errorText(err), true); return; }
     const segments = LSystem.turtle(str, { angle: g.angle, heading: g.heading, step: 1 });
     ls.str = str; ls.segments = segments;
 
-    $('ls-hud-length').textContent = fmt.format(str.length);
-    $('ls-hud-segments').textContent = fmt.format(segments.length);
-    $('ls-hud-depth').textContent = String(segments.maxDepth || 0);
     renderLSystem();
-    $('ls-hud-time').textContent = fmtDec(performance.now() - t0, 0) + ' ms';
-    if (!segments.length) toast('Die Zeichenkette enthält keine Zeichenbefehle (F)', true);
+    ls.ms = performance.now() - t0;
+    renderLsHud();
+    if (!segments.length) toast(t('toast.nodraw'), true);
+  }
+
+  /** HUD der L-Systeme: Zahlen in der Schreibweise der aktuellen Sprache. */
+  function renderLsHud() {
+    const segs = ls.segments;
+    $('ls-hud-length').textContent = fmt.format(ls.str.length);
+    $('ls-hud-segments').textContent = fmt.format(segs ? segs.length : 0);
+    $('ls-hud-depth').textContent = String((segs && segs.maxDepth) || 0);
+    $('ls-hud-time').textContent = ls.ms == null ? '' : fmtDec(ls.ms, 0) + ' ms';
   }
 
   function renderLSystem() {
@@ -603,8 +654,8 @@
   $('ls-run').addEventListener('click', () => { updateLsEstimate(); drawLSystem(); });
   $('ls-reroll').addEventListener('click', () => { ls.seed = Math.floor(Math.random() * 1e9); drawLSystem(); });
   $('ls-export').addEventListener('click', () => {
-    if (!ls.segments || !ls.segments.length) { toast('Noch nichts gezeichnet', true); return; }
-    exportPng(ls.canvas, 'l-system-' + $('ls-preset').value.replace('__', '') + '.png');
+    if (!ls.segments || !ls.segments.length) { toast(t('toast.empty'), true); return; }
+    exportPng(ls.canvas, t('file.ls') + '-' + $('ls-preset').value.replace('__', '') + '.png');
   });
   $('ls-preset').addEventListener('change', () => {
     const id = $('ls-preset').value;
@@ -618,8 +669,11 @@
     onLsGrammarChanged();
   });
   for (const id of ['ls-color', 'ls-palette', 'ls-width-depth']) $(id).addEventListener('change', renderLSystem);
-  $('ls-linewidth').addEventListener('input', () => {
+  function updateLineWidthLabel() {
     $('ls-linewidth-out').textContent = fmtDec($('ls-linewidth').value / 10, 1) + ' px';
+  }
+  $('ls-linewidth').addEventListener('input', () => {
+    updateLineWidthLabel();
     renderLSystem();
   });
 
@@ -670,9 +724,35 @@
 
   /* ================================================================ Start */
 
+  /** Setzt alle Zahlen-Anzeigen, die nicht an einem Lauf hängen, in der Schreibweise der aktuellen Sprache. */
+  function refreshNumberLabels() {
+    $('ifs-points-out').textContent = fmt.format(sliderToPoints(+$('ifs-points').value));
+    updateGammaLabel();
+    updatePolygonLabels();
+    updatePSum();
+    updateLineWidthLabel();
+  }
+
+  /* Sprachwechsel: Das feste HTML hat I18n schon übersetzt; hier folgt alles, was JavaScript gesetzt hat.
+   * Der Zustand (Punkte, Tabelle, Grammatik, Zeichnung) bleibt unberührt, es wird nichts neu berechnet. */
+  I18n.onChange(() => {
+    fmt = new Intl.NumberFormat(numLocale());
+    buildIfsPresets();
+    buildLsPresets();
+    renumberRows();
+    refreshNumberLabels();
+    renderIfsStatus();
+    renderHudMaps();
+    $('ifs-hud-points').textContent = fmt.format(ifs.count);
+    renderLsHud();
+    updateLsEstimate();
+    $('toast').classList.remove('show');
+  });
+
   buildIfsPresets();
   buildLsPresets();
-  $('ifs-points-out').textContent = fmt.format(sliderToPoints(+$('ifs-points').value));
+  refreshNumberLabels();
+  renderIfsStatus();
   applyIfsPreset('fern');
   $('ifs-preset').value = 'fern';
   applyLsPreset('plant');

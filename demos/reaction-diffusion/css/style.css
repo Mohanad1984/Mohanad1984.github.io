@@ -112,7 +112,7 @@ code { font: 12px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; backgr
   position: sticky; top: calc(var(--topbar-h) + 16px);
   max-height: calc(100vh - var(--topbar-h) - 32px);
   overflow-y: auto;
-  padding-right: 2px;
+  padding-inline-end: 2px;
   scrollbar-width: thin;
 }
 .panel {
@@ -203,21 +203,44 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
   overflow-x: auto; white-space: nowrap;
 }
-.rules { margin: 0 0 16px; padding-left: 22px; font-size: 15px; }
+.rules { margin: 0 0 16px; padding-inline-start: 22px; font-size: 15px; }
 .rules li { margin: 4px 0; }
 .about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; }
 .shortcuts { border-collapse: collapse; font-size: 14px; }
-.shortcuts td { padding: 5px 14px 5px 0; vertical-align: top; }
+.shortcuts td { padding-block: 5px; padding-inline: 0 14px; vertical-align: top; }
 .shortcuts td:first-child { white-space: nowrap; }
 kbd {
   display: inline-block; min-width: 22px; text-align: center;
   padding: 1px 6px; font: 12px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
   background: var(--panel-2); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 6px;
 }
-.tech { margin: 0; padding-left: 18px; font-size: 14px; }
+.tech { margin: 0; padding-inline-start: 18px; font-size: 14px; }
 .tech li { margin: 6px 0; }
 
 .footer { text-align: center; color: var(--muted); font-size: 13px; padding: 12px 20px 28px; }
+
+/* ------------------------------------------- Erklärkasten „So funktioniert es“ */
+.explain-panel {
+  margin: 0 0 28px; padding: 18px 22px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  scroll-margin-top: calc(var(--topbar-h) + 12px);
+}
+.about .explain-panel h2 { font-size: 20px; margin: 0 0 4px; }
+.about .explain-panel h3 { font-size: 15px; margin: 16px 0 6px; }
+.about .explain-panel p { margin: 0 0 8px; }
+.explain-panel ol { font-size: 15px; }
+.explain-panel .formula { background: var(--panel-2); margin: 8px 0 10px; }
+.about { scroll-margin-top: var(--topbar-h); }
+#about-text { scroll-margin-top: calc(var(--topbar-h) + 12px); }
+.map-out { white-space: nowrap; }
+
+/* Arabisch: Sperrsatz und Großbuchstaben zerreißen die verbundene Schrift */
+html[dir="rtl"] .panel h2 { letter-spacing: 0; text-transform: none; font-size: 13px; }
+html[dir="rtl"] .field-label, html[dir="rtl"] .small { font-size: 13px; }
+html[dir="rtl"] .about p { max-width: none; }
+/* Tastenfolgen wie „1 … 8“ und „[ ]“ bleiben links nach rechts, die Spalte bleibt am Zeilenanfang (rechts) */
+html[dir="rtl"] .shortcuts td:first-child { direction: ltr; text-align: right; padding-inline: 14px 0; }
 
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 900px) {
@@ -227,7 +250,80 @@ kbd {
   .about-cols { grid-template-columns: 1fr; }
   .brand-text { font-size: 15px; }
 }
+@media (max-width: 640px) {
+  /* Der Erklärkasten steht am Anfang des „Über“-Abschnitts: ein Link in der Kopfzeile genügt. */
+  .topbar-actions .nav-about { display: none; }
+  .topbar-actions .btn { padding-inline: 8px; }
+  .topbar-actions .btn-icon { padding-inline: 0; }
+}
 @media (max-width: 480px) {
   .topbar { padding: 0 12px; }
   .hud .chip-hint { display: none; }
+  .brand-text { display: none; }
 }
+
+/* i18n.css – Umschalter DE | EN | AR und Grundregeln für die arabische Fassung (rechts nach links).
+ * Referenzfassung: C:\dev\Portfolio-Altahhan\tools\demo-i18n\i18n.css – Inhalt ans Ende der css/style.css der Demo
+ * anhängen (oder als css/i18n.css einbinden). Farben kommen aus den Tokens der Demo; die Rückfallwerte greifen,
+ * falls ein Token anders heißt. */
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border, var(--line, rgba(127, 127, 127, .35)));
+  border-radius: 8px;
+  direction: ltr;
+}
+.lang-switch__btn {
+  min-width: 2.4em;
+  padding: .28em .5em;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  cursor: pointer;
+  opacity: .7;
+}
+.lang-switch__btn:hover { opacity: 1; }
+.lang-switch__btn.is-active {
+  opacity: 1;
+  background: var(--hover, rgba(127, 127, 127, .22));
+  outline: 1px solid var(--border, var(--line, rgba(127, 127, 127, .35)));
+}
+.lang-switch__btn:focus-visible { outline: 2px solid var(--accent, #4f8cff); outline-offset: 1px; }
+
+/* ---------------------------------------------------------------- Arabisch */
+html[dir="rtl"] body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif; }
+html[dir="rtl"] { line-height: 1.75; }
+
+/* Zahlen, Formeln, Code, Regler und Eingaben bleiben links nach rechts */
+html[dir="rtl"] input[type="range"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[inputmode="numeric"],
+html[dir="rtl"] input[inputmode="decimal"],
+html[dir="rtl"] output,
+html[dir="rtl"] code,
+html[dir="rtl"] kbd,
+html[dir="rtl"] pre,
+html[dir="rtl"] .formula,
+html[dir="rtl"] .ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] .formula, html[dir="rtl"] pre { text-align: left; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+
+/* Zeichenflächen nie spiegeln */
+canvas, svg.plot, .canvas-wrap { direction: ltr; }
+
+/* ------------------------------------------------- Erklärkasten „So funktioniert es“ */
+.explain-panel h3 { margin: 1em 0 .3em; font-size: .95em; }
+.explain-panel ol { margin: 0; padding-inline-start: 1.4em; }
+.explain-panel li { margin-bottom: .3em; }
+.explain-panel .formula { display: block; margin: .5em 0; overflow-x: auto; }

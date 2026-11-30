@@ -293,25 +293,44 @@
   const ALLOWED = new Set(MATH_NAMES.concat(VAR_NAMES));
   const TOKEN = /\s+|\d+(?:\.\d*)?(?:[eE][+-]?\d+)?|\.\d+(?:[eE][+-]?\d+)?|[A-Za-z_][A-Za-z0-9_]*|\*\*|[+\-*\/%(),]/y;
 
+  /** Stabile Fehlerschlüssel von compileExpression. Die Oberfläche übersetzt sie (js/lang.js);
+   *  dieses Modul selbst enthält keine Meldungstexte. */
+  const EXPR_ERRORS = Object.freeze({
+    EMPTY: 'expr.empty',     // Ausdruck ist leer
+    CHAR: 'expr.char',       // unerlaubtes Zeichen       – params: { char, pos } (pos zählt ab 1)
+    NAME: 'expr.name',       // Name nicht in der Whitelist – params: { name }
+    SYNTAX: 'expr.syntax',   // Ausdruck lässt sich nicht übersetzen
+    EVAL: 'expr.eval',       // Probeauswertung wirft
+    TYPE: 'expr.type'        // Ergebnis ist keine Zahl
+  });
+
+  /** Error mit stabilem Schlüssel in `code` (zugleich `message`) und Einzelheiten in `params`. */
+  function exprError(code, params) {
+    const e = new Error(code);
+    e.name = 'ExpressionError';
+    e.code = code;
+    e.params = params || {};
+    return e;
+  }
+
   /**
    * Kompiliert einen mathematischen Ausdruck in x, y, t (optional w, h) zu einer Funktion.
    * Erlaubt sind Zahlen, + - * / % **, Klammern, Kommas und die Namen aus der Whitelist.
-   * Wirft einen Error mit deutscher Meldung bei unerlaubten Namen oder Syntaxfehlern.
+   * Wirft bei unerlaubten Namen oder Syntaxfehlern einen Error mit stabilem Schlüssel `code`
+   * (siehe EXPR_ERRORS) und `params`; den Wortlaut liefert die Oberfläche in der gewählten Sprache.
    * @returns {(x:number, y:number, t:number, w?:number, h?:number) => number}
    */
   function compileExpression(text) {
     const src = String(text || '').trim();
-    if (!src) throw new Error('Der Ausdruck ist leer.');
+    if (!src) throw exprError(EXPR_ERRORS.EMPTY);
     TOKEN.lastIndex = 0;
     let pos = 0;
     while (pos < src.length) {
       TOKEN.lastIndex = pos;
       const m = TOKEN.exec(src);
-      if (!m) throw new Error('Unerlaubtes Zeichen „' + src[pos] + '" an Position ' + (pos + 1) + '.');
+      if (!m) throw exprError(EXPR_ERRORS.CHAR, { char: src[pos], pos: pos + 1 });
       const tok = m[0];
-      if (/^[A-Za-z_]/.test(tok) && !ALLOWED.has(tok)) {
-        throw new Error('Unbekannter Name „' + tok + '". Erlaubt: ' + VAR_NAMES.join(' ') + ', ' + MATH_NAMES.join(' ') + '.');
-      }
+      if (/^[A-Za-z_]/.test(tok) && !ALLOWED.has(tok)) throw exprError(EXPR_ERRORS.NAME, { name: tok });
       pos += tok.length;
     }
     let fn;
@@ -320,11 +339,11 @@
       fn = new Function(...VAR_NAMES,
         'const {' + MATH_NAMES.join(',') + '} = Math; return (' + src + ');');
     } catch (e) {
-      throw new Error('Syntaxfehler im Ausdruck.');
+      throw exprError(EXPR_ERRORS.SYNTAX);
     }
     let probe;
-    try { probe = fn(1, 2, 0.5, 100, 100); } catch (e) { throw new Error('Der Ausdruck lässt sich nicht auswerten.'); }
-    if (typeof probe !== 'number') throw new Error('Der Ausdruck liefert keine Zahl.');
+    try { probe = fn(1, 2, 0.5, 100, 100); } catch (e) { throw exprError(EXPR_ERRORS.EVAL); }
+    if (typeof probe !== 'number') throw exprError(EXPR_ERRORS.TYPE);
     return fn;
   }
 
@@ -334,6 +353,6 @@
     caseIndex, interpolate, cellCases, marchingSquares,
     joinSegments, polylinesToSvgPath,
     Ball, stepBalls,
-    compileExpression, MATH_NAMES, VAR_NAMES
+    compileExpression, EXPR_ERRORS, MATH_NAMES, VAR_NAMES
   };
 });

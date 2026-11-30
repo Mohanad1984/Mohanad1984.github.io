@@ -1,10 +1,13 @@
 /* app.js – UI, Rendering-Pipeline (Worker-Pool, progressive Streifen) und Eingabe des Fraktal-Explorers.
- * Benötigt js/fractal.js (globales Fractal). */
+ * Benötigt js/i18n.js + js/lang.js (globales I18n, Texte in de/en/ar) und js/fractal.js (globales Fractal).
+ * Die Sprache steht in der Query (?lang=ar), der Ansichtszustand im Hash – beide bleiben nebeneinander erhalten. */
 (function () {
   'use strict';
 
   const $ = (id) => document.getElementById(id);
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  /** Hält Formeln und Zahlen auch in arabischem Fließtext links nach rechts zusammen (LRI … PDI). */
+  const ltr = (s) => '\u2066' + s + '\u2069';
 
   /* ------------------------------------------------------------ Konstanten */
 
@@ -41,7 +44,14 @@
 
   let cssW = 0, cssH = 0, dpr = 1, W = 0, H = 0;         // CSS-Pixel bzw. Gerätepixel
   let palette = Fractal.buildPalette(Fractal.PALETTES[state.palette].stops, PALETTE_SIZE);
-  const numberFormat = new Intl.NumberFormat('de-DE');
+  // Zahlenformat folgt der Sprache: Deutsch mit Dezimalkomma, Englisch und Arabisch mit Punkt – immer westliche Ziffern
+  let numberFormat = new Intl.NumberFormat('de-DE');
+  let decimalSep = ',';
+  function applyNumberLocale() {
+    const de = I18n.lang() === 'de';
+    numberFormat = new Intl.NumberFormat(de ? 'de-DE' : 'en-US');
+    decimalSep = de ? ',' : '.';
+  }
 
   // Render-Zustand der aktuellen Generation
   let gen = 0;
@@ -105,7 +115,7 @@
     fallbackUsed = true;
     if (pool) pool.terminate();
     pool = createMainThreadPool();
-    toast('Web Worker nicht verfügbar – Berechnung läuft im Hauptthread (Seite über http:// öffnen für volle Leistung)', true);
+    toast(I18n.t('toast.noworker'), true);
     updateHud();
     render(false);
   }
@@ -253,7 +263,7 @@
     const s = clamp(scale, MIN_SCALE, MAX_SCALE);
     if (s !== scale && scale < MIN_SCALE && performance.now() - limitToastAt > 2000) {
       limitToastAt = performance.now();
-      toast('Grenze der doppelten Genauigkeit erreicht (≈ 1e−13 je Pixel)', true);
+      toast(I18n.t('toast.limit'), true);
     }
     return s;
   }
@@ -346,7 +356,29 @@
   /* --------------------------------------------------------------- HUD */
 
   function fmtNumber(v, digits) {
-    return v.toFixed(digits).replace('.', ',').replace('-', '−');
+    return v.toFixed(digits).replace('.', decimalSep).replace('-', '−');
+  }
+
+  /** Kürzeste Schreibweise einer Zahl mit dem Dezimalzeichen der Sprache (für Vorlagen-Namen). */
+  function fmtPlain(v) {
+    return String(v).replace('.', decimalSep).replace('-', '−');
+  }
+
+  /** Schreibt c = a ± bi aus Real- und Imaginärteil; fmt formatiert eine nichtnegative Zahl. */
+  function fmtComplex(re, im, fmt) {
+    return (re < 0 ? '−' : '') + fmt(Math.abs(re)) + (im < 0 ? ' − ' : ' + ') + fmt(Math.abs(im)) + 'i';
+  }
+
+  /** Beschriftung einer Julia-Vorlage: Formel (immer links nach rechts) und, falls vorhanden, übersetzter Beiname. */
+  function presetLabel(p) {
+    let c;
+    if (p.im === 0) c = fmtPlain(p.re);
+    else if (p.re === 0) c = (p.im < 0 ? '−' : '') + (Math.abs(p.im) === 1 ? '' : fmtPlain(Math.abs(p.im))) + 'i';
+    else c = fmtComplex(p.re, p.im, fmtPlain);
+    const formula = ltr('c = ' + c);
+    if (!p.key) return formula;
+    const nameKey = 'preset.' + p.key;
+    return formula + ' (' + I18n.t(nameKey) + ')';
   }
 
   function fmtZoom(z) {
@@ -363,15 +395,15 @@
     $('hud-center').textContent = fmtNumber(state.centerX, digits) + (im < 0 ? ' − ' : ' + ') + fmtNumber(Math.abs(im), digits) + 'i';
     const base = Fractal.defaultView(state.mode, cssW, cssH).scale;
     $('hud-zoom').textContent = fmtZoom(base / state.scale);
-    $('hud-scale').textContent = state.scale.toExponential(2).replace('.', ',').replace('-', '−') + ' / px';
+    $('hud-scale').textContent = state.scale.toExponential(2).replace('.', decimalSep).replace('-', '−') + ' / px';
     $('hud-iter').textContent = numberFormat.format(state.iter);
-    $('hud-time').textContent = complete ? numberFormat.format(Math.round(renderTime)) + ' ms' : 'rendert …';
-    $('hud-workers').textContent = pool ? (pool.kind === 'worker' ? pool.size + ' Worker' : 'Hauptthread') : '—';
+    $('hud-time').textContent = complete ? numberFormat.format(Math.round(renderTime)) + ' ms' : I18n.t('hud.rendering');
+    $('hud-workers').textContent = pool ? (pool.kind === 'worker' ? I18n.t('hud.workers', { n: pool.size }) : I18n.t('hud.mainthread')) : '—';
     const hint = $('hud-hint');
     hint.classList.toggle('picking', state.picking);
-    if (state.picking) hint.textContent = 'Punkt für c anklicken · Esc bricht ab';
-    else if (state.tool === 'rect') hint.textContent = 'Rechteck ziehen zoomt · Mausrad zoomt · Doppelklick vergrößert';
-    else hint.textContent = 'Ziehen verschiebt · Mausrad zoomt · Doppelklick vergrößert · Shift + Ziehen zoomt auf ein Rechteck';
+    if (state.picking) hint.textContent = I18n.t('hud.hint.pick');
+    else if (state.tool === 'rect') hint.textContent = I18n.t('hud.hint.rect');
+    else hint.textContent = I18n.t('hud.hint.pan');
   }
 
   /* --------------------------------------------------------- Bedienung */
@@ -487,7 +519,8 @@
         const digits = clamp(Math.ceil(-Math.log10(state.scale)) + 2, 4, 15);
         state.picking = false;
         setJulia(+re.toFixed(digits), +im.toFixed(digits));
-        toast('Julia-Menge zu c = ' + fmtNumber(state.jx, Math.min(digits, 6)) + (state.jy < 0 ? ' − ' : ' + ') + fmtNumber(Math.abs(state.jy), Math.min(digits, 6)) + 'i');
+        const d6 = Math.min(digits, 6);
+        toast(I18n.t('toast.julia', { c: ltr('c = ' + fmtNumber(state.jx, d6) + (state.jy < 0 ? ' − ' : ' + ') + fmtNumber(Math.abs(state.jy), d6) + 'i') }));
       }
     } else if (drag.moved) {
       zoomToRect(drag.x0, drag.y0, drag.x, drag.y);
@@ -566,11 +599,11 @@
     try {
       const a = document.createElement('a');
       const name = state.mode === 'julia' ? 'julia' : 'mandelbrot';
-      a.download = 'fraktal-' + name + '-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.png';
+      a.download = 'fractal-' + name + '-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.png';
       a.href = canvas.toDataURL('image/png');
       document.body.appendChild(a); a.click(); a.remove();
-      toast('PNG exportiert (' + W + ' × ' + H + ' px)');
-    } catch (err) { toast('Export fehlgeschlagen: ' + err.message, true); }
+      toast(I18n.t('toast.png', { size: ltr(W + ' × ' + H + ' px') }));
+    } catch (err) { toast(I18n.t('toast.exportfail', { msg: err.message }), true); }
   });
 
   $('btn-link').addEventListener('click', async () => {
@@ -584,8 +617,8 @@
         ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
         document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
       }
-      toast('Link in die Zwischenablage kopiert');
-    } catch (err) { toast('Kopieren fehlgeschlagen – Adresse aus der Adresszeile kopieren', true); }
+      toast(I18n.t('toast.copied'));
+    } catch (err) { toast(I18n.t('toast.copyfail'), true); }
   });
 
   // Farbzyklus
@@ -660,25 +693,40 @@
 
   /* -------------------------------------------------------------- Start */
 
+  /** Füllt die Auswahlfelder in der aktuellen Sprache (auch nach einem Sprachwechsel; die Auswahl setzt syncControls). */
   function fillSelects() {
     const pal = $('palette');
+    pal.textContent = '';
     for (const key in Fractal.PALETTES) {
       const o = document.createElement('option');
-      o.value = key; o.textContent = Fractal.PALETTES[key].name;
+      const nameKey = 'palette.' + key;
+      o.value = key; o.textContent = I18n.t(nameKey);
       pal.appendChild(o);
     }
     const sel = $('julia-preset');
+    sel.textContent = '';
     const none = document.createElement('option');
-    none.value = ''; none.textContent = 'Eigener Wert …';
+    none.value = ''; none.textContent = I18n.t('julia.custom');
     sel.appendChild(none);
     Fractal.JULIA_PRESETS.forEach((p, i) => {
       const o = document.createElement('option');
-      o.value = String(i); o.textContent = p.name;
+      o.value = String(i); o.textContent = presetLabel(p);
       sel.appendChild(o);
     });
   }
 
+  /** Nach einem Sprachwechsel alles neu setzen, was JavaScript beschriftet hat. Ansicht, Hash und Bild bleiben. */
+  function onLanguageChange() {
+    applyNumberLocale();
+    fillSelects();
+    syncControls();
+    updateHud();
+  }
+
   function init() {
+    I18n.init();                      // vor den ersten Texten: liest ?lang=, setzt lang/dir und die festen Texte
+    applyNumberLocale();
+    I18n.onChange(onLanguageChange);
     let theme = 'dark';
     try { theme = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { /* privat */ }
     applyTheme(theme);

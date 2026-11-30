@@ -320,7 +320,7 @@ window.PORTFOLIO_PROJECTS = [
     "category": "mathe-demo",
     "year": "2026",
     "status": "live",
-    "title": { "de": "Fraktal-Explorer – Mandelbrot & Julia", "en": "Fractal explorer – Mandelbrot & Julia", "ar": "مستكشف الكسور – ماندلبروت وجوليا" },
+    "title": { "de": "Fraktal-Explorer – Mandelbrot & Julia", "en": "Fractal explorer – Mandelbrot & Julia", "ar": "مستكشف الكسوريات – ماندلبروت وجوليا" },
     "summary": {
       "de": "Mandelbrot- und Julia-Mengen zum Hineinzoomen: Die Iteration z ↦ z² + c läuft parallel in Web Workern, mit stufenlosem Zoom und wählbaren Farbpaletten.",
       "en": "Zoomable Mandelbrot and Julia sets: the iteration z ↦ z² + c runs in parallel Web Workers, with smooth zoom and selectable colour palettes.",
@@ -486,7 +486,7 @@ window.PORTFOLIO_PROJECTS = [
     "summary": {
       "de": "Partikelnetz mit erklärter Mathematik: Linien mit α = 1 − d/dmax, Mauskraft, Reibung und Federkräfte zu Zielkurven – jede Formel wird live neben der Animation angezeigt. Eine schlanke Variante läuft als Hintergrund dieser Seite.",
       "en": "Particle network with the maths explained: links with α = 1 − d/dmax, mouse force, friction and spring forces towards target curves – every formula is shown live next to the animation. A slim variant runs as the background of this site.",
-      "ar": "شبكة جسيمات مع شرح رياضياتها: خطوط بشفافية α = 1 − d/dmax، قوة الفأرة، الاحتكاك وقوى نابضية نحو منحنيات هدف، وكل معادلة تُعرض مباشرة بجانب الحركة. نسخة مبسطة تعمل كخلفية لهذا الموقع."
+      "ar": "شبكة جسيمات مع شرح رياضياتها: خطوط بوضوح α = 1 − d/dmax، قوة الفأرة، الاحتكاك وقوى نابضية نحو منحنيات هدف، وكل معادلة تُعرض مباشرة بجانب الحركة. نسخة مبسطة تعمل كخلفية لهذا الموقع."
     },
     "tags": ["JavaScript", "Canvas", "Quadtree"],
     "demo": "demos/particle-network/index.html",

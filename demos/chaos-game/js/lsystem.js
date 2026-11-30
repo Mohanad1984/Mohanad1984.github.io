@@ -6,11 +6,23 @@
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
+  /* ----------------------------------------------------------------- Fehler */
+
+  /** Fehler mit stabilem Schlüssel statt Wortlaut: Die Oberfläche übersetzt `err.key` mit den Werten aus `err.params`.
+   *  Schlüssel: 'error.ls.rule' { rule }, 'error.ls.toolong' { length, max, iterations }. */
+  function keyedError(key, params) {
+    const err = new Error(key);
+    err.key = key;
+    err.params = params || {};
+    return err;
+  }
+
   /* ----------------------------------------------------------------- Regeln */
 
   /** Liest Regeln aus Text, eine je Zeile: `F=F+F-F-F+F` oder `F->F+F`. Leerzeichen und Leerzeilen werden ignoriert,
    *  Zeilen ab `#` gelten als Kommentar. Mehrere Regeln für dasselbe Symbol ergeben ein stochastisches System.
-   *  Ergebnis: { Symbol: [Nachfolger, …] }. Ein leerer Nachfolger (`F=`) löscht das Symbol. */
+   *  Ergebnis: { Symbol: [Nachfolger, …] }. Ein leerer Nachfolger (`F=`) löscht das Symbol.
+   *  Eine unlesbare Zeile wirft den Fehler 'error.ls.rule'. */
   function parseRules(text) {
     const rules = {};
     if (!text) return rules;
@@ -19,7 +31,7 @@
       const line = raw.replace(/#.*$/, '').trim();
       if (!line) continue;
       const m = /^(\S)\s*(?:->|=|→|:)\s*(.*)$/.exec(line);
-      if (!m) throw new Error('Ungültige Regel: „' + raw.trim() + '“ (erwartet: Symbol=Nachfolger)');
+      if (!m) throw keyedError('error.ls.rule', { rule: raw.trim() });
       const sym = m[1];
       const succ = m[2].replace(/\s+/g, '');
       if (!rules[sym]) rules[sym] = [];
@@ -42,7 +54,7 @@
 
   /** Wendet die Regeln `iterations`-mal parallel auf das Axiom an.
    *  opts: Funktion rng() → [0,1) für stochastische Regeln, oder { rng, maxLength }.
-   *  Überschreitet die Zeichenkette maxLength, wird ein Fehler geworfen. */
+   *  Überschreitet die Zeichenkette maxLength, wird der Fehler 'error.ls.toolong' geworfen. */
   function expand(axiom, rules, iterations, opts) {
     const rng = typeof opts === 'function' ? opts : (opts && opts.rng) || Math.random;
     const maxLength = (opts && typeof opts === 'object' && opts.maxLength) || Infinity;
@@ -58,7 +70,7 @@
       }
       s = parts.join('');
       if (s.length > maxLength) {
-        throw new Error('Zeichenkette zu lang (' + s.length + ' > ' + maxLength + ') nach ' + (i + 1) + ' Iterationen');
+        throw keyedError('error.ls.toolong', { length: s.length, max: maxLength, iterations: i + 1 });
       }
     }
     return s;
@@ -150,18 +162,18 @@
   /* --------------------------------------------------------------- Vorlagen */
 
   const PRESETS = [
-    { id: 'koch', name: 'Koch-Kurve', axiom: 'F', rules: 'F=F+F-F-F+F', angle: 90, iterations: 4, heading: 0 },
-    { id: 'snowflake', name: 'Koch-Schneeflocke', axiom: 'F++F++F', rules: 'F=F-F++F-F', angle: 60, iterations: 4, heading: 0 },
-    { id: 'dragon', name: 'Drachenkurve', axiom: 'FX', rules: 'X=X+YF+\nY=-FX-Y', angle: 90, iterations: 12, heading: 0 },
-    { id: 'hilbert', name: 'Hilbert-Kurve', axiom: 'A', rules: 'A=-BF+AFA+FB-\nB=+AF-BFB-FA+', angle: 90, iterations: 6, heading: 0 },
-    { id: 'arrowhead', name: 'Sierpinski-Pfeilspitze', axiom: 'XF', rules: 'X=YF+XF+Y\nY=XF-YF-X', angle: 60, iterations: 7, heading: 0 },
-    { id: 'plant', name: 'Pflanze', axiom: 'X', rules: 'X=F+[[X]-X]-F[-FX]+X\nF=FF', angle: 25, iterations: 6, heading: 65, plant: true },
-    { id: 'bush', name: 'Busch', axiom: 'F', rules: 'F=FF+[+F-F-F]-[-F+F+F]', angle: 22.5, iterations: 4, heading: 90, plant: true },
-    { id: 'bintree', name: 'Binärbaum', axiom: 'F', rules: 'F=G[+F][-F]\nG=GG', angle: 30, iterations: 8, heading: 90, plant: true },
-    { id: 'stochastic', name: 'Zufallspflanze (stochastisch)', axiom: 'F', rules: 'F=F[+F]F[-F]F\nF=F[+F]F\nF=F[-F]F', angle: 25, iterations: 5, heading: 90, plant: true },
-    { id: 'penrose', name: 'Penrose-Parkett', axiom: '[7]++[7]++[7]++[7]++[7]',
+    { id: 'koch', key: 'preset.ls.koch', axiom: 'F', rules: 'F=F+F-F-F+F', angle: 90, iterations: 4, heading: 0 },
+    { id: 'snowflake', key: 'preset.ls.snowflake', axiom: 'F++F++F', rules: 'F=F-F++F-F', angle: 60, iterations: 4, heading: 0 },
+    { id: 'dragon', key: 'preset.ls.dragon', axiom: 'FX', rules: 'X=X+YF+\nY=-FX-Y', angle: 90, iterations: 12, heading: 0 },
+    { id: 'hilbert', key: 'preset.ls.hilbert', axiom: 'A', rules: 'A=-BF+AFA+FB-\nB=+AF-BFB-FA+', angle: 90, iterations: 6, heading: 0 },
+    { id: 'arrowhead', key: 'preset.ls.arrowhead', axiom: 'XF', rules: 'X=YF+XF+Y\nY=XF-YF-X', angle: 60, iterations: 7, heading: 0 },
+    { id: 'plant', key: 'preset.ls.plant', axiom: 'X', rules: 'X=F+[[X]-X]-F[-FX]+X\nF=FF', angle: 25, iterations: 6, heading: 65, plant: true },
+    { id: 'bush', key: 'preset.ls.bush', axiom: 'F', rules: 'F=FF+[+F-F-F]-[-F+F+F]', angle: 22.5, iterations: 4, heading: 90, plant: true },
+    { id: 'bintree', key: 'preset.ls.bintree', axiom: 'F', rules: 'F=G[+F][-F]\nG=GG', angle: 30, iterations: 8, heading: 90, plant: true },
+    { id: 'stochastic', key: 'preset.ls.stochastic', axiom: 'F', rules: 'F=F[+F]F[-F]F\nF=F[+F]F\nF=F[-F]F', angle: 25, iterations: 5, heading: 90, plant: true },
+    { id: 'penrose', key: 'preset.ls.penrose', axiom: '[7]++[7]++[7]++[7]++[7]',
       rules: '6=8F++9F----7F[-8F----6F]++\n7=+8F--9F[---6F--7F]+\n8=-6F++7F[+++8F++9F]-\n9=--8F++++6F[+9F++++7F]--7F\nF=', angle: 36, iterations: 5, heading: 90 },
-    { id: 'gosper', name: 'Gosper-Kurve', axiom: 'XF', rules: 'X=X+YF++YF-FX--FXFX-YF+\nY=-FX+YFYF++YF+FX--FX-Y', angle: 60, iterations: 4, heading: 0 }
+    { id: 'gosper', key: 'preset.ls.gosper', axiom: 'XF', rules: 'X=X+YF++YF-FX--FXFX-YF+\nY=-FX+YFYF++YF+FX--FX-Y', angle: 60, iterations: 4, heading: 0 }
   ];
 
   return { parseRules, normalizeRules, expand, estimateLength, turtle, boundingBox, PRESETS };

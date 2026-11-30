@@ -166,7 +166,7 @@
           <h3>The maths behind it</h3>
           <div class="formula" dir="ltr">p<sub>n+1</sub> = ½·(p<sub>n</sub> + V<sub>i</sub>) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; (x, y) → (a·x + b·y + e ,&nbsp; c·x + d·y + f)</div>
           <p>The first formula is one chaos-game step towards corner V<sub>i</sub>. The second is a general affine map; just four such maps with different probabilities give the Barnsley fern.</p>
-          <p class="explain__try"><strong>Try it:</strong> change the numbers in the table of maps and watch the shape change, or raise the number of iterations of an L-system and see the string double in length.</p>
+          <p class="explain__try"><strong>Try it:</strong> change the numbers in the table of maps and watch the shape change, or raise the number of iterations of an L-system and see how quickly the string grows.</p>
           <p><a class="btn btn--small btn--primary" href="demos/chaos-game/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
         </div>
       </article>
@@ -207,7 +207,7 @@
           </ol>
           <h3>The maths behind it</h3>
           <div class="formula" dir="ltr">v ← v + w<sub>s</sub>·S + w<sub>a</sub>·A + w<sub>c</sub>·C &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; φ = | Σ v<sub>i</sub> / |v<sub>i</sub>| | / N</div>
-          <p>Finding neighbours by comparing every bird with every other takes n(n−1)/2 comparisons. A quadtree splits the plane into four squares again and again, so only nearby squares are checked. φ measures order: 0 is complete chaos, 1 means everyone heads the same way.</p>
+          <p>Finding neighbours by comparing every bird with every other takes n·(n−1) comparisons, roughly n². A quadtree splits the plane into four squares again and again, so only nearby squares are checked. φ measures order: 0 is complete chaos, 1 means everyone heads the same way.</p>
           <p class="explain__try"><strong>Try it:</strong> set the alignment weight to zero and watch the flock fall apart, then switch between brute force and the quadtree and compare the number of checks.</p>
           <p><a class="btn btn--small btn--primary" href="demos/boids/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
         </div>

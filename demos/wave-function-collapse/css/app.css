@@ -53,7 +53,7 @@ a, .btn-link {
     #blazor-error-ui .dismiss {
         cursor: pointer;
         position: absolute;
-        right: 0.75rem;
+        inset-inline-end: 0.75rem;
         top: 0.5rem;
     }
 
@@ -64,7 +64,15 @@ a, .btn-link {
 }
 
     .blazor-error-boundary::after {
+        content: "Ein Fehler ist aufgetreten."
+    }
+
+    html[lang="en"] .blazor-error-boundary::after {
         content: "An error has occurred."
+    }
+
+    html[lang="ar"] .blazor-error-boundary::after {
+        content: "حدث خطأ."
     }
 
 .loading-progress {
@@ -95,11 +103,22 @@ a, .btn-link {
     text-align: center;
     font-weight: bold;
     inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
+    color: #cbd5e1;
+    direction: ltr;
 }
 
+    /* Nur die Prozentzahl; der Wortlaut "Wird geladen …" steht je Sprache in .loading-hint (js/lang.js) */
     .loading-progress-text:after {
-        content: var(--blazor-load-percentage-text, "Loading");
+        content: var(--blazor-load-percentage-text, "");
     }
+
+.loading-hint {
+    position: absolute;
+    text-align: center;
+    inset: calc(20vh + 9rem) 0 auto 0;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
 
 code {
     color: #c02d76;
@@ -117,3 +136,135 @@ body {
     margin: 0;
     background: #0f172a;
 }
+
+/* Farb-Tokens, auf die sich der Sprachumschalter stützt */
+:root {
+    --border: #334155;
+    --hover: rgba(148, 163, 184, 0.22);
+    --accent: #3b82f6;
+}
+
+/* ------------------------------------------------------------------------------------------------
+   Sprachumschaltung (Deutsch, Englisch, Arabisch). Sinngemäß übernommen aus der gemeinsamen
+   Referenz der Mathe-Demos (Portfolio: tools/demo-i18n/i18n.css). Die Regeln stehen hier global,
+   weil scoped CSS weder Kindkomponenten (LangSwitch) noch per MarkupString erzeugtes Markup erreicht.
+   ------------------------------------------------------------------------------------------------ */
+
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--border, rgba(127, 127, 127, .35));
+    border-radius: 8px;
+    direction: ltr;
+    flex: none;
+}
+
+.lang-switch__btn {
+    min-width: 2.4em;
+    padding: .28em .5em;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+    line-height: 1.4;
+    cursor: pointer;
+    opacity: .7;
+}
+
+    .lang-switch__btn:hover {
+        opacity: 1;
+    }
+
+    .lang-switch__btn.is-active {
+        opacity: 1;
+        background: var(--hover, rgba(127, 127, 127, .22));
+        outline: 1px solid var(--border, rgba(127, 127, 127, .35));
+    }
+
+    .lang-switch__btn:focus-visible {
+        outline: 2px solid var(--accent, #4f8cff);
+        outline-offset: 1px;
+    }
+
+/* ---------------------------------------------------------------- Arabisch (rechts nach links) */
+html[dir="rtl"] body {
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif;
+}
+
+html[dir="rtl"] {
+    line-height: 1.75;
+}
+
+/* Zahlen, Formeln, Code, Regler und Eingaben bleiben links nach rechts */
+html[dir="rtl"] input[type="range"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[inputmode="numeric"],
+html[dir="rtl"] input[inputmode="decimal"],
+html[dir="rtl"] output,
+html[dir="rtl"] code,
+html[dir="rtl"] kbd,
+html[dir="rtl"] pre,
+html[dir="rtl"] .formula,
+html[dir="rtl"] .ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+    html[dir="rtl"] .formula, html[dir="rtl"] pre {
+        text-align: left;
+    }
+
+.ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+/* Zeichenflächen nie spiegeln: das Kachel-Gitter und die Tile-Vorschauen sind SVG */
+canvas, svg {
+    direction: ltr;
+}
+
+/* ------------------------------------------------- Erklärkasten „So funktioniert es“ */
+.explain-panel h3 {
+    margin: 1em 0 .3em;
+    font-size: .95em;
+}
+
+.explain-panel ol {
+    margin: 0;
+    /* beide Seiten setzen: Bootstrap gibt Listen sonst links 2rem, auch bei rechts nach links */
+    padding-inline: 1.4em 0;
+}
+
+.explain-panel li {
+    margin-bottom: .3em;
+}
+
+.explain-panel .formula {
+    display: block;
+    margin: .5em 0;
+    overflow-x: auto;
+}
+
+/* Schlichte Textseite (Seite nicht gefunden) */
+.wfc-plain {
+    max-width: 32rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+    color: #e2e8f0;
+}
+
+    .wfc-plain h1 {
+        font-size: 1.25rem;
+        margin: 1rem 0 0.5rem;
+    }
+
+    .wfc-plain a {
+        color: #7dd3fc;
+    }

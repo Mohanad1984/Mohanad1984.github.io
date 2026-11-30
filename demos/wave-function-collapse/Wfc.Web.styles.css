@@ -32,17 +32,98 @@
 .wfc-controls[b-e5mxcyf6j0] {
     padding: 1.25rem;
     background: #111c33;
-    border-right: 1px solid #1e293b;
+    border-inline-end: 1px solid #1e293b;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
 }
 
+/* Kopfzeile: Titel und Sprachumschalter (der Umschalter selbst ist global in app.css gestaltet) */
+.wfc-head[b-e5mxcyf6j0] {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
 h1[b-e5mxcyf6j0] {
     font-size: 1.25rem;
     margin: 0;
     letter-spacing: 0.02em;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Erklärkasten „So funktioniert es“ (Grundregeln für h3, ol, li, .formula stehen global in app.css) */
+.explain-panel[b-e5mxcyf6j0] {
+    border: 1px solid #334155;
+    border-radius: 6px;
+    background: #0f172a;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+}
+
+.explain-panel summary[b-e5mxcyf6j0] {
+    padding: 0.45rem 0.7rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.explain-panel[open][b-e5mxcyf6j0] {
+    padding-bottom: 0.7rem;
+}
+
+.explain-panel[open] summary[b-e5mxcyf6j0] {
+    border-bottom: 1px solid #1e293b;
+}
+
+.explain-panel h3[b-e5mxcyf6j0] {
+    margin: 0.9em 0.7rem 0.3em;
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+.explain-panel p[b-e5mxcyf6j0] {
+    margin: 0 0.7rem;
+}
+
+.explain-panel ol[b-e5mxcyf6j0] {
+    margin: 0 0.7rem;
+}
+
+.explain-panel .formula[b-e5mxcyf6j0] {
+    margin: 0.5em 0.7rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: 4px;
+    background: #1e293b;
+    color: #e2e8f0;
+    font-family: "Cambria Math", Cambria, "Times New Roman", serif;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+/* Arabische Schrift verträgt weder Sperrung noch Versalien */
+:root[dir="rtl"] h1[b-e5mxcyf6j0],
+:root[dir="rtl"] h2[b-e5mxcyf6j0] {
+    letter-spacing: 0;
+}
+
+/* Arabische Schrift fällt bei gleicher Größe kleiner aus als lateinische: die kleinen Texte etwas anheben */
+:root[dir="rtl"] .lead[b-e5mxcyf6j0],
+:root[dir="rtl"] .hint[b-e5mxcyf6j0],
+:root[dir="rtl"] .check[b-e5mxcyf6j0],
+:root[dir="rtl"] .explain-panel[b-e5mxcyf6j0] {
+    font-size: 0.9rem;
+}
+
+:root[dir="rtl"] .field label[b-e5mxcyf6j0] {
+    font-size: 0.84rem;
+}
+
+:root[dir="rtl"] h2[b-e5mxcyf6j0] {
+    font-size: 0.92rem;
 }
 
 h2[b-e5mxcyf6j0] {
@@ -180,11 +261,17 @@ button.option:hover[b-e5mxcyf6j0] {
     border-color: #3b82f6;
 }
 
+/* Das Gitter bleibt beim Blättern stehen: Mit offenem Erklärkasten ist die Seitenleiste höher als das Fenster,
+   und die Erklärung soll sich neben dem Gitter lesen lassen. */
 .wfc-canvas[b-e5mxcyf6j0] {
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 1.5rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-self: start;
 }
 
 .grid[b-e5mxcyf6j0] {
@@ -217,7 +304,11 @@ button.option:hover[b-e5mxcyf6j0] {
         grid-template-columns: 1fr;
     }
     .wfc-controls[b-e5mxcyf6j0] {
-        border-right: none;
+        border-inline-end: none;
         border-bottom: 1px solid #1e293b;
+    }
+    .wfc-canvas[b-e5mxcyf6j0] {
+        position: static;
+        height: auto;
     }
 }

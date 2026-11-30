@@ -1,20 +1,25 @@
-/* app.js – UI, Rendering und Eingabe für die Reaktions-Diffusions-Seite. Benötigt grayscott.js. */
+/* app.js – UI, Rendering und Eingabe für die Reaktions-Diffusions-Seite. Benötigt i18n.js, lang.js und grayscott.js. */
 (function () {
   'use strict';
 
   const { GrayScott, PRESETS, DEFAULTS } = window.GrayScottLib;
   const $ = (id) => document.getElementById(id);
+  const I18n = window.I18n;
+
+  // Sprache festlegen, bevor die Oberfläche ihre ersten Texte setzt.
+  I18n.init();
 
   /* -------------------------------------------------------------- paletten */
 
   // Farbverläufe als [Position 0…1, r, g, b]; daraus wird je eine 256-Stufen-LUT gebaut.
+  // `name` ist ein Wörterbuch-Schlüssel (js/lang.js).
   const PALETTES = {
-    tiefsee: { name: 'Tiefsee', stops: [[0, 6, 10, 24], [0.25, 12, 46, 110], [0.55, 14, 116, 190], [0.8, 34, 211, 238], [1, 240, 253, 255]] },
-    lava: { name: 'Lava', stops: [[0, 8, 4, 6], [0.3, 110, 18, 20], [0.6, 234, 88, 12], [0.85, 253, 224, 71], [1, 255, 255, 250]] },
-    nordlicht: { name: 'Nordlicht', stops: [[0, 4, 8, 20], [0.35, 15, 90, 100], [0.65, 74, 222, 128], [0.85, 190, 242, 100], [1, 250, 255, 240]] },
-    regenbogen: { name: 'Regenbogen', stops: [[0, 30, 27, 75], [0.2, 37, 99, 235], [0.4, 34, 197, 94], [0.6, 234, 179, 8], [0.8, 239, 68, 68], [1, 252, 231, 243]] },
-    graustufen: { name: 'Graustufen', stops: [[0, 0, 0, 0], [1, 255, 255, 255]] },
-    tinte: { name: 'Tinte (hell)', stops: [[0, 246, 247, 250], [0.5, 90, 110, 160], [1, 15, 20, 40]] }
+    tiefsee: { name: 'palette.tiefsee', stops: [[0, 6, 10, 24], [0.25, 12, 46, 110], [0.55, 14, 116, 190], [0.8, 34, 211, 238], [1, 240, 253, 255]] },
+    lava: { name: 'palette.lava', stops: [[0, 8, 4, 6], [0.3, 110, 18, 20], [0.6, 234, 88, 12], [0.85, 253, 224, 71], [1, 255, 255, 250]] },
+    nordlicht: { name: 'palette.nordlicht', stops: [[0, 4, 8, 20], [0.35, 15, 90, 100], [0.65, 74, 222, 128], [0.85, 190, 242, 100], [1, 250, 255, 240]] },
+    regenbogen: { name: 'palette.regenbogen', stops: [[0, 30, 27, 75], [0.2, 37, 99, 235], [0.4, 34, 197, 94], [0.6, 234, 179, 8], [0.8, 239, 68, 68], [1, 252, 231, 243]] },
+    graustufen: { name: 'palette.graustufen', stops: [[0, 0, 0, 0], [1, 255, 255, 255]] },
+    tinte: { name: 'palette.tinte', stops: [[0, 246, 247, 250], [0.5, 90, 110, 160], [1, 15, 20, 40]] }
   };
 
   const LITTLE_ENDIAN = new Uint8Array(new Uint32Array([0x11223344]).buffer)[0] === 0x44;
@@ -74,7 +79,11 @@
   /* ---------------------------------------------------------------- helper */
 
   const fmt = (v, digits) => Number(v).toFixed(digits);
-  const fmtDe = (v, digits) => fmt(v, digits).replace('.', ',');
+  // Deutsch schreibt Dezimalkomma und Tausenderpunkt; Englisch und Arabisch westliche Ziffern mit Punkt.
+  const numberLocale = () => (I18n.lang() === 'de' ? 'de-DE' : 'en-US');
+  const fmtLocal = (v, digits) => (I18n.lang() === 'de' ? fmt(v, digits).replace('.', ',') : fmt(v, digits));
+  // Lateinische Einschübe in Auswahllisten zusammenhalten, wenn die Seite von rechts nach links läuft.
+  const ltr = (text) => (I18n.dir() === 'rtl' ? '\u2066' + text + '\u2069' : text);
 
   function createSim(size) {
     const params = sim ? sim.params : { ...DEFAULTS };
@@ -88,9 +97,13 @@
     state.dirty = true;
   }
 
+  function setRunningLabel() {
+    el.play.textContent = I18n.t(state.running ? 'sim.pause' : 'sim.start');
+  }
+
   function setRunning(on) {
     state.running = on;
-    el.play.textContent = on ? '❚❚ Pause' : '▶ Start';
+    setRunningLabel();
     el.play.setAttribute('aria-pressed', String(on));
     if (!on) { el.hudFps.textContent = '–'; el.hudGps.textContent = '–'; }
   }
@@ -111,7 +124,7 @@
     el.kill.value = sim.kill;
     const match = PRESETS.find((p) => Math.abs(p.feed - sim.feed) < 1e-9 && Math.abs(p.kill - sim.kill) < 1e-9);
     el.preset.value = match ? match.id : 'custom';
-    el.mapOut.textContent = match ? match.name : 'eigene Werte';
+    el.mapOut.textContent = I18n.t(match ? match.name : 'map.custom');
     syncParamOutputs();
     drawMap();
   }
@@ -204,7 +217,7 @@
     }
     if (state.dirty) {
       render();
-      el.hudGen.textContent = sim.generation.toLocaleString('de-DE');
+      el.hudGen.textContent = sim.generation.toLocaleString(numberLocale());
     }
     requestAnimationFrame(loop);
   }
@@ -366,16 +379,25 @@
   el.random.addEventListener('click', () => { sim.clear(); sim.seedRandom(state.density); state.dirty = true; });
 
   el.steps.addEventListener('input', () => { state.stepsPerFrame = Number(el.steps.value); el.stepsOut.textContent = el.steps.value; });
-  el.density.addEventListener('input', () => { state.density = Number(el.density.value) / 100; el.densityOut.textContent = fmtDe(el.density.value, 1) + ' %'; });
+  function syncDensity() { el.densityOut.textContent = fmtLocal(el.density.value, 1) + ' %'; }
+  el.density.addEventListener('input', () => { state.density = Number(el.density.value) / 100; syncDensity(); });
 
   for (const p of PRESETS) {
     const o = document.createElement('option');
-    o.value = p.id; o.textContent = `${p.name}  (f ${p.feed}, k ${p.kill})`;
+    o.value = p.id;
     el.preset.appendChild(o);
   }
   const custom = document.createElement('option');
-  custom.value = 'custom'; custom.textContent = 'Eigene Werte';
+  custom.value = 'custom';
   el.preset.appendChild(custom);
+  /** Beschriftet die Vorlagen-Auswahl in der aktuellen Sprache (die Auswahl selbst bleibt erhalten). */
+  function labelPresetOptions() {
+    for (const o of el.preset.options) {
+      const p = PRESETS.find((q) => q.id === o.value);
+      o.textContent = p ? I18n.t(p.name) + '  ' + ltr(`(f ${p.feed}, k ${p.kill})`) : I18n.t('preset.custom');
+    }
+  }
+  labelPresetOptions();
   el.preset.addEventListener('change', () => {
     if (el.preset.value === 'custom') return;
     sim.applyPreset(el.preset.value);
@@ -393,9 +415,13 @@
 
   for (const key of Object.keys(PALETTES)) {
     const o = document.createElement('option');
-    o.value = key; o.textContent = PALETTES[key].name;
+    o.value = key;
     el.palette.appendChild(o);
   }
+  function labelPaletteOptions() {
+    for (const o of el.palette.options) o.textContent = I18n.t(PALETTES[o.value].name);
+  }
+  labelPaletteOptions();
   el.palette.value = state.palette;
   el.palette.addEventListener('change', () => { state.palette = el.palette.value; state.dirty = true; });
   el.source.addEventListener('change', () => { state.source = el.source.value; state.dirty = true; });
@@ -453,12 +479,26 @@
     }
   });
 
+  /* --------------------------------------------------------------- sprache */
+
+  // Alles, was JavaScript beschriftet hat, nach einem Sprachwechsel neu setzen. Der Zustand der Simulation bleibt.
+  I18n.onChange(() => {
+    setRunningLabel();
+    labelPresetOptions();
+    labelPaletteOptions();
+    syncDensity();
+    syncFeedKill();          // Name der Vorlage neben der Karte, Karte neu zeichnen
+    state.dirty = true;      // Generationszähler in der Zahlenschreibweise der Sprache
+  });
+
   /* ------------------------------------------------------------------ init */
 
   createSim(Number(el.size.value));
   state.stepsPerFrame = Number(el.steps.value);
   state.density = Number(el.density.value) / 100;
   setBrush(Number(el.brush.value));
+  setRunningLabel();
+  syncDensity();
   syncFeedKill();
   readStageBg();
   resizeCanvas();

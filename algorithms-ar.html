@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>شرح الخوارزميات – محمد مهند الطحان</title>
-  <meta name="description" content="شرح مبسّط بالعربية للخوارزميات الرياضية في معرض المشاريع: لعبة الحياة، الأوتوماتا الخلوية، كسور ماندلبروت، تفاعل وانتشار، لعبة الفوضى، فورونوي وديلوني، الأسراب، البندول المزدوج، الموائع، Marching Squares، شبكة الجسيمات و Wave Function Collapse.">
+  <meta name="description" content="شرح مبسّط بالعربية للخوارزميات الرياضية في معرض المشاريع: لعبة الحياة، الأوتوماتا الخلوية، كسوريات ماندلبروت، تفاعل وانتشار، لعبة الفوضى، فورونوي وديلوني، الأسراب، البندول المزدوج، الموائع، Marching Squares، شبكة الجسيمات و Wave Function Collapse.">
   <meta name="theme-color" content="#0b1020">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -55,7 +55,7 @@
       <nav class="explain-toc" aria-label="محتويات الصفحة">
         <a class="chip" href="#life">لعبة الحياة</a>
         <a class="chip" href="#automata">الأوتوماتا الخلوية</a>
-        <a class="chip" href="#fractal">كسور ماندلبروت وجوليا</a>
+        <a class="chip" href="#fractal">كسوريات ماندلبروت وجوليا</a>
         <a class="chip" href="#gray-scott">تفاعل وانتشار</a>
         <a class="chip" href="#chaos">لعبة الفوضى وأنظمة L</a>
         <a class="chip" href="#voronoi">فورونوي وديلوني</a>
@@ -111,7 +111,7 @@
       <article class="card explain" id="fractal">
         <img class="explain__thumb" src="thumbs/fractal-explorer.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
         <div class="explain__body">
-          <h2>كسور ماندلبروت وجوليا</h2>
+          <h2>كسوريات ماندلبروت وجوليا</h2>
           <h3>ما الفكرة؟</h3>
           <p>كل نقطة على الشاشة هي عدد مركّب <span class="ltr">c</span>. نُجري عليها عملية حسابية واحدة ونكررها: هل تبقى النتيجة صغيرة أم تهرب إلى اللانهاية؟ النقاط التي تبقى تشكّل مجموعة ماندلبروت، وحدودها شكل لا ينتهي تفصيله مهما كبّرت.</p>
           <h3>كيف تعمل؟</h3>
@@ -155,7 +155,7 @@
         <div class="explain__body">
           <h2>لعبة الفوضى وأنظمة L</h2>
           <h3>ما الفكرة؟</h3>
-          <p>طريقتان لرسم الكسور. في الأولى نرمي نرداً ونرسم نقطة، آلاف المرات، فيظهر شكل منتظم من عشوائية تامة. في الثانية نكتب جملة من حروف ونستبدل حروفها مراراً بقاعدة ثابتة، ثم نقرأ الجملة كأوامر رسم، فتنمو نبتة أو ندفة ثلج.</p>
+          <p>طريقتان لرسم الكسوريات. في الأولى نرمي نرداً ونرسم نقطة، آلاف المرات، فيظهر شكل منتظم من عشوائية تامة. في الثانية نكتب جملة من حروف ونستبدل حروفها مراراً بقاعدة ثابتة، ثم نقرأ الجملة كأوامر رسم، فتنمو نبتة أو ندفة ثلج.</p>
           <h3>كيف تعمل؟</h3>
           <ol>
             <li><strong>لعبة الفوضى:</strong> نختار ثلاثة رؤوس لمثلث ونقطة بداية أياً كانت.</li>
@@ -166,7 +166,7 @@
           <h3>الرياضيات وراءها</h3>
           <div class="formula" dir="ltr">p<sub>n+1</sub> = ½·(p<sub>n</sub> + V<sub>i</sub>) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; (x, y) → (a·x + b·y + e ,&nbsp; c·x + d·y + f)</div>
           <p>الصيغة الأولى خطوة لعبة الفوضى نحو الرأس <span class="ltr">V<sub>i</sub></span>. الثانية تحويل تآلفي عام؛ بأربعة تحويلات فقط باحتمالات مختلفة نحصل على سرخس بارنسلي.</p>
-          <p class="explain__try"><strong>جرّب:</strong> عدّل الأرقام في جدول التحويلات وشاهد الشكل يتبدل، أو زد عدد مرات التكرار في نظام L وراقب طول الجملة يتضاعف.</p>
+          <p class="explain__try"><strong>جرّب:</strong> عدّل الأرقام في جدول التحويلات وشاهد الشكل يتبدل، أو زد عدد مرات التكرار في نظام L وراقب الجملة تطول بسرعة.</p>
           <p><a class="btn btn--small btn--primary" href="demos/chaos-game/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
@@ -207,7 +207,7 @@
           </ol>
           <h3>الرياضيات وراءها</h3>
           <div class="formula" dir="ltr">v ← v + w<sub>s</sub>·S + w<sub>a</sub>·A + w<sub>c</sub>·C &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; φ = | Σ v<sub>i</sub> / |v<sub>i</sub>| | / N</div>
-          <p>البحث عن الجيران بمقارنة كل طائر بكل طائر يحتاج <span class="ltr">n(n−1)/2</span> مقارنة. الشجرة الرباعية (<span class="ltr">Quadtree</span>) تقسّم المستوي إلى أربعة مربعات مراراً، فنفحص المربعات القريبة فقط. و <span class="ltr">φ</span> مقياس النظام: 0 فوضى تامة، 1 الجميع في اتجاه واحد.</p>
+          <p>البحث عن الجيران بمقارنة كل طائر بكل طائر يحتاج <span class="ltr">n·(n−1)</span> مقارنة، أي نحو <span class="ltr">n²</span>. الشجرة الرباعية (<span class="ltr">Quadtree</span>) تقسّم المستوي إلى أربعة مربعات مراراً، فنفحص المربعات القريبة فقط. و <span class="ltr">φ</span> مقياس النظام: 0 فوضى تامة، 1 الجميع في اتجاه واحد.</p>
           <p class="explain__try"><strong>جرّب:</strong> اجعل وزن المحاذاة صفراً وراقب السرب يتفكك، ثم بدّل بين البحث المباشر والشجرة الرباعية وقارن عدد المقارنات.</p>
           <p><a class="btn btn--small btn--primary" href="demos/boids/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
@@ -291,7 +291,7 @@
           </ol>
           <h3>الرياضيات وراءها</h3>
           <div class="formula" dir="ltr">d = √(Δx² + Δy²) ,&nbsp;&nbsp; α = 1 − d/R &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; x = sin(a·t + δ) ,&nbsp; y = sin(b·t) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; r = cos(k·θ)</div>
-          <p>الأولى المسافة وشفافية الخط، والثانية منحنى ليساجو، والثالثة الوردة في الإحداثيات القطبية. عدد الأزواج <span class="ltr">n(n−1)/2</span>، ولهذا نستعمل الشجرة الرباعية عند كثرة النقاط.</p>
+          <p>الأولى المسافة ووضوح الخط، والثانية منحنى ليساجو، والثالثة الوردة في الإحداثيات القطبية. عدد الأزواج <span class="ltr">n(n−1)/2</span>، ولهذا نستعمل الشجرة الرباعية عند كثرة النقاط.</p>
           <p class="explain__try"><strong>جرّب:</strong> افتح لوحة الرياضيات في العرض وراقب القيم تتغير حيّةً، وغيّر <span class="ltr">k</span> في الوردة لترى عدد البتلات يتبدل.</p>
           <p><a class="btn btn--small btn--primary" href="demos/particle-network/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>

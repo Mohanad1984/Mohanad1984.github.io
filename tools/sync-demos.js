@@ -88,8 +88,10 @@ function syncBlazor(d) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-publish-'));
   try {
     console.log('  dotnet publish ' + d.source + ' (kann 1–2 Minuten dauern) …');
-    execSync('dotnet publish "' + d.source + '" -c Release -o "' + tmp + '" --nologo -v quiet',
+    execSync('dotnet publish "' + d.source + '" -c Release -o "' + tmp + '" --nologo -v quiet -p:UseSharedCompilation=false -nodeReuse:false -m:1',
       { stdio: ['ignore', 'inherit', 'inherit'], timeout: 10 * 60 * 1000 });
+    /* Regel des Rechners: keine Build-Knoten stehen lassen */
+    try { execSync('dotnet build-server shutdown', { stdio: 'ignore', timeout: 60000 }); } catch (e) { /* egal */ }
     const wwwroot = path.join(tmp, 'wwwroot');
     if (!fs.existsSync(path.join(wwwroot, 'index.html'))) throw new Error('publish ohne wwwroot/index.html');
     rmrf(dst);

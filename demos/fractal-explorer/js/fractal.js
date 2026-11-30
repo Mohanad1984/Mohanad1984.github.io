@@ -94,13 +94,14 @@
 
   /* --------------------------------------------------------------- Paletten */
 
-  /** Farbverläufe als Stützstellen [position 0…1, r, g, b]; erste und letzte Farbe gleich ⇒ nahtlos zyklisch. */
+  /** Farbverläufe als Stützstellen [position 0…1, r, g, b]; erste und letzte Farbe gleich ⇒ nahtlos zyklisch.
+   *  Der Objektschlüssel (ultra, fire …) ist zugleich der stabile Name; den Anzeigenamen liefert die Oberfläche. */
   const PALETTES = {
-    ultra: { name: 'Ultra', stops: [[0, 0, 7, 100], [0.16, 32, 107, 203], [0.42, 237, 255, 255], [0.6425, 255, 170, 0], [0.8575, 0, 2, 0], [1, 0, 7, 100]] },
-    fire: { name: 'Feuer', stops: [[0, 0, 0, 0], [0.2, 120, 10, 0], [0.45, 255, 90, 0], [0.7, 255, 220, 60], [0.85, 255, 255, 240], [1, 0, 0, 0]] },
-    ice: { name: 'Eis', stops: [[0, 0, 0, 10], [0.25, 10, 40, 140], [0.5, 40, 170, 230], [0.75, 235, 250, 255], [1, 0, 0, 10]] },
-    forest: { name: 'Wald', stops: [[0, 5, 20, 10], [0.3, 20, 110, 50], [0.55, 200, 230, 90], [0.75, 250, 250, 220], [0.9, 90, 60, 20], [1, 5, 20, 10]] },
-    gray: { name: 'Graustufen', stops: [[0, 0, 0, 0], [0.5, 255, 255, 255], [1, 0, 0, 0]] }
+    ultra: { stops: [[0, 0, 7, 100], [0.16, 32, 107, 203], [0.42, 237, 255, 255], [0.6425, 255, 170, 0], [0.8575, 0, 2, 0], [1, 0, 7, 100]] },
+    fire: { stops: [[0, 0, 0, 0], [0.2, 120, 10, 0], [0.45, 255, 90, 0], [0.7, 255, 220, 60], [0.85, 255, 255, 240], [1, 0, 0, 0]] },
+    ice: { stops: [[0, 0, 0, 10], [0.25, 10, 40, 140], [0.5, 40, 170, 230], [0.75, 235, 250, 255], [1, 0, 0, 10]] },
+    forest: { stops: [[0, 5, 20, 10], [0.3, 20, 110, 50], [0.55, 200, 230, 90], [0.75, 250, 250, 220], [0.9, 90, 60, 20], [1, 5, 20, 10]] },
+    gray: { stops: [[0, 0, 0, 0], [0.5, 255, 255, 255], [1, 0, 0, 0]] }
   };
 
   /** Baut aus Stützstellen eine Lookup-Tabelle mit size Einträgen (Uint8Array, 3 Bytes RGB je Eintrag). */
@@ -193,16 +194,17 @@
     return out;
   }
 
-  /** Bekannte Julia-Parameter als Vorlagen. */
+  /** Bekannte Julia-Parameter als Vorlagen. Die Beschriftung baut die Oberfläche aus re/im; key ist der stabile
+   *  Schlüssel eines Beinamens (San Marco, Douady-Hase, Dendrit), den die Oberfläche übersetzt. */
   const JULIA_PRESETS = [
-    { name: 'c = −0,8 + 0,156i', re: -0.8, im: 0.156 },
-    { name: 'c = −0,4 + 0,6i', re: -0.4, im: 0.6 },
-    { name: 'c = 0,285 + 0,01i', re: 0.285, im: 0.01 },
-    { name: 'c = −0,7269 + 0,1889i', re: -0.7269, im: 0.1889 },
-    { name: 'c = −0,1 + 0,651i', re: -0.1, im: 0.651 },
-    { name: 'c = −0,75 (San Marco)', re: -0.75, im: 0 },
-    { name: 'c = −0,123 + 0,745i (Douady-Hase)', re: -0.123, im: 0.745 },
-    { name: 'c = i (Dendrit)', re: 0, im: 1 }
+    { re: -0.8, im: 0.156 },
+    { re: -0.4, im: 0.6 },
+    { re: 0.285, im: 0.01 },
+    { re: -0.7269, im: 0.1889 },
+    { re: -0.1, im: 0.651 },
+    { key: 'sanmarco', re: -0.75, im: 0 },
+    { key: 'rabbit', re: -0.123, im: 0.745 },
+    { key: 'dendrite', re: 0, im: 1 }
   ];
 
   const Fractal = {

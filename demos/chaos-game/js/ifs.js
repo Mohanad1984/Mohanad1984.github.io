@@ -185,42 +185,42 @@
   const S60 = Math.sin(Math.PI / 3), C60 = 0.5;
 
   const PRESETS = [
-    { id: 'sierpinski', name: 'Sierpinski-Dreieck', maps: [
+    { id: 'sierpinski', key: 'preset.ifs.sierpinski', maps: [
       makeMap(0.5, 0, 0, 0.5, 0, 0, 1 / 3),
       makeMap(0.5, 0, 0, 0.5, 0.5, 0, 1 / 3),
       makeMap(0.5, 0, 0, 0.5, 0.25, 0.5, 1 / 3)
     ] },
-    { id: 'sierpinski-polygon', name: 'Sierpinski (klassisches Chaos-Spiel)', polygon: { n: 3, r: 0.5, noRepeat: false } },
-    { id: 'pentagon', name: 'Fünfeck (Chaos-Spiel, r = 0,382)', polygon: { n: 5, r: 0.382, noRepeat: false } },
-    { id: 'square-norepeat', name: 'Quadrat ohne Wiederholung (Chaos-Spiel)', polygon: { n: 4, r: 0.5, noRepeat: true } },
-    { id: 'fern', name: 'Barnsley-Farn', maps: [
+    { id: 'sierpinski-polygon', key: 'preset.ifs.sierpinski-polygon', polygon: { n: 3, r: 0.5, noRepeat: false } },
+    { id: 'pentagon', key: 'preset.ifs.pentagon', polygon: { n: 5, r: 0.382, noRepeat: false } },
+    { id: 'square-norepeat', key: 'preset.ifs.square-norepeat', polygon: { n: 4, r: 0.5, noRepeat: true } },
+    { id: 'fern', key: 'preset.ifs.fern', maps: [
       makeMap(0, 0, 0, 0.16, 0, 0, 0.01),
       makeMap(0.85, 0.04, -0.04, 0.85, 0, 1.6, 0.85),
       makeMap(0.2, -0.26, 0.23, 0.22, 0, 1.6, 0.07),
       makeMap(-0.15, 0.28, 0.26, 0.24, 0, 0.44, 0.07)
     ] },
-    { id: 'carpet', name: 'Sierpinski-Teppich', maps: carpetMaps() },
-    { id: 'koch', name: 'Koch-ähnliche Kurve', maps: [
+    { id: 'carpet', key: 'preset.ifs.carpet', maps: carpetMaps() },
+    { id: 'koch', key: 'preset.ifs.koch', maps: [
       makeMap(1 / 3, 0, 0, 1 / 3, 0, 0, 0.25),
       makeMap(C60 / 3, -S60 / 3, S60 / 3, C60 / 3, 1 / 3, 0, 0.25),
       makeMap(C60 / 3, S60 / 3, -S60 / 3, C60 / 3, 0.5, S60 / 3, 0.25),
       makeMap(1 / 3, 0, 0, 1 / 3, 2 / 3, 0, 0.25)
     ] },
-    { id: 'dragon', name: 'Drachenkurve', maps: [
+    { id: 'dragon', key: 'preset.ifs.dragon', maps: [
       makeMap(0.5, -0.5, 0.5, 0.5, 0, 0, 0.5),
       makeMap(-0.5, -0.5, 0.5, -0.5, 1, 0, 0.5)
     ] },
-    { id: 'levy', name: 'Lévy-C-Kurve', maps: [
+    { id: 'levy', key: 'preset.ifs.levy', maps: [
       makeMap(0.5, -0.5, 0.5, 0.5, 0, 0, 0.5),
       makeMap(0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5)
     ] },
-    { id: 'maple', name: 'Ahornblatt', maps: [
+    { id: 'maple', key: 'preset.ifs.maple', maps: [
       makeMap(0.14, 0.01, 0, 0.51, -0.08, -1.31, 0.1),
       makeMap(0.43, 0.52, -0.45, 0.5, 1.49, -0.75, 0.35),
       makeMap(0.45, -0.49, 0.47, 0.47, -1.62, -0.74, 0.35),
       makeMap(0.49, 0, 0, 0.51, 0.02, 1.62, 0.2)
     ] },
-    { id: 'tree', name: 'Baum', maps: [
+    { id: 'tree', key: 'preset.ifs.tree', maps: [
       makeMap(0, 0, 0, 0.5, 0, 0, 0.05),
       makeMap(0.42, -0.42, 0.42, 0.42, 0, 0.2, 0.4),
       makeMap(0.42, 0.42, -0.42, 0.42, 0, 0.2, 0.4),

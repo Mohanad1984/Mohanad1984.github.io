@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" dir="ltr">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Wave Function Collapse</title>
+    <meta name="description" content="Interaktive Demo zum Algorithmus Wave Function Collapse: Tiles nach einer Kantenregel legen, Schritt für Schritt, mit Entropie-Anzeige." />
     <base href="./" />
     <script>/* Blazor-Router kennt die Route index.html nicht: Adresse vor dem Start auf den Ordner kuerzen */if(location.pathname.endsWith('/index.html'))history.replaceState(null,'',location.pathname.slice(0,-10)+location.search+location.hash);</script>
-    <link href="_framework/dotnet.ond6xg51bq.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-XOQWgoRxo5W7IxsVD9IIHvxMTi5GXUUy5DAOrMP6Ysw=" />
+    <link href="_framework/dotnet.ib8b0xa9ui.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-Iv275ZXI5kiWp529MkQql+YB0zUJnSRZGfeqFKClBLA=" />
     <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="css/app.css" />
     <link rel="icon" type="image/png" href="favicon.png" />
@@ -15,20 +16,20 @@
     <script type="importmap">{
   "imports": {
     "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.w3qd1tpl0e.js",
-    "./_framework/dotnet.native.js": "./_framework/dotnet.native.o7udcz5xap.js",
-    "./_framework/dotnet.js": "./_framework/dotnet.ond6xg51bq.js",
-    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.nkt61nz8g3.js"
+    "./_framework/dotnet.js": "./_framework/dotnet.ib8b0xa9ui.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.6ilbvndvcf.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.v2rwe8u38b.js"
   },
   "scopes": {},
   "integrity": {
     "./_framework/blazor.webassembly.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
     "./_framework/blazor.webassembly.w3qd1tpl0e.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
-    "./_framework/dotnet.js": "sha256-XOQWgoRxo5W7IxsVD9IIHvxMTi5GXUUy5DAOrMP6Ysw=",
-    "./_framework/dotnet.native.js": "sha256-zJ0OUsSABmnGrjjpoAwHU4wUts5nEYLl7dXqxfYbc9U=",
-    "./_framework/dotnet.native.o7udcz5xap.js": "sha256-zJ0OUsSABmnGrjjpoAwHU4wUts5nEYLl7dXqxfYbc9U=",
-    "./_framework/dotnet.ond6xg51bq.js": "sha256-XOQWgoRxo5W7IxsVD9IIHvxMTi5GXUUy5DAOrMP6Ysw=",
-    "./_framework/dotnet.runtime.js": "sha256-N2jQlW1SnXkikWXsDWyFWl07L/Fkp2CBlsBahkF1Im8=",
-    "./_framework/dotnet.runtime.nkt61nz8g3.js": "sha256-N2jQlW1SnXkikWXsDWyFWl07L/Fkp2CBlsBahkF1Im8="
+    "./_framework/dotnet.ib8b0xa9ui.js": "sha256-Iv275ZXI5kiWp529MkQql+YB0zUJnSRZGfeqFKClBLA=",
+    "./_framework/dotnet.js": "sha256-Iv275ZXI5kiWp529MkQql+YB0zUJnSRZGfeqFKClBLA=",
+    "./_framework/dotnet.native.6ilbvndvcf.js": "sha256-YvNi2Q+yHnXi8iT7ROza0OEWWv2tCpuTI2Ggaeura3U=",
+    "./_framework/dotnet.native.js": "sha256-YvNi2Q+yHnXi8iT7ROza0OEWWv2tCpuTI2Ggaeura3U=",
+    "./_framework/dotnet.runtime.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U=",
+    "./_framework/dotnet.runtime.v2rwe8u38b.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U="
   }
 }</script>
 </head>
@@ -40,13 +41,16 @@
             <circle r="40%" cx="50%" cy="50%" />
         </svg>
         <div class="loading-progress-text"></div>
+        <div class="loading-hint" data-boot="loading">Wird geladen …</div>
     </div>
 
     <div id="blazor-error-ui">
-        An unhandled error has occurred.
-        <a href="." class="reload">Reload</a>
-        <span class="dismiss">🗙</span>
+        <span data-boot="error">Ein unerwarteter Fehler ist aufgetreten.</span>
+        <a href="." class="reload" data-boot="reload">Neu laden</a>
+        <span class="dismiss" role="button" title="Schließen" aria-label="Schließen" data-boot-attr="title:dismiss;aria-label:dismiss">🗙</span>
     </div>
+    <!-- Sprache (de, en, ar) schon vor dem Start von .NET einstellen; Brücke für Blazor: wfcLang -->
+    <script src="js/lang.js"></script>
     <script src="_framework/blazor.webassembly.w3qd1tpl0e.js"></script>
 </body>
 

@@ -1,123 +1,28 @@
-/* app.js – UI, rendering and input for the Game of Life page. Depends on life.js and patterns.js. */
+/* app.js – UI, rendering and input for the Game of Life page.
+ * Depends on i18n.js, lang.js, life.js and patterns.js (in this order). */
 (function () {
   'use strict';
 
   /* ------------------------------------------------------------------ i18n */
 
-  const I18N = {
-    en: {
-      'nav.about': 'About',
-      'lang.toggle': 'Auf Deutsch umschalten',
-      'theme.toggle': 'Toggle light / dark theme',
-      'sim.title': 'Simulation',
-      'sim.play': 'Play', 'sim.pause': 'Pause', 'sim.step': 'Step', 'sim.clear': 'Clear', 'sim.random': 'Random',
-      'sim.speed': 'Speed', 'sim.gps': 'gen/s', 'sim.density': 'Random density',
-      'world.title': 'World', 'world.size': 'Grid size',
-      'world.wrap': 'Wrap around edges (torus)', 'world.grid': 'Show grid lines', 'world.trails': 'Colour cells by age',
-      'rules.title': 'Rules', 'rules.preset': 'Preset', 'rules.customOpt': 'Custom …', 'rules.custom': 'Rule string',
-      'rules.apply': 'Apply', 'rules.invalid': 'Invalid rule – use the form B3/S23', 'rules.applied': 'Rule set to {rule}',
-      'patterns.title': 'Pattern library', 'patterns.hint': 'Pick a pattern, then click on the canvas to place it.',
-      'patterns.rotate': 'Rotate', 'patterns.flip': 'Flip', 'patterns.done': 'Done',
-      'cat.still': 'Still lifes', 'cat.osc': 'Oscillators', 'cat.ship': 'Spaceships', 'cat.gun': 'Guns & growth', 'cat.meth': 'Methuselahs',
-      'io.title': 'Import / Export (RLE)', 'io.placeholder': 'Paste RLE here, e.g. from conwaylife.com …',
-      'io.import': 'Import', 'io.export': 'Export', 'io.copy': 'Copy', 'io.download': 'Download',
-      'io.copied': 'Copied to clipboard', 'io.imported': 'Pattern loaded ({n} cells)', 'io.grown': 'Pattern loaded ({n} cells) – grid enlarged to fit',
-      'io.empty': 'The grid is empty – nothing to export', 'io.error': 'Could not read RLE: {msg}', 'io.nothing': 'Nothing to import – paste RLE first',
-      'tool.draw': 'Draw (D)', 'tool.erase': 'Erase (E)', 'tool.pan': 'Pan (H)',
-      'tool.zoomin': 'Zoom in (+)', 'tool.zoomout': 'Zoom out (−)', 'tool.fit': 'Fit to screen (F)',
-      'hud.gen': 'Gen', 'hud.pop': 'Cells', 'hud.zoom': 'Zoom',
-      'hint.draw': 'Click or drag to draw · right-drag to pan · wheel to zoom',
-      'hint.erase': 'Click or drag to erase',
-      'hint.pan': 'Drag to pan · wheel to zoom',
-      'hint.place': 'Click to place “{name}” · X rotate · V flip · Esc done',
-      'about.title': 'About the Game of Life',
-      'about.p1': "Conway's Game of Life is a cellular automaton devised by the British mathematician John Horton Conway in 1970. It is a zero-player game: you choose a starting configuration and then watch how it evolves. Every cell of the grid is either alive or dead, and each new generation is computed from the previous one using four simple rules:",
-      'about.r1': 'A live cell with fewer than two live neighbours dies (underpopulation).',
-      'about.r2': 'A live cell with two or three live neighbours survives.',
-      'about.r3': 'A live cell with more than three live neighbours dies (overpopulation).',
-      'about.r4': 'A dead cell with exactly three live neighbours becomes alive (reproduction).',
-      'about.p2': 'Written as a rule string this is B3/S23 – born with 3 neighbours, survives with 2 or 3. Despite its simplicity the Game of Life is Turing complete: gliders, guns and logic gates can be combined into arbitrary computations. Try the other rule sets in the sidebar to see how a single digit changes everything.',
-      'shortcuts.title': 'Keyboard shortcuts',
-      'shortcuts.space': 'Play / pause', 'shortcuts.n': 'Next generation', 'shortcuts.c': 'Clear the grid', 'shortcuts.r': 'Random fill',
-      'shortcuts.g': 'Toggle grid lines', 'shortcuts.f': 'Fit to screen', 'shortcuts.tools': 'Draw / erase / pan tool',
-      'shortcuts.zoom': 'Zoom in / out', 'shortcuts.xv': 'Rotate / flip the pattern being placed', 'shortcuts.esc': 'Stop placing',
-      'tech.title': 'Under the hood',
-      'tech.1': 'The world is a flat Uint8Array; each generation is computed by a tight neighbour-count loop with optional toroidal wrapping.',
-      'tech.2': 'Rendering uses a single HTML5 canvas. Cells are bucketed by age so colour changes never touch the DOM.',
-      'tech.3': 'Patterns use the standard RLE format, so anything from LifeWiki can be pasted in and your own creations exported.',
-      'tech.4': 'Pointer events power drawing, panning and pinch-to-zoom on touch devices. The engine is covered by unit tests.',
-      'footer.text': 'Built with vanilla JavaScript and HTML5 Canvas – no frameworks, no dependencies.'
-    },
-    de: {
-      'nav.about': 'Über',
-      'lang.toggle': 'Switch to English',
-      'theme.toggle': 'Helles / dunkles Design umschalten',
-      'sim.title': 'Simulation',
-      'sim.play': 'Start', 'sim.pause': 'Pause', 'sim.step': 'Schritt', 'sim.clear': 'Leeren', 'sim.random': 'Zufall',
-      'sim.speed': 'Geschwindigkeit', 'sim.gps': 'Gen/s', 'sim.density': 'Zufallsdichte',
-      'world.title': 'Welt', 'world.size': 'Rastergröße',
-      'world.wrap': 'Ränder verbinden (Torus)', 'world.grid': 'Gitterlinien anzeigen', 'world.trails': 'Zellen nach Alter färben',
-      'rules.title': 'Regeln', 'rules.preset': 'Vorlage', 'rules.customOpt': 'Eigene Regel …', 'rules.custom': 'Regel-String',
-      'rules.apply': 'Anwenden', 'rules.invalid': 'Ungültige Regel – Form B3/S23 verwenden', 'rules.applied': 'Regel gesetzt: {rule}',
-      'patterns.title': 'Muster-Bibliothek', 'patterns.hint': 'Muster wählen und dann auf die Fläche klicken.',
-      'patterns.rotate': 'Drehen', 'patterns.flip': 'Spiegeln', 'patterns.done': 'Fertig',
-      'cat.still': 'Stillleben', 'cat.osc': 'Oszillatoren', 'cat.ship': 'Raumschiffe', 'cat.gun': 'Kanonen & Wachstum', 'cat.meth': 'Methusalems',
-      'io.title': 'Import / Export (RLE)', 'io.placeholder': 'RLE hier einfügen, z. B. von conwaylife.com …',
-      'io.import': 'Importieren', 'io.export': 'Exportieren', 'io.copy': 'Kopieren', 'io.download': 'Download',
-      'io.copied': 'In die Zwischenablage kopiert', 'io.imported': 'Muster geladen ({n} Zellen)', 'io.grown': 'Muster geladen ({n} Zellen) – Raster passend vergrößert',
-      'io.empty': 'Das Raster ist leer – nichts zu exportieren', 'io.error': 'RLE konnte nicht gelesen werden: {msg}', 'io.nothing': 'Nichts zu importieren – zuerst RLE einfügen',
-      'tool.draw': 'Zeichnen (D)', 'tool.erase': 'Radieren (E)', 'tool.pan': 'Verschieben (H)',
-      'tool.zoomin': 'Vergrößern (+)', 'tool.zoomout': 'Verkleinern (−)', 'tool.fit': 'Einpassen (F)',
-      'hud.gen': 'Gen', 'hud.pop': 'Zellen', 'hud.zoom': 'Zoom',
-      'hint.draw': 'Klicken oder ziehen zeichnet · Rechtsklick-Ziehen verschiebt · Mausrad zoomt',
-      'hint.erase': 'Klicken oder ziehen radiert',
-      'hint.pan': 'Ziehen verschiebt · Mausrad zoomt',
-      'hint.place': 'Klick platziert „{name}“ · X drehen · V spiegeln · Esc beendet',
-      'about.title': 'Über das Game of Life',
-      'about.p1': 'Conways Game of Life ist ein zellulärer Automat, den der britische Mathematiker John Horton Conway 1970 entworfen hat. Es ist ein Spiel ohne Spieler: Man wählt eine Anfangskonfiguration und beobachtet dann, wie sie sich entwickelt. Jede Zelle des Rasters ist entweder lebendig oder tot, und jede neue Generation wird aus der vorherigen mit vier einfachen Regeln berechnet:',
-      'about.r1': 'Eine lebende Zelle mit weniger als zwei lebenden Nachbarn stirbt (Einsamkeit).',
-      'about.r2': 'Eine lebende Zelle mit zwei oder drei lebenden Nachbarn überlebt.',
-      'about.r3': 'Eine lebende Zelle mit mehr als drei lebenden Nachbarn stirbt (Überbevölkerung).',
-      'about.r4': 'Eine tote Zelle mit genau drei lebenden Nachbarn wird geboren (Fortpflanzung).',
-      'about.p2': 'Als Regel-String geschrieben ist das B3/S23 – Geburt bei 3 Nachbarn, Überleben bei 2 oder 3. Trotz seiner Einfachheit ist das Game of Life Turing-vollständig: Gleiter, Kanonen und Logikgatter lassen sich zu beliebigen Berechnungen kombinieren. Probiere die anderen Regelsätze in der Seitenleiste aus und sieh, wie eine einzige Ziffer alles verändert.',
-      'shortcuts.title': 'Tastaturkürzel',
-      'shortcuts.space': 'Start / Pause', 'shortcuts.n': 'Nächste Generation', 'shortcuts.c': 'Raster leeren', 'shortcuts.r': 'Zufällig füllen',
-      'shortcuts.g': 'Gitterlinien ein/aus', 'shortcuts.f': 'Einpassen', 'shortcuts.tools': 'Zeichnen / Radieren / Verschieben',
-      'shortcuts.zoom': 'Vergrößern / Verkleinern', 'shortcuts.xv': 'Muster drehen / spiegeln', 'shortcuts.esc': 'Platzieren beenden',
-      'tech.title': 'Unter der Haube',
-      'tech.1': 'Die Welt ist ein flaches Uint8Array; jede Generation entsteht in einer engen Nachbarzähl-Schleife mit optionalem Torus-Umbruch.',
-      'tech.2': 'Gerendert wird auf einem einzigen HTML5-Canvas. Zellen werden nach Alter gebündelt, Farbwechsel berühren nie das DOM.',
-      'tech.3': 'Muster nutzen das Standardformat RLE – alles aus dem LifeWiki lässt sich einfügen, eigene Kreationen exportieren.',
-      'tech.4': 'Pointer-Events steuern Zeichnen, Verschieben und Pinch-Zoom auf Touch-Geräten. Die Engine ist mit Unit-Tests abgedeckt.',
-      'footer.text': 'Gebaut mit reinem JavaScript und HTML5 Canvas – ohne Frameworks, ohne Abhängigkeiten.'
-    }
-  };
+  // All texts live in js/lang.js; js/i18n.js switches between de / en / ar (see I18n.onChange in init()).
+  const t = I18n.t;
+  const LRM = String.fromCharCode(0x200E); // left-to-right mark: keeps "240 × 140" and "Name (B3/S23)" in order inside right-to-left controls
 
-  let lang = 'en';
   let theme = 'dark';
 
-  function t(key, vars) {
-    let s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
-    if (vars) for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
-    return s;
-  }
-
-  function applyI18n() {
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
-      el.title = t(el.dataset.i18nTitle);
-      el.setAttribute('aria-label', el.title);
-    });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
-    $('btn-lang').textContent = lang === 'en' ? 'DE' : 'EN';
-    numberFormat = new Intl.NumberFormat(lang === 'de' ? 'de-DE' : 'en-US');
+  /** Re-applies every text that JavaScript sets itself (static markup is handled by I18n.apply). */
+  function refreshTexts() {
+    numberFormat = new Intl.NumberFormat(I18n.lang() === 'de' ? 'de-DE' : 'en-US'); // western digits for Arabic too
     updatePlayButton();
     updateHint();
     updateSpeedLabel();
     buildRulePresets();
     buildPatternList();
+    if (state.placing) setText($('placing-name'), patternName(state.placing.id));
   }
+
+  const patternName = (id) => t('pat.' + id);
 
   /* ----------------------------------------------------------------- state */
 
@@ -171,7 +76,7 @@
   function saveSettings() {
     try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify({
-        theme, lang,
+        theme, // the language is stored by i18n.js itself ("mathdemos.lang")
         speed: $('speed').value,
         density: $('density').value,
         size: $('size').value,
@@ -347,7 +252,7 @@
     setText(hud.rule, grid.ruleName);
   }
   function updateHint() {
-    setText($('hud-hint'), state.placing ? t('hint.place', { name: state.placing.name }) : t('hint.' + state.tool));
+    setText($('hud-hint'), state.placing ? t('hint.place', { name: patternName(state.placing.id) }) : t('hint.' + state.tool));
   }
 
   /* -------------------------------------------------------------- controls */
@@ -399,7 +304,7 @@
       sel.value = match;
     } else {
       if (!custom) { custom = document.createElement('option'); custom.value = 'custom'; sel.appendChild(custom); }
-      custom.textContent = grid.cols + ' × ' + grid.rows;
+      custom.textContent = LRM + grid.cols + ' × ' + grid.rows + LRM;
       sel.value = 'custom';
     }
   }
@@ -411,7 +316,7 @@
     sel.innerHTML = '';
     for (const [name, rule] of RULE_PRESETS) {
       const o = document.createElement('option');
-      o.value = rule; o.textContent = name + '  (' + rule + ')';
+      o.value = rule; o.textContent = name + '  (' + rule + ')' + LRM; // rule names are proper names and stay Latin
       sel.appendChild(o);
     }
     const custom = document.createElement('option');
@@ -442,9 +347,9 @@
 
   /* -------------------------------------------------------------- patterns */
 
-  function makePattern(name, rle) {
+  function makePattern(id, rle) {
     const p = Life.parseRLE(rle);
-    return { name, cells: p.cells, w: p.width, h: p.height };
+    return { id, cells: p.cells, w: p.width, h: p.height };
   }
 
   function thumbnail(pat) {
@@ -472,16 +377,17 @@
       const list = document.createElement('div');
       list.className = 'pattern-grid';
       for (const item of cat.items) {
-        const pat = item._pat || (item._pat = makePattern(item.name, item.rle));
+        const pat = item._pat || (item._pat = makePattern(item.id, item.rle));
+        const name = patternName(item.id);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'pattern-btn';
-        btn.title = item.name + ' · ' + pat.w + ' × ' + pat.h;
+        btn.title = name + ' · ' + LRM + pat.w + ' × ' + pat.h + LRM;
         btn.appendChild(thumbnail(pat));
         const label = document.createElement('span');
-        label.textContent = item.name;
+        label.textContent = name;
         btn.appendChild(label);
-        btn.addEventListener('click', () => startPlacing({ name: pat.name, cells: pat.cells, w: pat.w, h: pat.h }));
+        btn.addEventListener('click', () => startPlacing({ id: pat.id, cells: pat.cells, w: pat.w, h: pat.h }));
         list.appendChild(btn);
       }
       root.appendChild(list);
@@ -491,7 +397,7 @@
   function startPlacing(pat) {
     state.placing = pat;
     $('placing-bar').hidden = false;
-    $('placing-name').textContent = pat.name;
+    $('placing-name').textContent = patternName(pat.id);
     canvas.classList.add('placing');
     updateHint();
     state.needsDraw = true;
@@ -514,7 +420,7 @@
     const p = state.placing;
     if (!p) return;
     const cells = fn(p.cells), b = Life.boundsOf(cells);
-    state.placing = { name: p.name, cells, w: b.w, h: b.h };
+    state.placing = { id: p.id, cells, w: b.w, h: b.h };
     state.needsDraw = true;
   }
 
@@ -524,7 +430,7 @@
     const text = $('rle').value.trim();
     if (!text) { toast(t('io.nothing'), true); return; }
     let p;
-    try { p = Life.parseRLE(text); } catch (err) { toast(t('io.error', { msg: err.message }), true); return; }
+    try { p = Life.parseRLE(text); } catch (err) { toast(t('io.error', { msg: rleErrorText(err) }), true); return; }
     setRunning(false);
     if (p.rule && Life.parseRule(p.rule)) applyRule(p.rule, true);
     let grown = false;
@@ -536,7 +442,13 @@
     grid.clear();
     grid.stamp(p.cells, Math.floor((grid.cols - p.width) / 2), Math.floor((grid.rows - p.height) / 2));
     fitView();
-    toast(t(grown ? 'io.grown' : 'io.imported', { n: p.cells.length }));
+    const n = numberFormat.format(p.cells.length);
+    toast(grown ? t('io.grown', { n }) : t('io.imported', { n }));
+  }
+  /** The engine reports a stable error code; the wording comes from the dictionary ("io.err.<code>"). */
+  function rleErrorText(err) {
+    const key = 'io.err.' + (err && err.code);
+    return I18n.has(key) ? t(key, { ch: err.detail }) : String((err && err.message) || err);
   }
   function exportRLE() {
     const cells = grid.liveCells();
@@ -762,7 +674,6 @@
     $('btn-fit').addEventListener('click', fitView);
 
     $('btn-theme').addEventListener('click', () => setTheme(theme === 'dark' ? 'light' : 'dark'));
-    $('btn-lang').addEventListener('click', () => { lang = lang === 'en' ? 'de' : 'en'; applyI18n(); saveSettings(); });
 
     new ResizeObserver(resizeCanvas).observe(stage);
   }
@@ -770,11 +681,11 @@
   /* ------------------------------------------------------------------ seed */
 
   function seedDemo() {
-    const find = (name) => {
-      for (const cat of window.LIFE_PATTERNS) for (const it of cat.items) if (it.name === name) return it._pat || (it._pat = makePattern(it.name, it.rle));
+    const find = (id) => {
+      for (const cat of window.LIFE_PATTERNS) for (const it of cat.items) if (it.id === id) return it._pat || (it._pat = makePattern(it.id, it.rle));
       return null;
     };
-    const gun = find('Gosper glider gun'), pulsar = find('Pulsar'), lwss = find('LWSS'), penta = find('Pentadecathlon');
+    const gun = find('gosper'), pulsar = find('pulsar'), lwss = find('lwss'), penta = find('pentadecathlon');
     grid.clear();
     if (gun) grid.stamp(gun.cells, 12, 10);
     if (pulsar) grid.stamp(pulsar.cells, grid.cols - 60, 14);
@@ -786,8 +697,8 @@
   /* ------------------------------------------------------------------ init */
 
   function init() {
+    I18n.init(); // language: ?lang= > localStorage > de; translates the static markup and builds DE | EN | AR
     const s = loadSettings();
-    lang = s.lang || ((navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en');
     theme = s.theme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     document.documentElement.dataset.theme = theme;
     $('btn-theme').textContent = theme === 'dark' ? '☀' : '☾';
@@ -810,7 +721,8 @@
     updateDensityLabel();
 
     wire();
-    applyI18n();
+    refreshTexts();
+    I18n.onChange(refreshTexts);
     setTool('draw');
     seedDemo();
     resizeCanvas();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de" dir="ltr" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,13 +12,15 @@
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#top" aria-label="Fluid-Simulation">
+  <a class="brand" href="#top" aria-label="Fluid-Simulation" data-i18n-attr="aria-label:brand.aria">
     <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20c4-6 8 6 12 0s8-6 12 0M4 12c4-6 8 6 12 0s8-6 12 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-    <span class="brand-text">Fluid-<strong>Simulation</strong></span>
+    <span class="brand-text" data-i18n-html="brand.html">Fluid-<strong>Simulation</strong></span>
   </a>
   <nav class="topbar-actions">
-    <a class="btn btn-ghost" href="#about">Über</a>
-    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Design umschalten">☾</button>
+    <a class="btn btn-ghost nav-explain" href="#explain" data-i18n="nav.explain">So funktioniert es</a>
+    <a class="btn btn-ghost nav-about" href="#about" data-i18n="nav.about">Über</a>
+    <div data-lang-switch></div>
+    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Design umschalten" data-i18n-attr="title:theme.title;aria-label:theme.aria">☾</button>
   </nav>
 </header>
 
@@ -26,85 +28,85 @@
   <aside class="sidebar">
 
     <section class="panel">
-      <h2>Simulation</h2>
+      <h2 data-i18n="sim.heading">Simulation</h2>
       <div class="btn-row">
         <button id="btn-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false">▶ Start</button>
-        <button id="btn-step" class="btn" type="button" title="Ein Zeitschritt (N)">Schritt</button>
-        <button id="btn-clear" class="btn" type="button" title="Farbstoff und Geschwindigkeit löschen (C)">Leeren</button>
+        <button id="btn-step" class="btn" type="button" title="Ein Zeitschritt (N)" data-i18n="sim.step" data-i18n-attr="title:sim.step.title">Schritt</button>
+        <button id="btn-clear" class="btn" type="button" title="Farbstoff und Geschwindigkeit löschen (C)" data-i18n="sim.clear" data-i18n-attr="title:sim.clear.title">Leeren</button>
       </div>
       <label class="field">
-        <span class="field-label"><span>Zeitschritt <i>dt</i></span> <output id="dt-out">0,10</output></span>
+        <span class="field-label"><span data-i18n-html="sim.dt">Zeitschritt <i class="ltr">dt</i></span> <output id="dt-out">0,10</output></span>
         <input id="dt" type="range" min="0.02" max="0.3" step="0.01" value="0.1">
       </label>
       <label class="field">
-        <span class="field-label"><span>Gauß-Seidel-Iterationen</span> <output id="iter-out">20</output></span>
+        <span class="field-label"><span data-i18n-html="sim.iter">Gauß-Seidel-Iterationen</span> <output id="iter-out">20</output></span>
         <input id="iter" type="range" min="4" max="40" step="1" value="20">
       </label>
       <label class="field">
-        <span class="field-label"><span>Überrelaxation <i>ω</i> (SOR)</span> <output id="omega-out">1,00</output></span>
-        <input id="omega" type="range" min="1" max="1.95" step="0.01" value="1" title="1 = Gauß-Seidel; Optimum ≈ 2 / (1 + 2,2 / N)">
+        <span class="field-label"><span data-i18n-html="sim.omega">Überrelaxation <i class="ltr">ω</i> (SOR)</span> <output id="omega-out">1,00</output></span>
+        <input id="omega" type="range" min="1" max="1.95" step="0.01" value="1" title="1 = Gauß-Seidel; Optimum ≈ 2 / (1 + 2,2 / N)" data-i18n-attr="title:sim.omega.title">
       </label>
     </section>
 
     <section class="panel">
-      <h2>Szenen</h2>
+      <h2 data-i18n="scenes.heading">Szenen</h2>
       <div class="preset-grid">
-        <button class="btn" type="button" data-preset="leer" title="Leeres Gebiet ohne Quellen">Leer</button>
-        <button class="btn" type="button" data-preset="strahlen" title="Zwei gegenläufige Dauerquellen">Zwei Strahlen</button>
-        <button class="btn" type="button" data-preset="schornstein" title="Aufsteigender Rauch mit Auftrieb">Schornstein</button>
-        <button class="btn" type="button" data-preset="wirbel" title="Rotierendes Anfangs-Geschwindigkeitsfeld">Wirbel</button>
+        <button class="btn" type="button" data-preset="leer" title="Leeres Gebiet ohne Quellen" data-i18n="scenes.empty" data-i18n-attr="title:scenes.empty.title">Leer</button>
+        <button class="btn" type="button" data-preset="strahlen" title="Zwei gegenläufige Dauerquellen" data-i18n="scenes.jets" data-i18n-attr="title:scenes.jets.title">Zwei Strahlen</button>
+        <button class="btn" type="button" data-preset="schornstein" title="Aufsteigender Rauch mit Auftrieb" data-i18n="scenes.chimney" data-i18n-attr="title:scenes.chimney.title">Schornstein</button>
+        <button class="btn" type="button" data-preset="wirbel" title="Rotierendes Anfangs-Geschwindigkeitsfeld" data-i18n="scenes.vortex" data-i18n-attr="title:scenes.vortex.title">Wirbel</button>
       </div>
-      <label class="check"><input id="emitters" type="checkbox" checked> <span>Dauerquellen aktiv</span></label>
+      <label class="check"><input id="emitters" type="checkbox" checked> <span data-i18n="scenes.emitters">Dauerquellen aktiv</span></label>
     </section>
 
     <section class="panel">
-      <h2>Fluid</h2>
+      <h2 data-i18n="fluid.heading">Fluid</h2>
       <label class="field">
-        <span class="field-label"><span>Viskosität <i>ν</i></span> <output id="visc-out">0,00000</output></span>
+        <span class="field-label"><span data-i18n-html="fluid.visc">Viskosität <i class="ltr">ν</i></span> <output id="visc-out">0,00000</output></span>
         <input id="visc" type="range" min="0" max="100" step="1" value="0">
       </label>
       <label class="field">
-        <span class="field-label"><span>Diffusion des Farbstoffs</span> <output id="diff-out">0,00000</output></span>
+        <span class="field-label"><span data-i18n="fluid.diff">Diffusion des Farbstoffs</span> <output id="diff-out">0,00000</output></span>
         <input id="diff" type="range" min="0" max="100" step="1" value="0">
       </label>
       <label class="field">
-        <span class="field-label"><span>Abklingen des Farbstoffs</span> <output id="dissip-out">0,0 % / Schritt</output></span>
+        <span class="field-label"><span data-i18n="fluid.dissip">Abklingen des Farbstoffs</span> <output id="dissip-out">0,0 % / Schritt</output></span>
         <input id="dissip" type="range" min="0" max="5" step="0.1" value="0">
       </label>
       <label class="field">
-        <span class="field-label"><span>Wirbelverstärkung</span> <output id="vort-out">0,00</output></span>
+        <span class="field-label"><span data-i18n="fluid.vort">Wirbelverstärkung</span> <output id="vort-out">0,00</output></span>
         <input id="vort" type="range" min="0" max="1" step="0.05" value="0">
       </label>
       <label class="field">
-        <span class="field-label"><span>Auftrieb</span> <output id="buoy-out">0,0</output></span>
+        <span class="field-label"><span data-i18n="fluid.buoy">Auftrieb</span> <output id="buoy-out">0,0</output></span>
         <input id="buoy" type="range" min="0" max="3" step="0.1" value="0">
       </label>
     </section>
 
     <section class="panel">
-      <h2>Werkzeug</h2>
+      <h2 data-i18n="tool.heading">Werkzeug</h2>
       <label class="field">
-        <span class="field-label"><span>Kraft</span> <output id="force-out">5</output></span>
+        <span class="field-label"><span data-i18n="tool.force">Kraft</span> <output id="force-out">5</output></span>
         <input id="force" type="range" min="1" max="20" step="1" value="5">
       </label>
       <label class="field">
-        <span class="field-label"><span>Pinselradius</span> <output id="brush-out">3 Zellen</output></span>
+        <span class="field-label"><span data-i18n="tool.brush">Pinselradius</span> <output id="brush-out">3 Zellen</output></span>
         <input id="brush" type="range" min="1" max="12" step="1" value="3">
       </label>
       <label class="field">
-        <span class="field-label">Farbe des Farbstoffs</span>
+        <span class="field-label" data-i18n="tool.color">Farbe des Farbstoffs</span>
         <span class="inline color-row">
-          <input id="color" type="color" value="#4fc3f7" title="Farbstoff-Farbe">
-          <span class="muted small">Shift + Ziehen: Farbe aus der Zugrichtung</span>
+          <input id="color" type="color" value="#4fc3f7" title="Farbstoff-Farbe" data-i18n-attr="title:tool.color.title">
+          <span class="muted small" data-i18n-html="tool.shift"><span class="ltr">Shift</span> + Ziehen: Farbe aus der Zugrichtung</span>
         </span>
       </label>
-      <p class="muted small">Linke Maustaste: Farbstoff + Schub · rechte Maustaste: nur Schub</p>
+      <p class="muted small" data-i18n="tool.mouse">Linke Maustaste: Farbstoff + Schub · rechte Maustaste: nur Schub</p>
     </section>
 
     <section class="panel">
-      <h2>Darstellung</h2>
+      <h2 data-i18n="view.heading">Darstellung</h2>
       <label class="field">
-        <span class="field-label">Rastergröße</span>
+        <span class="field-label" data-i18n="view.size">Rastergröße</span>
         <select id="size">
           <option value="64">64 × 64</option>
           <option value="96">96 × 96</option>
@@ -113,80 +115,106 @@
         </select>
       </label>
       <label class="field">
-        <span class="field-label">Palette</span>
+        <span class="field-label" data-i18n="view.palette">Palette</span>
         <select id="palette">
-          <option value="rauch">1 · Rauch (grau-weiß)</option>
-          <option value="feuer">2 · Feuer</option>
-          <option value="tinte" selected>3 · Tinte (Farbkanäle)</option>
-          <option value="regenbogen">4 · Regenbogen (Richtung der Strömung)</option>
+          <option value="rauch" data-i18n="view.palette.smoke">1 · Rauch (grau-weiß)</option>
+          <option value="feuer" data-i18n="view.palette.fire">2 · Feuer</option>
+          <option value="tinte" selected data-i18n="view.palette.ink">3 · Tinte (Farbkanäle)</option>
+          <option value="regenbogen" data-i18n="view.palette.rainbow">4 · Regenbogen (Richtung der Strömung)</option>
         </select>
       </label>
-      <label class="check"><input id="velocity" type="checkbox"> <span>Geschwindigkeitsfeld anzeigen (V)</span></label>
-      <label class="check"><input id="curlview" type="checkbox"> <span>Wirbelstärke statt Farbstoff</span></label>
-      <label class="check"><input id="smooth" type="checkbox" checked> <span>Weichzeichnen (sonst Pixel-Look)</span></label>
+      <label class="check"><input id="velocity" type="checkbox"> <span data-i18n="view.velocity">Geschwindigkeitsfeld anzeigen (V)</span></label>
+      <label class="check"><input id="curlview" type="checkbox"> <span data-i18n="view.curl">Wirbelstärke statt Farbstoff</span></label>
+      <label class="check"><input id="smooth" type="checkbox" checked> <span data-i18n="view.smooth">Weichzeichnen (sonst Pixel-Look)</span></label>
     </section>
 
   </aside>
 
-  <section class="stage" id="stage" aria-label="Fluid-Simulation">
+  <section class="stage" id="stage" aria-label="Fluid-Simulation" data-i18n-attr="aria-label:stage.aria">
     <canvas id="view" tabindex="0"></canvas>
     <div class="hud">
-      <span class="chip">Raster <b id="hud-size">128²</b></span>
-      <span class="chip">FPS <b id="hud-fps">–</b></span>
-      <span class="chip">Schritt <b id="hud-ms">–</b></span>
-      <span class="chip" title="Summe des Farbstoffs über alle Zellen – bleibt ohne Abklingen (nahezu) erhalten">Farbstoff Σ <b id="hud-mass">0</b></span>
-      <span class="chip" title="Maximale Divergenz max |∇·u| vor → nach der Projektion (Gebietseinheiten)">max |∇·u| <b id="hud-div">–</b></span>
-      <span class="chip chip-hint" id="hud-hint">Mit der Maus ziehen, um Farbstoff zu verwirbeln</span>
+      <span class="chip"><span data-i18n="hud.grid">Raster</span> <b id="hud-size" class="ltr">128²</b></span>
+      <span class="chip"><span class="ltr" data-i18n="hud.fps">FPS</span> <b id="hud-fps" class="ltr">–</b></span>
+      <span class="chip"><span data-i18n="hud.step">Schritt</span> <b id="hud-ms" class="ltr">–</b></span>
+      <span class="chip" title="Summe des Farbstoffs über alle Zellen – bleibt ohne Abklingen (nahezu) erhalten" data-i18n-attr="title:hud.mass.title"><span data-i18n="hud.mass">Farbstoff Σ</span> <b id="hud-mass" class="ltr">0</b></span>
+      <span class="chip" title="Maximale Divergenz max |∇·u|: linker Wert vor, rechter Wert nach der Projektion (Gebietseinheiten)" data-i18n-attr="title:hud.div.title"><span class="ltr">max |∇·u|</span> <b id="hud-div" class="ltr">–</b></span>
+      <span class="chip chip-hint" id="hud-hint" data-i18n="hud.hint">Mit der Maus ziehen, um Farbstoff zu verwirbeln</span>
     </div>
   </section>
 </main>
 
+<section class="about explain" id="explain">
+  <div class="about-inner explain-panel">
+    <h2 data-i18n="explain.heading">So funktioniert es</h2>
+
+    <h3 data-i18n="explain.idea.h">Die Idee</h3>
+    <p data-i18n="explain.idea">Stell dir einen Tropfen Tinte in einem Glas Wasser vor, das du mit einem Löffel umrührst. Wir teilen die Flüssigkeit in ein Raster aus Kästchen und merken uns in jedem Kästchen, wie schnell und wohin es dort strömt und wie viel Farbstoff darin ist. Die Maus schiebt die Flüssigkeit an, und der Algorithmus rechnet aus, wie Schub und Farbstoff von Kästchen zu Kästchen wandern – ohne dass die Rechnung „explodiert“, egal wie groß der Zeitschritt ist.</p>
+
+    <h3 data-i18n="explain.steps.h">So arbeitet der Algorithmus (vier Schritte je Zeitschritt)</h3>
+    <ol class="rules">
+      <li data-i18n-html="explain.step1"><strong>Kräfte:</strong> Der Schub der Maus kommt zur Geschwindigkeit und zum Farbstoff dazu, außerdem Auftrieb und Wirbelverstärkung, wenn sie eingeschaltet sind.</li>
+      <li data-i18n-html="explain.step2"><strong>Diffusion:</strong> Die Viskosität gleicht die Geschwindigkeit jedes Kästchens an seine Nachbarn an; die Diffusion macht dasselbe mit dem Farbstoff.</li>
+      <li data-i18n-html="explain.step3"><strong>Transport (Advektion):</strong> Für jedes Kästchen fragen wir: Woher kommt das, was jetzt darin ist? Wir gehen einen Schritt gegen die Strömung zurück und holen den Wert von dort. Dieser Trick ist der Grund für die Stabilität.</li>
+      <li data-i18n-html="explain.step4"><strong>Projektion:</strong> Die Geschwindigkeit wird so korrigiert, dass in jedes Kästchen genauso viel hineinfließt wie herausfließt – eine Flüssigkeit lässt sich nicht zusammendrücken.</li>
+    </ol>
+
+    <h3 data-i18n="explain.math.h">Die Mathematik dahinter</h3>
+    <div class="formula">∇·u = 0 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; ∇²p = ∇·u &nbsp;&nbsp;→&nbsp;&nbsp; u ← u − ∇p</div>
+    <p data-i18n-html="explain.math">Die erste Bedingung sagt: Die Divergenz ist null (nichts wird zusammengedrückt). Um das zu erreichen, lösen wir die Poisson-Gleichung für den Druck <span class="ltr">p</span> durch Wiederholung (Gauß-Seidel-Verfahren) und ziehen dann das Druckgefälle <span class="ltr">∇p</span> von der Geschwindigkeit ab.</p>
+
+    <h3 data-i18n="explain.try.h">Ausprobieren</h3>
+    <p data-i18n-html="explain.try">Wähle die Szene „Wirbel“, drücke „Start“ und ziehe die Maus schnell über die Fläche, um Wirbel zu erzeugen. Beobachte unten in der Statusleiste das Feld <span class="ltr">max |∇·u|</span>: Die linke Zahl ist die Divergenz vor der Projektion, die rechte die danach – sie ist kleiner. Stelle dann „Gauß-Seidel-Iterationen“ auf 4: Die rechte Zahl wird meist größer, weil die Druckgleichung ungenauer gelöst wird.</p>
+  </div>
+</section>
+
 <section class="about" id="about">
   <div class="about-inner">
-    <h2>Über die Simulation</h2>
-    <p>Diese Seite löst die inkompressiblen Navier-Stokes-Gleichungen in zwei Dimensionen mit dem Verfahren
-      <em>Stable Fluids</em> von Jos Stam (1999/2003). Das Fluid lebt auf einem quadratischen Raster; jede Zelle trägt eine
-      Geschwindigkeit (<i>u</i>, <i>v</i>) und die Konzentration eines Farbstoffs (drei Farbkanäle für farbigen Rauch).
+    <h2 data-i18n="about.heading">Über die Simulation</h2>
+    <p data-i18n-html="about.p1">Diese Seite löst die inkompressiblen Navier-Stokes-Gleichungen in zwei Dimensionen mit dem Verfahren
+      <em class="ltr">Stable Fluids</em> von Jos Stam (1999/2003). Das Fluid lebt auf einem quadratischen Raster; jede Zelle trägt eine
+      Geschwindigkeit <span class="ltr">(<i>u</i>, <i>v</i>)</span> und die Konzentration eines Farbstoffs (drei Farbkanäle für farbigen Rauch).
       Pro Zeitschritt werden vier Teilschritte ausgeführt:</p>
     <ol class="rules">
-      <li><strong>Kräfte hinzufügen</strong> – Mausbewegung, Auftrieb und Wirbelverstärkung schieben das Fluid an.</li>
-      <li><strong>Diffundieren</strong> – Viskosität verschmiert die Geschwindigkeit, Diffusion den Farbstoff. Das geschieht
+      <li data-i18n-html="about.step1"><strong>Kräfte hinzufügen</strong> – Mausbewegung, Auftrieb und Wirbelverstärkung schieben das Fluid an.</li>
+      <li data-i18n-html="about.step2"><strong>Diffundieren</strong> – Viskosität verschmiert die Geschwindigkeit, Diffusion den Farbstoff. Das geschieht
         implizit (rückwärts in der Zeit) und ist deshalb für jeden Zeitschritt stabil; das lineare System löst ein Gauß-Seidel-Verfahren.</li>
-      <li><strong>Advektieren</strong> – jede Zelle verfolgt ihr Fluidteilchen entlang der Strömung zurück und übernimmt den dort
+      <li data-i18n-html="about.step3"><strong>Advektieren</strong> – jede Zelle verfolgt ihr Fluidteilchen entlang der Strömung zurück und übernimmt den dort
         bilinear interpolierten Wert (semi-Lagrange). Kein Wert kann größer werden als die Nachbarn – auch das ist unbedingt stabil.</li>
-      <li><strong>Projizieren</strong> – aus der Divergenz des Geschwindigkeitsfelds wird eine Druck-Poisson-Gleichung gelöst
+      <li data-i18n-html="about.step4"><strong>Projizieren</strong> – aus der Divergenz des Geschwindigkeitsfelds wird eine Druck-Poisson-Gleichung gelöst
         und der Druckgradient abgezogen. Nach dem Satz von Helmholtz-Hodge bleibt genau der divergenzfreie Anteil übrig:
         das Fluid ist inkompressibel, nichts wird erzeugt oder vernichtet.</li>
     </ol>
-    <p>Die Statusleiste zeigt die Gesamtmenge des Farbstoffs (sie bleibt ohne Abklingen erhalten) und die größte Divergenz
-      vor und nach der Projektion. Mit mehr Iterationen und Überrelaxation <i>ω</i> ≈ 1,5–1,8 konvergiert der Drucklöser
+    <p data-i18n-html="about.p2">Die Statusleiste zeigt die Gesamtmenge des Farbstoffs (sie bleibt ohne Abklingen erhalten) und die größte Divergenz
+      vor und nach der Projektion. Mit mehr Iterationen und Überrelaxation <span class="ltr"><i>ω</i> ≈ 1,5–1,8</span> konvergiert der Drucklöser
       deutlich schneller. Details zur Mathematik stehen in der <code>README.md</code>.</p>
 
     <div class="about-cols">
       <div>
-        <h3>Tastenkürzel</h3>
+        <h3 data-i18n="about.keys.h">Tastenkürzel</h3>
         <table class="shortcuts">
-          <tr><td><kbd>Space</kbd></td><td>Start / Pause</td></tr>
-          <tr><td><kbd>N</kbd></td><td>Ein Zeitschritt</td></tr>
-          <tr><td><kbd>C</kbd></td><td>Leeren</td></tr>
-          <tr><td><kbd>V</kbd></td><td>Geschwindigkeitsfeld ein / aus</td></tr>
-          <tr><td><kbd>1</kbd> … <kbd>4</kbd></td><td>Palette Rauch, Feuer, Tinte, Regenbogen</td></tr>
+          <tr><td class="ltr"><kbd>Space</kbd></td><td data-i18n="about.key.space">Start / Pause</td></tr>
+          <tr><td class="ltr"><kbd>N</kbd></td><td data-i18n="about.key.n">Ein Zeitschritt</td></tr>
+          <tr><td class="ltr"><kbd>C</kbd></td><td data-i18n="about.key.c">Leeren</td></tr>
+          <tr><td class="ltr"><kbd>V</kbd></td><td data-i18n="about.key.v">Geschwindigkeitsfeld ein / aus</td></tr>
+          <tr><td class="ltr"><kbd>1</kbd> … <kbd>4</kbd></td><td data-i18n="about.key.palette">Palette Rauch, Feuer, Tinte, Regenbogen</td></tr>
         </table>
       </div>
       <div>
-        <h3>Unter der Haube</h3>
+        <h3 data-i18n="about.tech.h">Unter der Haube</h3>
         <ul class="tech">
-          <li>Alle Felder sind <code>Float32Array</code>s der Größe (N+2)² mit einer Randzelle je Seite; die Wände spiegeln die Normalgeschwindigkeit.</li>
-          <li>Der Farbstoff wird als <code>ImageData</code> in einen Offscreen-Canvas in Rastergröße geschrieben und per <code>drawImage</code> hochskaliert.</li>
-          <li>Die Simulationslogik in <code>js/fluid.js</code> läuft auch in Node und ist mit <code>node:test</code> abgedeckt.</li>
+          <li data-i18n-html="about.tech1">Alle Felder sind <code>Float32Array</code>s der Größe <span class="ltr">(N+2)²</span> mit einer Randzelle je Seite; die Wände spiegeln die Normalgeschwindigkeit.</li>
+          <li data-i18n-html="about.tech2">Der Farbstoff wird als <code>ImageData</code> in einen Offscreen-Canvas in Rastergröße geschrieben und per <code>drawImage</code> hochskaliert.</li>
+          <li data-i18n-html="about.tech3">Die Simulationslogik in <code>js/fluid.js</code> läuft auch in Node und ist mit <code>node:test</code> abgedeckt.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="footer">Gebaut mit Vanilla JavaScript und HTML5 Canvas – keine Frameworks, keine Abhängigkeiten.</footer>
+<footer class="footer" data-i18n-html="footer">Gebaut mit Vanilla JavaScript und HTML5 Canvas – keine Frameworks, keine Abhängigkeiten.</footer>
 
+<script src="js/i18n.js"></script>
+<script src="js/lang.js"></script>
 <script src="js/fluid.js"></script>
 <script src="js/app.js"></script>
 </body>

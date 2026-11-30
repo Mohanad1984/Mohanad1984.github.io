@@ -1,8 +1,9 @@
-/* app.js – UI, Rendering und Eingabe für „Voronoi und Delaunay". Benötigt geometry.js. */
+/* app.js – UI, Rendering und Eingabe für „Voronoi und Delaunay". Benötigt i18n.js, lang.js und geometry.js. */
 (function () {
   'use strict';
 
   const G = window.Geometry;
+  const I18n = window.I18n;
   const $ = (id) => document.getElementById(id);
 
   const SETTINGS_KEY = 'voronoi-delaunay.settings';
@@ -14,13 +15,20 @@
   const canvas = $('view');
   const ctx = canvas.getContext('2d');
   const stage = canvas.parentElement;
-  const intFormat = new Intl.NumberFormat('de-DE');
-  const decFormat = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  // Zahlen immer mit westlichen Ziffern; nur die Trennzeichen folgen der Sprache.
+  const LOCALES = { de: 'de-DE', en: 'en-US', ar: 'en-US' };
+  let intFormat = null, decFormat = null;
+  function makeFormats() {
+    const loc = LOCALES[I18n.lang()] || 'de-DE';
+    intFormat = new Intl.NumberFormat(loc);
+    decFormat = new Intl.NumberFormat(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
 
   let cssW = 0, cssH = 0, dpr = 1;
   const box = { x: 0, y: 0, w: 1, h: 1 };
   let colorCache = null;
   let toastTimer = 0;
+  let toastText = null;          // liefert den Wortlaut des zuletzt gezeigten Toasts in der aktuellen Sprache
 
   const opts = {
     theme: 'dark', dist: 'uniform', count: 200, seed: 1234, speed: 10,
@@ -223,12 +231,17 @@
   }
 
   function updateSpeedLabel() {
-    $('speed-out').textContent = opts.speed + (opts.speed === 1 ? ' Schritt/s' : ' Schritte/s');
+    $('speed-out').textContent = opts.speed === 1
+      ? I18n.t('sim.speed.one', { n: opts.speed })
+      : I18n.t('sim.speed.many', { n: opts.speed });
   }
 
-  function toast(msg, isError) {
+  /* text: Funktion ohne Argumente, die den Wortlaut in der aktuellen Sprache liefert –
+   * so wird ein gerade sichtbarer Toast beim Sprachwechsel mit übersetzt. */
+  function toast(text, isError) {
     const el = $('toast');
-    el.textContent = msg;
+    toastText = text;
+    el.textContent = text();
     el.classList.toggle('error', !!isError);
     el.classList.add('show');
     clearTimeout(toastTimer);
@@ -256,7 +269,7 @@
   function applySeedInput() {
     const el = $('seed');
     const v = el.value.trim();
-    if (!/^\d{1,10}$/.test(v) || Number(v) > 0xFFFFFFFF) { el.classList.add('invalid'); toast('Seed muss eine ganze Zahl von 0 bis 4294967295 sein', true); return; }
+    if (!/^\d{1,10}$/.test(v) || Number(v) > 0xFFFFFFFF) { el.classList.add('invalid'); toast(() => I18n.t('toast.seed'), true); return; }
     el.classList.remove('invalid');
     opts.seed = Number(v) >>> 0;
     saveSettings();
@@ -283,17 +296,34 @@
     recompute();
     if (state.running && r.movement < 0.01) {
       setRunning(false);
-      toast('Konvergiert – die Punkte bewegen sich praktisch nicht mehr');
+      toast(() => I18n.t('toast.converged'));
     }
   }
 
   function setRunning(on) {
-    if (on && !state.points.length) { toast('Keine Punkte – zuerst Punkte erzeugen', true); on = false; }
+    if (on && !state.points.length) { toast(() => I18n.t('toast.nopoints'), true); on = false; }
     state.running = on;
     state.acc = 0;
+    updatePlayButton();
+  }
+
+  function updatePlayButton() {
     const b = $('btn-play');
-    b.textContent = on ? '⏸ Pause' : '▶ Start';
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = state.running ? I18n.t('sim.pause') : I18n.t('sim.start');
+    b.setAttribute('aria-pressed', state.running ? 'true' : 'false');
+  }
+
+  /* Alles, was JavaScript an Text gesetzt hat, in der aktuellen Sprache neu setzen.
+   * Punkte, Triangulierung und eine laufende Relaxation bleiben dabei unberührt. */
+  function refreshTexts() {
+    makeFormats();
+    $('count-out').textContent = intFormat.format(opts.count);
+    $('circles-note').textContent = I18n.t('view.circles.note', { n: MAX_CIRCLES });
+    updateSpeedLabel();
+    updatePlayButton();
+    updateHud();
+    const el = $('toast');
+    if (toastText && el.classList.contains('show')) el.textContent = toastText();
   }
 
   function loop(t) {
@@ -407,7 +437,7 @@
 
   function exportSVG() {
     const pts = state.points, n = pts.length;
-    if (!n) { toast('Keine Punkte – nichts zu exportieren', true); return; }
+    if (!n) { toast(() => I18n.t('toast.noexport'), true); return; }
     flushRecompute();
     const c = colors();
     const f = (v) => String(Math.round(v * 100) / 100);
@@ -415,7 +445,7 @@
     const W = f(box.w), H = f(box.h);
     let s = '<?xml version="1.0" encoding="UTF-8"?>\n';
     s += '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">\n';
-    s += '  <title>Voronoi und Delaunay – ' + n + ' Punkte, Seed ' + opts.seed + '</title>\n';
+    s += '  <title>' + I18n.t('svg.title', { n: n, seed: opts.seed }) + '</title>\n';
     s += '  <rect width="100%" height="100%" fill="' + c.bg + '"/>\n';
     if (opts.fill) {
       const meanArea = (box.w * box.h) / n;
@@ -469,7 +499,7 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast('SVG exportiert (' + intFormat.format(n) + ' Zellen)');
+    toast(() => I18n.t('toast.exported', { n: intFormat.format(n) }));
   }
 
   /* ---------------------------------------------------------------- wiring */
@@ -514,12 +544,16 @@
   /* ------------------------------------------------------------------ init */
 
   function init() {
+    I18n.init();                 // einmal, bevor die Anwendung ihre ersten Texte setzt
+    makeFormats();
     applySettings(loadSettings());
     setTheme(opts.theme);
     syncControls();
     wire();
     resizeCanvas();
     generate();
+    refreshTexts();
+    I18n.onChange(refreshTexts);
     requestAnimationFrame(loop);
   }
 

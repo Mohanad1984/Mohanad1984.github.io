@@ -75,6 +75,7 @@ code { font: 12px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; backgr
 .brand-mark { width: 26px; height: 26px; padding: 3px; border-radius: 7px; background: var(--panel-2); fill: var(--cell-flat); }
 .brand-text strong { font-weight: 700; }
 .topbar-actions { display: flex; gap: 6px; align-items: center; }
+.topbar-actions .btn { white-space: nowrap; }
 
 /* --------------------------------------------------------------- buttons */
 .btn {
@@ -126,7 +127,7 @@ code { font: 12px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; backgr
   position: sticky; top: calc(var(--topbar-h) + 16px);
   max-height: calc(100vh - var(--topbar-h) - 32px);
   overflow-y: auto;
-  padding-right: 2px;
+  padding-inline-end: 2px;
   scrollbar-width: thin;
 }
 .panel {
@@ -206,7 +207,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
 }
 
 .toolbar {
-  position: absolute; top: 12px; left: 12px;
+  position: absolute; top: 12px; inset-inline-start: 12px;
   display: flex; align-items: center; gap: 3px;
   padding: 4px;
   background: color-mix(in srgb, var(--panel) 92%, transparent);
@@ -245,21 +246,21 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
 .chip-hint.picking { color: var(--accent); border-color: var(--accent); }
 
 /* ----------------------------------------------------------------- about */
-.about { padding: 48px 20px 24px; }
+.about { padding: 48px 20px 24px; scroll-margin-top: var(--topbar-h); }
 .about-inner { max-width: 860px; margin: 0 auto; }
 .about h2 { font-size: 24px; margin: 0 0 12px; }
 .about h3 { font-size: 15px; margin: 18px 0 10px; }
 .about p { font-size: 15px; color: var(--text); margin: 0 0 14px; max-width: 70ch; }
 .about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; }
 .shortcuts { border-collapse: collapse; font-size: 14px; }
-.shortcuts td { padding: 5px 14px 5px 0; vertical-align: top; }
+.shortcuts td { padding: 5px 0; padding-inline-end: 14px; vertical-align: top; }
 .shortcuts td:first-child { white-space: nowrap; }
 kbd {
   display: inline-block; min-width: 22px; text-align: center;
   padding: 1px 6px; font: 12px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
   background: var(--panel-2); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 6px;
 }
-.tech { margin: 0; padding-left: 18px; font-size: 14px; }
+.tech { margin: 0; padding-inline-start: 18px; font-size: 14px; }
 .tech li { margin: 6px 0; }
 
 .footer { text-align: center; color: var(--muted); font-size: 13px; padding: 12px 20px 28px; }
@@ -291,3 +292,108 @@ kbd {
   .hud .chip-hint { display: none; }
   .hud .chip { font-size: 11px; padding: 3px 8px; }
 }
+
+/* --------------------------------------- Erklärkasten „So funktioniert es“ */
+.explain-panel {
+  margin: 0 0 40px;
+  padding: 20px 24px 22px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  scroll-margin-top: calc(var(--topbar-h) + 16px);
+}
+.about .explain-panel h2 { font-size: 20px; margin: 0 0 4px; }
+.about .explain-panel h3 { font-size: 15px; margin: 16px 0 6px; }
+.about .explain-panel p { margin: 0 0 8px; max-width: none; }
+.explain-panel ol { font-size: 15px; }
+.formula { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 17px; }
+.explain-panel .formula {
+  padding: 10px 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--border); border-radius: 9px;
+  line-height: 1.9;
+}
+
+/* ------------------------------------------------- Sprachen (de / en / ar) */
+/* Statuswerte, die je nach Sprache Zahl mit Einheit oder Fließtext sind: Richtung folgt dem Inhalt */
+.bidi-auto { unicode-bidi: plaintext; }
+/* Arabische Buchstaben sind verbunden: keine Sperrung, etwas mehr Zeilenhöhe */
+html[dir="rtl"] body { line-height: 1.6; }
+html[dir="rtl"] .panel h2 { letter-spacing: 0; font-size: 12px; }
+
+@media (max-width: 720px) {
+  .nav-about { display: none; }
+}
+@media (max-width: 480px) {
+  .brand-text { display: none; }
+  .topbar-actions { gap: 4px; }
+  .topbar-actions .nav-explain { padding: 7px 8px; }
+  .explain-panel { padding: 16px; }
+}
+
+/* i18n.css – Umschalter DE | EN | AR und Grundregeln für die arabische Fassung (rechts nach links).
+ * Referenzfassung: C:\dev\Portfolio-Altahhan\tools\demo-i18n\i18n.css – Inhalt ans Ende der css/style.css der Demo
+ * anhängen (oder als css/i18n.css einbinden). Farben kommen aus den Tokens der Demo; die Rückfallwerte greifen,
+ * falls ein Token anders heißt. */
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border, var(--line, rgba(127, 127, 127, .35)));
+  border-radius: 8px;
+  direction: ltr;
+}
+.lang-switch__btn {
+  min-width: 2.4em;
+  padding: .28em .5em;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  cursor: pointer;
+  opacity: .7;
+}
+.lang-switch__btn:hover { opacity: 1; }
+.lang-switch__btn.is-active {
+  opacity: 1;
+  background: var(--hover, rgba(127, 127, 127, .22));
+  outline: 1px solid var(--border, var(--line, rgba(127, 127, 127, .35)));
+}
+.lang-switch__btn:focus-visible { outline: 2px solid var(--accent, #4f8cff); outline-offset: 1px; }
+
+/* ---------------------------------------------------------------- Arabisch */
+html[dir="rtl"] body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif; }
+html[dir="rtl"] { line-height: 1.75; }
+
+/* Zahlen, Formeln, Code, Regler und Eingaben bleiben links nach rechts */
+html[dir="rtl"] input[type="range"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[inputmode="numeric"],
+html[dir="rtl"] input[inputmode="decimal"],
+html[dir="rtl"] output,
+html[dir="rtl"] code,
+html[dir="rtl"] kbd,
+html[dir="rtl"] pre,
+html[dir="rtl"] .formula,
+html[dir="rtl"] .ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] .formula, html[dir="rtl"] pre { text-align: left; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+
+/* Zeichenflächen nie spiegeln */
+canvas, svg.plot, .canvas-wrap { direction: ltr; }
+
+/* ------------------------------------------------- Erklärkasten „So funktioniert es“ */
+.explain-panel h3 { margin: 1em 0 .3em; font-size: .95em; }
+.explain-panel ol { margin: 0; padding-inline-start: 1.4em; }
+.explain-panel li { margin-bottom: .3em; }
+.explain-panel .formula { display: block; margin: .5em 0; overflow-x: auto; }

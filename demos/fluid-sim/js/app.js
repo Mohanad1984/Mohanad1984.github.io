@@ -1,8 +1,10 @@
-/* app.js – Oberfläche, Rendering und Eingabe für die Fluid-Simulation. Benötigt fluid.js (global FluidSim). */
+/* app.js – Oberfläche, Rendering und Eingabe für die Fluid-Simulation. Benötigt fluid.js (global FluidSim)
+ * sowie i18n.js und lang.js (global I18n) für die Texte in Deutsch, Englisch und Arabisch. */
 (function () {
   'use strict';
 
   const { Fluid, curl } = window.FluidSim;
+  const I18n = window.I18n;
 
   /* ------------------------------------------------------------- Elemente */
 
@@ -46,7 +48,7 @@
     dirty: true,
     view: { ox: 0, oy: 0, side: 1, dpr: 1 },
     pointer: null,          // aktive Zieh-Geste
-    msPerStep: 0
+    msPerStep: null         // letzte gemessene Rechenzeit je Schritt (ms), null = noch keine Messung
   };
 
   let fluid = null;
@@ -57,8 +59,12 @@
   /* --------------------------------------------------------------- helper */
 
   const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
-  const fmtDe = (v, digits) => Number(v).toFixed(digits).replace('.', ',');
-  const fmtInt = (v) => Math.round(v).toLocaleString('de-DE');
+  /* Zahlen: Deutsch mit Komma, Englisch und Arabisch mit Punkt – immer westliche Ziffern. */
+  const fmtNum = (v, digits) => {
+    const s = Number(v).toFixed(digits);
+    return I18n.lang() === 'de' ? s.replace('.', ',') : s;
+  };
+  const fmtInt = (v) => Math.round(v).toLocaleString(I18n.lang() === 'de' ? 'de-DE' : 'en-US');
 
   /** RGBA (0–255) als 32-Bit-Pixelwert in der Byte-Reihenfolge der Plattform. */
   function rgba(r, g, b) {
@@ -125,7 +131,7 @@
 
   function setRunning(on) {
     state.running = on;
-    el.play.textContent = on ? '❚❚ Pause' : '▶ Start';
+    el.play.textContent = on ? I18n.t('sim.pause') : I18n.t('sim.start');
     el.play.setAttribute('aria-pressed', String(on));
     if (!on) { el.hudFps.textContent = '–'; }
   }
@@ -218,22 +224,23 @@
 
   /* -------------------------------------------------------------- Regler */
 
-  function setBuoyancy(v) { fluid.buoyancy = v; el.buoy.value = v; el.buoyOut.textContent = fmtDe(v, 1); }
-  function setDissipation(pct) { fluid.dissipation = pct / 100; el.dissip.value = pct; el.dissipOut.textContent = fmtDe(pct, 1) + ' % / Schritt'; }
-  function setVorticity(v) { fluid.vorticity = v; el.vort.value = v; el.vortOut.textContent = fmtDe(v, 2); }
+  function setBuoyancy(v) { fluid.buoyancy = v; el.buoy.value = v; el.buoyOut.textContent = fmtNum(v, 1); }
+  function setDissipation(pct) { fluid.dissipation = pct / 100; el.dissip.value = pct; el.dissipOut.textContent = I18n.t('fluid.dissip.value', { v: fmtNum(pct, 1) }); }
+  function setVorticity(v) { fluid.vorticity = v; el.vort.value = v; el.vortOut.textContent = fmtNum(v, 2); }
+  function showBrush() { el.brushOut.textContent = state.brush === 1 ? I18n.t('tool.brush.one', { n: state.brush }) : I18n.t('tool.brush.many', { n: state.brush }); }
   function setPalette(p) { state.palette = p; el.palette.value = p; state.dirty = true; }
 
   function bindSliders() {
-    el.dt.addEventListener('input', () => { state.dt = Number(el.dt.value); el.dtOut.textContent = fmtDe(state.dt, 2); });
+    el.dt.addEventListener('input', () => { state.dt = Number(el.dt.value); el.dtOut.textContent = fmtNum(state.dt, 2); });
     el.iter.addEventListener('input', () => { fluid.iterations = Number(el.iter.value); el.iterOut.textContent = el.iter.value; });
-    el.omega.addEventListener('input', () => { fluid.omega = Number(el.omega.value); el.omegaOut.textContent = fmtDe(fluid.omega, 2); });
-    el.visc.addEventListener('input', () => { fluid.viscosity = Number(el.visc.value) * 1e-5; el.viscOut.textContent = fmtDe(fluid.viscosity, 5); });
-    el.diff.addEventListener('input', () => { fluid.diffusion = Number(el.diff.value) * 1e-5; el.diffOut.textContent = fmtDe(fluid.diffusion, 5); });
+    el.omega.addEventListener('input', () => { fluid.omega = Number(el.omega.value); el.omegaOut.textContent = fmtNum(fluid.omega, 2); });
+    el.visc.addEventListener('input', () => { fluid.viscosity = Number(el.visc.value) * 1e-5; el.viscOut.textContent = fmtNum(fluid.viscosity, 5); });
+    el.diff.addEventListener('input', () => { fluid.diffusion = Number(el.diff.value) * 1e-5; el.diffOut.textContent = fmtNum(fluid.diffusion, 5); });
     el.dissip.addEventListener('input', () => setDissipation(Number(el.dissip.value)));
     el.vort.addEventListener('input', () => setVorticity(Number(el.vort.value)));
     el.buoy.addEventListener('input', () => setBuoyancy(Number(el.buoy.value)));
     el.force.addEventListener('input', () => { state.force = Number(el.force.value); el.forceOut.textContent = el.force.value; });
-    el.brush.addEventListener('input', () => { state.brush = Number(el.brush.value); el.brushOut.textContent = el.brush.value + (state.brush === 1 ? ' Zelle' : ' Zellen'); });
+    el.brush.addEventListener('input', () => { state.brush = Number(el.brush.value); showBrush(); });
     el.color.addEventListener('input', () => { state.dye = hexToRgb01(el.color.value); });
     el.size.addEventListener('change', () => {
       createFluid(Number(el.size.value));
@@ -367,14 +374,34 @@
     state.dirty = true;
   }
 
+  /** Zahlen der Statusleiste in der aktuellen Sprache schreiben. */
+  function renderHud() {
+    el.hudMass.textContent = fmtInt(fluid.totalDensity());
+    el.hudDiv.textContent = fluid.steps > 0
+      ? fmtNum(fluid.lastDivergenceBefore, 2) + ' → ' + fmtNum(fluid.lastDivergence, 3)
+      : fmtNum(fluid.divergence(), 3);
+    if (state.msPerStep !== null) el.hudMs.textContent = I18n.t('hud.ms', { v: fmtNum(state.msPerStep, 1) });
+  }
+
   function updateHud(now) {
     if (now - lastHud < 250) return;
     lastHud = now;
-    el.hudMass.textContent = fmtInt(fluid.totalDensity());
-    el.hudDiv.textContent = fluid.steps > 0
-      ? fmtDe(fluid.lastDivergenceBefore, 2) + ' → ' + fmtDe(fluid.lastDivergence, 3)
-      : fmtDe(fluid.divergence(), 3);
-    if (stepsAcc > 0) { el.hudMs.textContent = fmtDe(msAcc / stepsAcc, 1) + ' ms'; msAcc = 0; stepsAcc = 0; }
+    if (stepsAcc > 0) { state.msPerStep = msAcc / stepsAcc; msAcc = 0; stepsAcc = 0; }
+    renderHud();
+  }
+
+  /** Alle per JavaScript gesetzten Texte neu schreiben (beim Start und nach jedem Sprachwechsel). */
+  function refreshTexts() {
+    el.play.textContent = state.running ? I18n.t('sim.pause') : I18n.t('sim.start');
+    el.dtOut.textContent = fmtNum(state.dt, 2);
+    el.omegaOut.textContent = fmtNum(fluid.omega, 2);
+    el.viscOut.textContent = fmtNum(fluid.viscosity, 5);
+    el.diffOut.textContent = fmtNum(fluid.diffusion, 5);
+    el.dissipOut.textContent = I18n.t('fluid.dissip.value', { v: fmtNum(Number(el.dissip.value), 1) });
+    el.vortOut.textContent = fmtNum(fluid.vorticity, 2);
+    el.buoyOut.textContent = fmtNum(fluid.buoyancy, 1);
+    showBrush();
+    renderHud();
   }
 
   function loop(now) {
@@ -522,6 +549,8 @@
   /* --------------------------------------------------------------- start */
 
   function init() {
+    I18n.init();            // Sprache festlegen, bevor die Oberfläche ihre ersten Texte setzt
+
     try {
       const saved = localStorage.getItem('fluidsim.theme');
       if (saved === 'light' || saved === 'dark') {
@@ -544,6 +573,8 @@
     bindPointer();
     bindKeyboard();
     applyPreset('wirbel');
+    refreshTexts();
+    I18n.onChange(refreshTexts);
     readStageBg();
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);

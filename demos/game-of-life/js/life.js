@@ -70,13 +70,24 @@
 
   /* ------------------------------------------------------------- RLE */
 
+  /** Stable error codes of parseRLE; the UI translates them (the message stays English for logs and tests). */
+  const RLE_ERRORS = ['text', 'char', 'empty'];
+
+  function rleError(code, message, detail) {
+    const e = new Error(message);
+    e.code = code;
+    if (detail !== undefined) e.detail = detail;
+    return e;
+  }
+
   /**
    * Parses Run Length Encoded patterns (the de-facto standard used by
    * LifeWiki / Golly). Supports "#" comments, the "x = , y = , rule = " header,
    * multi-line bodies and run counts for b, o, $ and "!" as terminator.
+   * Throws an Error with `code` ('text' | 'char' | 'empty') and, for 'char', `detail` (the character).
    */
   function parseRLE(text) {
-    if (typeof text !== 'string') throw new Error('RLE text expected');
+    if (typeof text !== 'string') throw rleError('text', 'RLE text expected');
     let name = null, rule = null, body = '';
     for (const raw of text.split(/\r?\n/)) {
       const line = raw.trim();
@@ -108,10 +119,10 @@
       } else if (/[A-Za-z]/.test(ch)) {
         for (let k = 0; k < n; k++) cells.push([x++, y]);
       } else if (!/\s/.test(ch)) {
-        throw new Error('unexpected character "' + ch + '"');
+        throw rleError('char', 'unexpected character "' + ch + '"', ch);
       }
     }
-    if (!cells.length) throw new Error('pattern is empty');
+    if (!cells.length) throw rleError('empty', 'pattern is empty');
     const b = boundsOf(cells);
     return { name, rule, width: b.w, height: b.h, cells: normalize(cells) };
   }
@@ -285,5 +296,5 @@
     }
   }
 
-  return { Grid, parseRule, parseRLE, toRLE, boundsOf, normalize, rotate, flipH, flipV, DEFAULT_RULE };
+  return { Grid, parseRule, parseRLE, toRLE, boundsOf, normalize, rotate, flipH, flipV, DEFAULT_RULE, RLE_ERRORS };
 }));

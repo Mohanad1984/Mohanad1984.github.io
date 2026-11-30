@@ -1,15 +1,34 @@
 /* app.js – UI, Rendering, Eingabe und Mathe-Panel für Particle Network.
- * Hängt von quadtree.js, particles.js und shapes.js ab. */
+ * Hängt von i18n.js, lang.js, quadtree.js, particles.js und shapes.js ab.
+ *
+ * Sprache: Alle Texte kommen aus js/lang.js. Formeln und Live-Werte bleiben lateinisch und laufen links nach
+ * rechts; nur die erklärenden Sätze wechseln. Nach einem Sprachwechsel setzt refreshLanguage() alles neu,
+ * was JavaScript beschriftet hat – der Zustand der Simulation bleibt unberührt. */
 (function () {
   'use strict';
+
+  I18n.init();   // einmal, bevor die Anwendung ihre ersten Texte setzt
 
   const $ = (id) => document.getElementById(id);
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const SETTINGS_KEY = 'particle-network.settings.v1';
-  const nf0 = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
-  const nf1 = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const nf2 = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const tr = (key, vars) => I18n.t(key, vars);
+
+  /* Zahlformat je Sprache: Deutsch mit Komma, Englisch und Arabisch mit Punkt – immer westliche Ziffern. */
+  let nf0, nf1, nf2;
+  function setLocale() {
+    const german = I18n.lang() === 'de';
+    const loc = german ? 'de-DE' : 'en-US';
+    nf0 = new Intl.NumberFormat(loc, { maximumFractionDigits: 0 });
+    nf1 = new Intl.NumberFormat(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    nf2 = new Intl.NumberFormat(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    Shapes.setDecimalSeparator(german ? ',' : '.');
+  }
+  setLocale();
+
   const val = (s) => `<span class="val">${s}</span>`;
+  /** Wort in einer Formelzeile: bekommt die Schreibrichtung der Sprache, die Formel drumherum bleibt ltr. */
+  const word = (s) => `<span class="ftext" dir="${I18n.dir()}">${s}</span>`;
 
   /* ------------------------------------------------------------ settings */
 
@@ -137,7 +156,7 @@
     else {
       box.hidden = false;
       const h = document.createElement('h3');
-      h.textContent = 'Parameter: ' + shape.name;
+      h.textContent = tr('form.params', { name: tr(shape.nameKey) });
       box.appendChild(h);
       for (const c of shape.controls) {
         const label = document.createElement('label');
@@ -148,7 +167,7 @@
         const top = document.createElement('span');
         top.className = 'field-label';
         const name = document.createElement('span');
-        name.textContent = c.label;
+        name.textContent = tr(c.labelKey);
         top.appendChild(name); top.appendChild(out);
         const input = document.createElement('input');
         input.type = 'range'; input.min = c.min; input.max = c.max; input.step = c.step; input.value = p[c.key];
@@ -171,7 +190,7 @@
     presets.hidden = list.length === 0;
     for (const pr of list) {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'btn btn-sm'; b.textContent = pr.name;
+      b.type = 'button'; b.className = 'btn btn-sm'; b.textContent = tr(pr.nameKey);
       b.addEventListener('click', () => {
         opts.shapeParams[shape.id] = Object.assign({}, pr.params);
         renderShapeControls();
@@ -179,7 +198,7 @@
         saveSettings();
         if (!running) draw();
         updateMath(true);
-        toast(`Superformel: ${pr.name}`);
+        toast(tr('toast.preset', { name: tr(pr.nameKey) }));
       });
       presets.appendChild(b);
     }
@@ -417,12 +436,15 @@
   function dampingNote(k, c) {
     const crit = Particles.criticalDamping(k);
     let state;
-    if (Math.abs(c - crit) < 0.05 * crit) state = '≈ kritisch gedämpft';
-    else if (c < crit) state = 'unterdämpft – schwingt über';
-    else state = 'überdämpft – kriecht ans Ziel';
-    return `2√k = ${nf1.format(crit)} → ${state}.`;
+    if (Math.abs(c - crit) < 0.05 * crit) state = tr('math.spring.critical');
+    else if (c < crit) state = tr('math.spring.under');
+    else state = tr('math.spring.over');
+    return tr('math.spring.note', { crit: nf1.format(crit), state });
   }
 
+  /* Die acht Karten: Die Formelzeile (.formula) bleibt lateinisch und links nach rechts, einzelne Wörter darin
+   * stehen in word(…). Die Notiz darunter (.note) ist ein Satz in der gewählten Sprache; seine Formelstücke
+   * sind im Wörterbuch als <span class="ltr"> gekapselt. Eingesetzt werden nur Zahlen und eigene Texte. */
   function updateMath(force) {
     if (!opts.showMath && !force) return;
     const st = sys.stats, p = sys.params, n = sys.n;
@@ -435,12 +457,12 @@
       const dx = Math.abs(pos[2 * pair.j] - pos[2 * pair.i]), dy = Math.abs(pos[2 * pair.j + 1] - pos[2 * pair.i + 1]);
       const nfD = pair.d < 10 ? nf1 : nf0;   // kleine Abstände mit einer Nachkommastelle, sonst wirkt „0² + 0² = 0,3“ falsch
       $('m-dist').innerHTML = `d = √(Δx² + Δy²) = √(${val(nfD.format(dx))}² + ${val(nfD.format(dy))}²) = ${val(nf1.format(pair.d))} px`;
-      $('m-dist-note').textContent = pair.hovered
-        ? `Partikel #${pair.i} und sein nächster Nachbar #${pair.j}.`
-        : `Zuletzt berechnetes Paar #${pair.i} – #${pair.j}. Zeige auf ein Partikel für sein nächstes Paar.`;
+      $('m-dist-note').innerHTML = pair.hovered
+        ? tr('math.dist.note.hover', { i: pair.i, j: pair.j })
+        : tr('math.dist.note.last', { i: pair.i, j: pair.j });
     } else {
-      $('m-dist').innerHTML = 'd = √(Δx² + Δy²) — <span class="dim">kein Paar unter d<sub>max</sub></span>';
-      $('m-dist-note').textContent = pair && pair.hovered ? `Partikel #${pair.i} hat gerade keinen Nachbarn unter d_max.` : 'Zeige auf ein Partikel – dann für sein nächstes Paar.';
+      $('m-dist').innerHTML = `d = √(Δx² + Δy²) — <span class="dim">${word(tr('math.dist.nopair'))}</span>`;
+      $('m-dist-note').innerHTML = pair && pair.hovered ? tr('math.dist.note.none', { i: pair.i }) : tr('math.dist.note.idle');
     }
 
     // Deckkraft
@@ -458,38 +480,46 @@
 
     // Paare
     const brute = Particles.pairCount(n);
-    $('m-pairs').innerHTML = `n(n−1)/2 = ${val(nf0.format(n))}·${val(nf0.format(n - 1))}/2 = ${val(nf0.format(brute))} Prüfungen (Brute-Force)`;
-    $('m-pairs-note').textContent = opts.search === 'quadtree'
-      ? `Quadtree-Kandidaten tatsächlich: ${nf0.format(st.checks)} (${brute ? nf1.format(100 * st.checks / brute) : '0'} %) → ${nf0.format(st.links)} Verbindungen.`
-      : `Brute-Force aktiv: ${nf0.format(st.checks)} Prüfungen → ${nf0.format(st.links)} Verbindungen. Quadtree bräuchte grob n·log₂n ≈ ${nf0.format(n * Math.log2(Math.max(2, n)))}.`;
+    $('m-pairs').innerHTML = `n(n−1)/2 = ${val(nf0.format(n))}·${val(nf0.format(n - 1))}/2 = ${val(nf0.format(brute))} ${word(tr('math.pairs.checks'))}`;
+    $('m-pairs-note').innerHTML = opts.search === 'quadtree'
+      ? tr('math.pairs.note.quadtree', { checks: nf0.format(st.checks), pct: brute ? nf1.format(100 * st.checks / brute) : '0', links: nf0.format(st.links) })
+      : tr('math.pairs.note.brute', { checks: nf0.format(st.checks), links: nf0.format(st.links), est: nf0.format(n * Math.log2(Math.max(2, n))) });
 
     // Mauskraft
     if (Number.isFinite(st.mouseForce)) {
       $('m-mouse').innerHTML = `F = R / max(d, d<sub>min</sub>) = ${val(nf0.format(p.mouseRadius))}/${val(nf0.format(Math.max(st.mouseDist, p.mouseMinDist)))} = ${val(nf1.format(st.mouseForce))}`;
     } else {
-      $('m-mouse').innerHTML = `F = R / max(d, d<sub>min</sub>) = ${val(nf0.format(p.mouseRadius))}/— <span class="dim">(${opts.mouseMode === 'off' ? 'Maus aus' : 'Maus nicht gedrückt'})</span>`;
+      const why = opts.mouseMode === 'off' ? tr('math.mouse.off') : tr('math.mouse.idle');
+      $('m-mouse').innerHTML = `F = R / max(d, d<sub>min</sub>) = ${val(nf0.format(p.mouseRadius))}/— <span class="dim">${word('(' + why + ')')}</span>`;
     }
 
     // Reibung
     const f = p.friction, half = Particles.frictionHalfLife(f);
-    $('m-friction').innerHTML = `v<sub>n+1</sub> = ${val(nf2.format(f))}·v<sub>n</sub>, &nbsp; n<sub>½</sub> = ln 0,5 / ln ${val(nf2.format(f))} = ${val(Number.isFinite(half) ? nf1.format(half) : '∞')} Frames`;
-    $('m-friction-note').textContent = `Pro Frame dt: Faktor f^(60·dt) = ${nf2.format(f)}^(${lastDt ? nf2.format(60 * lastDt) : '1,00'}) – bildratenunabhängig.`;
+    $('m-friction').innerHTML = `v<sub>n+1</sub> = ${val(nf2.format(f))}·v<sub>n</sub>, &nbsp; n<sub>½</sub> = ln ${nf1.format(0.5)} / ln ${val(nf2.format(f))} = ${val(Number.isFinite(half) ? nf1.format(half) : '∞')} ${word(tr('math.friction.frames'))}`;
+    $('m-friction-note').innerHTML = tr('math.friction.note', { f: nf2.format(f), e: nf2.format(lastDt ? 60 * lastDt : 1) });
 
     // Feder
     const s = p.shapeStrength;
     $('m-spring').innerHTML = `F = −s·k(x − x₀) − c·v = −${val(nf2.format(s))}·${val(nf0.format(p.springK))}(x − x₀) − ${val(nf1.format(p.springC))}·v`;
-    $('m-spring-note').textContent = s > 0 ? dampingNote(p.springK, p.springC) : 'Formstärke 0 – die Feder ist aus, das Netz fliegt frei. ' + dampingNote(p.springK, p.springC);
+    $('m-spring-note').innerHTML = (s > 0 ? '' : tr('math.spring.off') + ' ') + dampingNote(p.springK, p.springC);
 
-    // Kurve
-    const shape = currentShape();
-    $('m-curve-name').textContent = shape.name;
-    $('m-curve').innerHTML = shape.formulaHtml(shapeParams());
-    $('m-curve-note').innerHTML = `Partikel i bekommt den Zielpunkt bei t<sub>i</sub> = i/n · Periode, n = ${nf0.format(n)}, Periode = ${Shapes.fmt(shape.period(shapeParams()) / Math.PI, 2)}π` +
-      (s > 0 ? '.' : ' – erhöhe die Formstärke, damit die Kurve wirkt.');
+    // Kurve: Formel aus shapes.js (lateinisch), Name und Zusatz (Blätterzahl, Periode) aus dem Wörterbuch
+    const shape = currentShape(), sp = shapeParams();
+    const info = shape.info(sp);
+    $('m-curve-name').textContent = tr(shape.nameKey);
+    $('m-curve').innerHTML = shape.formulaHtml(sp) + (info ? ` &nbsp;·&nbsp; ${word(tr(info.key, info.vars))}` : '');
+    $('m-curve-note').innerHTML = tr('math.curve.note', { n: nf0.format(n), T: Shapes.fmt(shape.period(sp) / Math.PI, 2) }) +
+      (s > 0 ? '' : ' ' + tr('math.curve.hint'));
 
     // Leistung
-    $('m-perf').innerHTML = `${val(running && fpsEma ? nf0.format(fpsEma) : '—')} fps · ${val(frameEma ? nf1.format(frameEma) : '—')} ms/Frame · Schritt ${val(stepEma ? nf1.format(stepEma) : '—')} ms`;
-    $('m-perf-note').textContent = lastDt ? `dt = ${nf1.format(lastDt * 1000)} ms → x ← x + v·dt; bei 60 Hz wäre dt = 16,7 ms.` : 'dt wird pro Frame gemessen; die Bewegung ist bildratenunabhängig.';
+    $('m-perf').innerHTML = tr('math.perf.formula', {
+      fps: val(running && fpsEma ? nf0.format(fpsEma) : '—'),
+      frame: val(frameEma ? nf1.format(frameEma) : '—'),
+      step: val(stepEma ? nf1.format(stepEma) : '—')
+    });
+    $('m-perf-note').innerHTML = lastDt
+      ? tr('math.perf.note.dt', { dt: nf1.format(lastDt * 1000), ref: nf1.format(1000 / 60) })
+      : tr('math.perf.note.idle');
   }
 
   /* ---------------------------------------------------------------- loop */
@@ -520,11 +550,14 @@
     if (mathTimer >= 250) { mathTimer = 0; updateMath(false); }
   }
 
+  function setPlayLabel() {
+    $('btn-play').textContent = running ? tr('sim.pause') : tr('sim.start');
+  }
+
   function setRunning(on) {
     running = on;
-    const btn = $('btn-play');
-    btn.textContent = on ? '❚❚ Pause' : '▶ Start';
-    btn.setAttribute('aria-pressed', String(on));
+    setPlayLabel();
+    $('btn-play').setAttribute('aria-pressed', String(on));
     if (!on) { fpsEma = 0; updateHud(true); updateMath(true); }
   }
 
@@ -542,10 +575,13 @@
 
   /* ------------------------------------------------------------ controls */
 
+  const rangeOutputs = [];   // Anzeigen der Regler – nach einem Sprachwechsel im neuen Zahlformat neu setzen
+
   function bindRange(id, key, fmt, onChange) {
     const input = $(id), out = $(id + '-out');
     input.value = opts[key];
     const show = () => { if (out) out.textContent = fmt(opts[key]); };
+    rangeOutputs.push(show);
     show();
     input.addEventListener('input', () => {
       opts[key] = parseFloat(input.value);
@@ -611,10 +647,34 @@
       a.href = url; a.download = name;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast(`PNG gespeichert: ${name}`);
+      toast(tr('toast.png', { name }));
     };
-    if (canvas.toBlob) canvas.toBlob((b) => b ? finish(b) : toast('Export fehlgeschlagen', true), 'image/png');
-    else toast('Export wird von diesem Browser nicht unterstützt', true);
+    if (canvas.toBlob) canvas.toBlob((b) => b ? finish(b) : toast(tr('toast.export.failed'), true), 'image/png');
+    else toast(tr('toast.export.unsupported'), true);
+  }
+
+  /** Auswahlliste der Zielkurven: beim Start füllen, nach einem Sprachwechsel nur die Beschriftung tauschen. */
+  function fillShapeOptions() {
+    const sel = $('shape');
+    Shapes.SHAPE_ORDER.forEach((id, k) => {
+      let o = sel.options[k];
+      if (!o) { o = document.createElement('option'); o.value = id; sel.appendChild(o); }
+      o.textContent = `${k + 1} · ${tr(Shapes.SHAPES[id].nameKey)}`;
+    });
+    sel.value = opts.shape;
+  }
+
+  /** Nach einem Sprachwechsel: alles neu beschriften, was JavaScript gesetzt hat. Die Simulation läuft weiter. */
+  function refreshLanguage() {
+    setLocale();
+    setPlayLabel();
+    rangeOutputs.forEach((show) => show());
+    fillShapeOptions();
+    renderShapeControls();
+    $('toast').classList.remove('show');
+    draw();              // Abstandszahlen an den Linien im neuen Zahlformat
+    updateHud(true);
+    updateMath(true);    // Karten sofort in der neuen Sprache; der 250-ms-Takt läuft unverändert weiter
   }
 
   function bindControls() {
@@ -648,7 +708,7 @@
     bindSegmented(['walls-bounce', 'walls-wrap'], 'walls', ['bounce', 'wrap'], syncParams);
     bindSegmented(['search-quadtree', 'search-brute'], 'search', ['quadtree', 'brute'], () => {
       syncParams(); sys.computeLinks();
-      if (opts.search === 'brute' && sys.n >= 1000) toast(`Brute-Force mit ${nf0.format(sys.n)} Partikeln: ${nf0.format(Particles.pairCount(sys.n))} Prüfungen pro Frame`);
+      if (opts.search === 'brute' && sys.n >= 1000) toast(tr('toast.brute', { n: nf0.format(sys.n), pairs: nf0.format(Particles.pairCount(sys.n)) }));
     });
 
     bindCheck('show-lines', 'showLines');
@@ -665,12 +725,7 @@
     colour.addEventListener('change', () => { opts.colour = colour.value; saveSettings(); if (!running) draw(); });
 
     const shapeSel = $('shape');
-    Shapes.SHAPE_ORDER.forEach((id, k) => {
-      const o = document.createElement('option');
-      o.value = id; o.textContent = `${k + 1} · ${Shapes.SHAPES[id].name}`;
-      shapeSel.appendChild(o);
-    });
-    shapeSel.value = opts.shape;
+    fillShapeOptions();
     shapeSel.addEventListener('change', () => setShape(shapeSel.value));
     renderShapeControls();
 
@@ -678,7 +733,7 @@
     seed.value = String(opts.seed);
     const applySeed = () => {
       const v = seed.value.trim();
-      if (!/^-?\d+$/.test(v)) { toast('Seed muss eine ganze Zahl sein', true); return; }
+      if (!/^-?\d+$/.test(v)) { toast(tr('toast.seed'), true); return; }
       opts.seed = parseInt(v, 10) >>> 0;
       seed.value = String(opts.seed);
       saveSettings();
@@ -708,7 +763,7 @@
       if (/^[1-6]$/.test(key)) {
         const id = Shapes.SHAPE_ORDER[parseInt(key, 10) - 1];
         setShape(id);
-        toast(`Kurve: ${Shapes.SHAPES[id].name}` + (opts.strength <= 0 ? ' – Formstärke erhöhen, damit sie wirkt' : ''));
+        toast(tr('toast.curve', { name: tr(Shapes.SHAPES[id].nameKey) }) + (opts.strength <= 0 ? tr('toast.curve.hint') : ''));
       }
     });
   }
@@ -754,6 +809,7 @@
     resizeCanvas();
     respawn();
     setRunning(true);
+    I18n.onChange(refreshLanguage);
     requestAnimationFrame(frame);
   }
 

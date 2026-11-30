@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de" dir="ltr" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,13 +12,15 @@
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#top" aria-label="Reaktions-Diffusion">
+  <a class="brand" href="#top" aria-label="Reaktions-Diffusion" data-i18n-attr="aria-label:brand.aria">
     <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="6"/><circle cx="21" cy="20" r="7"/><circle cx="9" cy="24" r="3"/></svg>
-    <span class="brand-text">Reaktions-<strong>Diffusion</strong></span>
+    <span class="brand-text" data-i18n-html="brand.html">Reaktions-<strong>Diffusion</strong></span>
   </a>
   <nav class="topbar-actions">
-    <a class="btn btn-ghost" href="#about">Über</a>
-    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Design umschalten">☾</button>
+    <a class="btn btn-ghost nav-explain" href="#explain" data-i18n="nav.explain">So funktioniert es</a>
+    <a class="btn btn-ghost nav-about" href="#about-text" data-i18n="nav.about">Über</a>
+    <div data-lang-switch></div>
+    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Design umschalten" data-i18n-attr="title:theme.title;aria-label:theme.aria">☾</button>
   </nav>
 </header>
 
@@ -26,60 +28,60 @@
   <aside class="sidebar">
 
     <section class="panel">
-      <h2>Simulation</h2>
+      <h2 data-i18n="sim.heading">Simulation</h2>
       <div class="btn-row">
         <button id="btn-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false">▶ Start</button>
-        <button id="btn-step" class="btn" type="button" title="Ein Schritt (N)">Schritt</button>
-        <button id="btn-clear" class="btn" type="button" title="Alles leeren: A = 1, B = 0 (C)">Leeren</button>
-        <button id="btn-center" class="btn" type="button" title="Leeren und Quadrat in der Mitte säen">Mitte</button>
-        <button id="btn-random" class="btn" type="button" title="Leeren und zufällige Sprenkel säen (R)">Zufall</button>
+        <button id="btn-step" class="btn" type="button" title="Ein Schritt (N)" data-i18n="sim.step" data-i18n-attr="title:sim.step.title">Schritt</button>
+        <button id="btn-clear" class="btn" type="button" title="Alles leeren: A = 1, B = 0 (C)" data-i18n="sim.clear" data-i18n-attr="title:sim.clear.title">Leeren</button>
+        <button id="btn-center" class="btn" type="button" title="Leeren und Quadrat in der Mitte säen" data-i18n="sim.center" data-i18n-attr="title:sim.center.title">Mitte</button>
+        <button id="btn-random" class="btn" type="button" title="Leeren und zufällige Sprenkel säen (R)" data-i18n="sim.random" data-i18n-attr="title:sim.random.title">Zufall</button>
       </div>
       <label class="field">
-        <span class="field-label"><span>Schritte pro Bild</span> <output id="steps-out">8</output></span>
+        <span class="field-label"><span data-i18n="sim.steps">Schritte pro Bild</span> <output id="steps-out">8</output></span>
         <input id="steps" type="range" min="1" max="30" step="1" value="8">
       </label>
       <label class="field">
-        <span class="field-label"><span>Zufallsdichte</span> <output id="density-out">2,0 %</output></span>
+        <span class="field-label"><span data-i18n="sim.density">Zufallsdichte</span> <output id="density-out">2,0 %</output></span>
         <input id="density" type="range" min="0.1" max="10" step="0.1" value="2">
       </label>
     </section>
 
     <section class="panel">
-      <h2>Parameter</h2>
+      <h2 data-i18n="params.heading">Parameter</h2>
       <label class="field">
-        <span class="field-label">Muster-Vorlage</span>
+        <span class="field-label" data-i18n="params.preset">Muster-Vorlage</span>
         <select id="preset"></select>
       </label>
       <label class="field">
-        <span class="field-label"><span>Zufuhr <i>f</i> (feed)</span> <output id="feed-out">0.0545</output></span>
+        <span class="field-label"><span data-i18n-html="params.feed">Zufuhr <i>f</i> (feed)</span> <output id="feed-out">0.0545</output></span>
         <input id="feed" type="range" min="0" max="0.1" step="0.0005" value="0.0545">
       </label>
       <label class="field">
-        <span class="field-label"><span>Abbau <i>k</i> (kill)</span> <output id="kill-out">0.0620</output></span>
+        <span class="field-label"><span data-i18n-html="params.kill">Abbau <i>k</i> (kill)</span> <output id="kill-out">0.0620</output></span>
         <input id="kill" type="range" min="0" max="0.1" step="0.0005" value="0.062">
       </label>
       <div class="field">
-        <span class="field-label"><span>Karte (<i>f</i> → rechts, <i>k</i> → oben)</span> <output id="map-out" class="muted"></output></span>
-        <canvas id="map" class="map" width="300" height="180" aria-label="Parameterkarte: Klick wählt f und k"></canvas>
+        <span class="field-label"><span data-i18n-html="map.label">Karte (<i>f</i> → rechts, <i>k</i> → oben)</span> <span id="map-out" class="map-out muted"></span></span>
+        <canvas id="map" class="map" width="300" height="180" aria-label="Parameterkarte: Klick wählt f und k" data-i18n-attr="aria-label:map.aria"></canvas>
       </div>
       <label class="field">
-        <span class="field-label"><span>Diffusion <i>D<sub>A</sub></i></span> <output id="da-out">1.00</output></span>
+        <span class="field-label"><span data-i18n-html="params.da">Diffusion <i>D<sub>A</sub></i></span> <output id="da-out">1.00</output></span>
         <input id="da" type="range" min="0" max="1.5" step="0.01" value="1">
       </label>
       <label class="field">
-        <span class="field-label"><span>Diffusion <i>D<sub>B</sub></i></span> <output id="db-out">0.50</output></span>
+        <span class="field-label"><span data-i18n-html="params.db">Diffusion <i>D<sub>B</sub></i></span> <output id="db-out">0.50</output></span>
         <input id="db" type="range" min="0" max="1.5" step="0.01" value="0.5">
       </label>
       <label class="field">
-        <span class="field-label"><span>Zeitschritt <i>dt</i></span> <output id="dt-out">1.00</output></span>
+        <span class="field-label"><span data-i18n-html="params.dt">Zeitschritt <i>dt</i></span> <output id="dt-out">1.00</output></span>
         <input id="dt" type="range" min="0.5" max="1.2" step="0.01" value="1">
       </label>
     </section>
 
     <section class="panel">
-      <h2>Raster &amp; Darstellung</h2>
+      <h2 data-i18n="grid.heading">Raster &amp; Darstellung</h2>
       <label class="field">
-        <span class="field-label">Rastergröße</span>
+        <span class="field-label" data-i18n="grid.size">Rastergröße</span>
         <select id="size">
           <option value="128">128 × 128</option>
           <option value="256" selected>256 × 256</option>
@@ -87,88 +89,116 @@
           <option value="512">512 × 512</option>
         </select>
       </label>
-      <label class="check"><input id="wrap" type="checkbox" checked> <span>Ränder verbinden (Torus)</span></label>
+      <label class="check"><input id="wrap" type="checkbox" checked> <span data-i18n-html="grid.wrap">Ränder verbinden (Torus)</span></label>
       <label class="field">
-        <span class="field-label">Palette</span>
+        <span class="field-label" data-i18n="grid.palette">Palette</span>
         <select id="palette"></select>
       </label>
       <label class="field">
-        <span class="field-label">Farbquelle</span>
+        <span class="field-label" data-i18n="grid.source">Farbquelle</span>
         <select id="source">
-          <option value="B" selected>Konzentration B</option>
-          <option value="AB">Differenz A − B</option>
-          <option value="A">Konzentration A (invertiert)</option>
+          <option value="B" selected data-i18n="source.b">Konzentration B</option>
+          <option value="AB" data-i18n="source.ab">Differenz A − B</option>
+          <option value="A" data-i18n="source.a">Konzentration A (invertiert)</option>
         </select>
       </label>
-      <label class="check"><input id="smooth" type="checkbox"> <span>Weich skalieren</span></label>
+      <label class="check"><input id="smooth" type="checkbox"> <span data-i18n="grid.smooth">Weich skalieren</span></label>
     </section>
 
     <section class="panel">
-      <h2>Pinsel</h2>
+      <h2 data-i18n="brush.heading">Pinsel</h2>
       <label class="field">
-        <span class="field-label"><span>Pinselgröße</span> <output id="brush-out">6</output></span>
+        <span class="field-label"><span data-i18n="brush.size">Pinselgröße</span> <output id="brush-out">6</output></span>
         <input id="brush" type="range" min="1" max="30" step="1" value="6">
       </label>
-      <p class="muted small">Linke Maustaste malt B, rechte Maustaste oder <kbd>Shift</kbd> löscht (B = 0, A = 1). Malen funktioniert auch während die Simulation läuft.</p>
+      <p class="muted small" data-i18n-html="brush.hint">Linke Maustaste malt B, rechte Maustaste oder <kbd>Shift</kbd> löscht (B = 0, A = 1). Malen funktioniert auch während die Simulation läuft.</p>
     </section>
 
   </aside>
 
   <section class="stage" id="stage">
-    <canvas id="view" tabindex="0" aria-label="Simulationsfläche – malen mit der Maus"></canvas>
+    <canvas id="view" tabindex="0" aria-label="Simulationsfläche – malen mit der Maus" data-i18n-attr="aria-label:stage.aria"></canvas>
     <div class="hud">
-      <span class="chip">Gen <b id="hud-gen">0</b></span>
-      <span class="chip"><b id="hud-fps">–</b> FPS</span>
-      <span class="chip"><b id="hud-gps">–</b> Gen/s</span>
-      <span class="chip">f <b id="hud-feed">0.0545</b> · k <b id="hud-kill">0.0620</b></span>
-      <span class="chip chip-hint">Ziehen malt · Rechts/Shift löscht · Leertaste Start/Pause</span>
+      <span class="chip"><span data-i18n="hud.gen">Gen</span> <b id="hud-gen">0</b></span>
+      <span class="chip"><b id="hud-fps">–</b> <span data-i18n="hud.fps">FPS</span></span>
+      <span class="chip"><b id="hud-gps">–</b> <span data-i18n="hud.gps">Gen/s</span></span>
+      <span class="chip ltr">f <b id="hud-feed">0.0545</b> · k <b id="hud-kill">0.0620</b></span>
+      <span class="chip chip-hint" data-i18n-html="hud.hint">Ziehen malt · Rechts/Shift löscht · Leertaste Start/Pause</span>
     </div>
   </section>
 </main>
 
 <section class="about" id="about">
   <div class="about-inner">
-    <h2>Über Reaktions-Diffusion</h2>
-    <p>Reaktions-Diffusions-Systeme beschreiben, wie sich chemische Stoffe gleichzeitig ausbreiten (Diffusion) und ineinander umwandeln (Reaktion). Alan Turing schlug 1952 vor, dass solche Systeme die Muster auf Tierfellen, Fischen und Muscheln erklären könnten. Das Gray-Scott-Modell (1984) ist die bekannteste spielbare Variante: zwei Stoffe <i>A</i> und <i>B</i> auf einem Raster, <i>A</i> wird ständig nachgefüllt, <i>B</i> frisst <i>A</i> und wird gleichzeitig abgebaut.</p>
-    <div class="formula">
+
+    <section class="explain-panel" id="explain" aria-labelledby="explain-title">
+      <h2 id="explain-title" data-i18n="explain.title">So funktioniert es</h2>
+
+      <h3 data-i18n="explain.idea.h">Die Idee</h3>
+      <p data-i18n-html="explain.idea">Zwei chemische Stoffe <i>A</i> und <i>B</i> liegen auf einer Fläche. <i>B</i> „frisst“ <i>A</i>, um sich zu vermehren, und beide breiten sich aus wie Tinte im Wasser, aber unterschiedlich schnell. Aus diesem Wettstreit entstehen Flecken und Streifen wie auf dem Fell von Leopard und Zebra. So erklärte Alan Turing die Muster der Tiere.</p>
+
+      <h3 data-i18n="explain.steps.h">So arbeitet der Algorithmus</h3>
+      <ol>
+        <li data-i18n-html="explain.step1">Jede Zelle des Rasters speichert zwei Zahlen: wie viel <i>A</i> und wie viel <i>B</i> dort liegt.</li>
+        <li data-i18n-html="explain.step2"><strong>Diffusion:</strong> Jede Zelle nähert sich dem Durchschnitt ihrer Nachbarn an.</li>
+        <li data-i18n-html="explain.step3"><strong>Reaktion:</strong> Ein Teilchen <i>A</i> und zwei Teilchen <i>B</i> werden zu drei Teilchen <i>B</i>.</li>
+        <li data-i18n-html="explain.step4"><strong>Zufuhr und Abbau:</strong> <i>A</i> wird mit der Rate <i>f</i> nachgefüllt, <i>B</i> mit der Rate <i>f</i> + <i>k</i> entfernt. Dann beginnt der nächste Schritt.</li>
+      </ol>
+
+      <h3 data-i18n="explain.math.h">Die Mathematik dahinter</h3>
+      <div class="formula" dir="ltr">
+        <div><i>A</i>′ = <i>A</i> + (<i>D<sub>A</sub></i>·∇²<i>A</i> − <i>A</i>·<i>B</i>² + <i>f</i>·(1 − <i>A</i>))·<i>dt</i></div>
+        <div><i>B</i>′ = <i>B</i> + (<i>D<sub>B</sub></i>·∇²<i>B</i> + <i>A</i>·<i>B</i>² − (<i>f</i> + <i>k</i>)·<i>B</i>)·<i>dt</i></div>
+      </div>
+      <p data-i18n-html="explain.math">Das ist ein Rechenschritt für jede Zelle; <i>A</i>′ und <i>B</i>′ sind die neuen Werte. Das Zeichen ∇² (Laplace) heißt einfach: Durchschnitt der Nachbarn minus eigener Wert. Schon eine kleine Änderung an <i>f</i> und <i>k</i> macht aus Flecken Streifen oder ein Labyrinth.</p>
+
+      <h3 data-i18n="explain.try.h">Ausprobieren</h3>
+      <p data-i18n-html="explain.try">Wählen Sie unter „Muster-Vorlage“ ein Muster, drücken Sie „Start“ und malen Sie mit der Maus auf die Fläche: Sie fügen <i>B</i> hinzu, und das Muster wächst von dort aus. Klicken Sie danach in die Karte, um <i>f</i> und <i>k</i> zu verschieben.</p>
+    </section>
+
+    <h2 id="about-text" data-i18n="about.title">Über Reaktions-Diffusion</h2>
+    <p data-i18n-html="about.p1">Reaktions-Diffusions-Systeme beschreiben, wie sich chemische Stoffe gleichzeitig ausbreiten (Diffusion) und ineinander umwandeln (Reaktion). Alan Turing schlug 1952 vor, dass solche Systeme die Muster auf Tierfellen, Fischen und Muscheln erklären könnten. Das Gray-Scott-Modell (1984) ist die bekannteste spielbare Variante: zwei Stoffe <i>A</i> und <i>B</i> auf einem Raster, <i>A</i> wird ständig nachgefüllt, <i>B</i> frisst <i>A</i> und wird gleichzeitig abgebaut.</p>
+    <div class="formula" dir="ltr">
       <div>∂<i>A</i>/∂<i>t</i> = <i>D<sub>A</sub></i> ∇²<i>A</i> − <i>A</i>·<i>B</i>² + <i>f</i>·(1 − <i>A</i>)</div>
       <div>∂<i>B</i>/∂<i>t</i> = <i>D<sub>B</sub></i> ∇²<i>B</i> + <i>A</i>·<i>B</i>² − (<i>k</i> + <i>f</i>)·<i>B</i></div>
     </div>
     <ul class="rules">
-      <li><b>Zufuhr <i>f</i></b> (feed) füllt <i>A</i> bis zum Wert 1 nach – je höher, desto mehr „Nahrung“ für <i>B</i>.</li>
-      <li><b>Abbau <i>k</i></b> (kill) entfernt <i>B</i> – je höher, desto schneller sterben Strukturen ab.</li>
-      <li>Der Term <i>A</i>·<i>B</i>² ist die Reaktion: zwei <i>B</i> wandeln ein <i>A</i> in ein weiteres <i>B</i> um.</li>
-      <li><i>D<sub>A</sub></i> &gt; <i>D<sub>B</sub></i> ist entscheidend: nur wenn <i>A</i> schneller diffundiert als <i>B</i>, entstehen stabile Muster.</li>
+      <li data-i18n-html="about.rule1"><b>Zufuhr <i>f</i></b> (feed) füllt <i>A</i> bis zum Wert 1 nach – je höher, desto mehr „Nahrung“ für <i>B</i>.</li>
+      <li data-i18n-html="about.rule2"><b>Abbau <i>k</i></b> (kill) entfernt <i>B</i> – je höher, desto schneller sterben Strukturen ab.</li>
+      <li data-i18n-html="about.rule3">Der Term <i>A</i>·<i>B</i>² ist die Reaktion: zwei <i>B</i> wandeln ein <i>A</i> in ein weiteres <i>B</i> um.</li>
+      <li data-i18n-html="about.rule4"><i>D<sub>A</sub></i> &gt; <i>D<sub>B</sub></i> ist entscheidend: nur wenn <i>A</i> schneller diffundiert als <i>B</i>, entstehen stabile Muster.</li>
     </ul>
-    <p>Winzige Änderungen an <i>f</i> und <i>k</i> kippen das System von Korallen zu sich teilenden Zellen, Streifen, Spiralen oder vollständigem Chaos. Klicken Sie in die Karte in der Seitenleiste, um den Parameterraum zu erkunden.</p>
+    <p data-i18n-html="about.p2">Winzige Änderungen an <i>f</i> und <i>k</i> kippen das System von Korallen zu sich teilenden Zellen, Streifen, Spiralen oder vollständigem Chaos. Klicken Sie in die Karte in der Seitenleiste, um den Parameterraum zu erkunden.</p>
 
     <div class="about-cols">
       <div>
-        <h3>Tastenkürzel</h3>
+        <h3 data-i18n="keys.title">Tastenkürzel</h3>
         <table class="shortcuts">
-          <tr><td><kbd>Space</kbd></td><td>Start / Pause</td></tr>
-          <tr><td><kbd>N</kbd></td><td>Ein Schritt</td></tr>
-          <tr><td><kbd>C</kbd></td><td>Leeren (A = 1, B = 0)</td></tr>
-          <tr><td><kbd>R</kbd></td><td>Zufällige Sprenkel säen</td></tr>
-          <tr><td><kbd>M</kbd></td><td>Quadrat in der Mitte säen</td></tr>
-          <tr><td><kbd>1</kbd> … <kbd>8</kbd></td><td>Vorlage wählen</td></tr>
-          <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Pinsel kleiner / größer</td></tr>
+          <tr><td><kbd>Space</kbd></td><td data-i18n="keys.space">Start / Pause</td></tr>
+          <tr><td><kbd>N</kbd></td><td data-i18n="keys.n">Ein Schritt</td></tr>
+          <tr><td><kbd>C</kbd></td><td data-i18n-html="keys.c">Leeren (A = 1, B = 0)</td></tr>
+          <tr><td><kbd>R</kbd></td><td data-i18n="keys.r">Zufällige Sprenkel säen</td></tr>
+          <tr><td><kbd>M</kbd></td><td data-i18n="keys.m">Quadrat in der Mitte säen</td></tr>
+          <tr><td><kbd>1</kbd> … <kbd>8</kbd></td><td data-i18n="keys.digits">Vorlage wählen</td></tr>
+          <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td data-i18n="keys.brackets">Pinsel kleiner / größer</td></tr>
         </table>
       </div>
       <div>
-        <h3>Unter der Haube</h3>
+        <h3 data-i18n="tech.title">Unter der Haube</h3>
         <ul class="tech">
-          <li>Zwei <code>Float32Array</code>-Felder je Stoff, doppelt gepuffert; ein Zeitschritt ist eine einzige enge Schleife mit 9-Punkt-Laplace-Operator (Mitte −1, orthogonal 0,2, diagonal 0,05).</li>
-          <li>Die Simulation wird in ein <code>ImageData</code> der Rastergröße geschrieben und per <code>drawImage</code> DPR-genau auf die Bühne skaliert.</li>
-          <li>Die Engine (<code>js/grayscott.js</code>) ist DOM-frei und mit <code>node:test</code> abgedeckt.</li>
+          <li data-i18n-html="tech.li1">Zwei <code>Float32Array</code>-Felder je Stoff, doppelt gepuffert; ein Zeitschritt ist eine einzige enge Schleife mit 9-Punkt-Laplace-Operator (Mitte −1, orthogonal 0,2, diagonal 0,05).</li>
+          <li data-i18n-html="tech.li2">Die Simulation wird in ein <code>ImageData</code> der Rastergröße geschrieben und per <code>drawImage</code> DPR-genau auf die Bühne skaliert.</li>
+          <li data-i18n-html="tech.li3">Die Engine (<code>js/grayscott.js</code>) ist DOM-frei und mit <code>node:test</code> abgedeckt.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="footer">Gebaut mit Vanilla JavaScript und HTML5 Canvas – keine Frameworks, keine Abhängigkeiten.</footer>
+<footer class="footer" data-i18n="footer.text">Gebaut mit Vanilla JavaScript und HTML5 Canvas – keine Frameworks, keine Abhängigkeiten.</footer>
 
+<script src="js/i18n.js"></script>
+<script src="js/lang.js"></script>
 <script src="js/grayscott.js"></script>
 <script src="js/app.js"></script>
 </body>

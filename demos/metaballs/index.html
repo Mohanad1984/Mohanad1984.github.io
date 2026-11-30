@@ -12,15 +12,16 @@
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#top" aria-label="Marching Squares und Metaballs">
+  <a class="brand" href="#top" aria-label="Marching Squares und Metaballs" data-i18n-attr="aria-label:brand.aria">
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 12a5 5 0 0 1 9-3.1A4 4 0 1 1 15 17H9a5 5 0 0 1-5-5z"/>
     </svg>
-    <span class="brand-text">Marching Squares <strong>&amp; Metaballs</strong></span>
+    <span class="brand-text ltr">Marching Squares <strong>&amp; Metaballs</strong></span>
   </a>
   <nav class="topbar-actions">
-    <a class="btn btn-ghost" href="#about">Über</a>
-    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Helles / dunkles Design umschalten">☾</button>
+    <a class="btn btn-ghost" href="#about" data-i18n="nav.about">Über</a>
+    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Helles / dunkles Design umschalten" data-i18n-attr="title:theme.toggle;aria-label:theme.toggle">☾</button>
+    <div data-lang-switch></div>
   </nav>
 </header>
 
@@ -28,156 +29,156 @@
   <aside class="sidebar">
 
     <section class="panel">
-      <h2>Animation</h2>
+      <h2 data-i18n="anim.title">Animation</h2>
       <div class="btn-row">
         <button id="btn-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false">▶ Start</button>
-        <button id="btn-reset" class="btn" type="button" title="Bälle, Zeit und Malfeld zurücksetzen (R)">Zurücksetzen</button>
-        <button id="btn-remove" class="btn" type="button" title="Einen Ball entfernen (−)">− Ball</button>
-        <button id="btn-add" class="btn" type="button" title="Einen Ball hinzufügen (+)">+ Ball</button>
+        <button id="btn-reset" class="btn" type="button" title="Bälle, Zeit und Malfeld zurücksetzen (R)" data-i18n="anim.reset" data-i18n-attr="title:anim.reset.title">Zurücksetzen</button>
+        <button id="btn-remove" class="btn" type="button" title="Einen Ball entfernen (−)" data-i18n="anim.remove" data-i18n-attr="title:anim.remove.title">− Ball</button>
+        <button id="btn-add" class="btn" type="button" title="Einen Ball hinzufügen (+)" data-i18n="anim.add" data-i18n-attr="title:anim.add.title">+ Ball</button>
       </div>
     </section>
 
     <section class="panel">
-      <h2>Skalarfeld</h2>
+      <h2 data-i18n="field.title">Skalarfeld</h2>
       <label class="field">
-        <span class="field-label">Quelle</span>
+        <span class="field-label" data-i18n="field.source">Quelle</span>
         <select id="source">
-          <option value="metaballs">Metaballs</option>
-          <option value="waves">Rauschen / Wellen</option>
-          <option value="custom">Eigene Funktion f(x, y, t)</option>
-          <option value="paint">Malen</option>
+          <option value="metaballs" data-i18n="source.metaballs">Metaballs</option>
+          <option value="waves" data-i18n="source.waves">Rauschen / Wellen</option>
+          <option value="custom" data-i18n="source.custom">Eigene Funktion f(x, y, t)</option>
+          <option value="paint" data-i18n="source.paint">Malen</option>
         </select>
       </label>
 
       <div id="opts-metaballs" class="source-opts">
         <label class="field">
-          <span class="field-label"><span>Anzahl Bälle</span> <output id="count-out">6</output></span>
+          <span class="field-label"><span data-i18n="meta.count">Anzahl Bälle</span> <output id="count-out">6</output></span>
           <input id="count" type="range" min="1" max="30" value="6">
         </label>
         <label class="field">
-          <span class="field-label"><span>Radius</span> <output id="radius-out">50 px</output></span>
+          <span class="field-label"><span data-i18n="meta.radius">Radius</span> <output id="radius-out">50 px</output></span>
           <input id="radius" type="range" min="10" max="150" value="50">
         </label>
         <label class="field">
-          <span class="field-label"><span>Geschwindigkeit</span> <output id="speed-out">1,0×</output></span>
+          <span class="field-label"><span data-i18n="meta.speed">Geschwindigkeit</span> <output id="speed-out">1,0×</output></span>
           <input id="speed" type="range" min="0" max="30" value="10">
         </label>
         <label class="field">
-          <span class="field-label">Formel</span>
-          <select id="formula">
+          <span class="field-label" data-i18n="meta.formula">Formel</span>
+          <select id="formula" class="ltr">
             <option value="squared">Σ r² / |p − c|²</option>
             <option value="linear">Σ r / |p − c|</option>
           </select>
         </label>
-        <p class="muted small">Ball ziehen verschiebt ihn, Klick ins Leere setzt einen neuen, Rechtsklick entfernt einen.</p>
+        <p class="muted small" data-i18n="meta.hint">Ball ziehen verschiebt ihn, Klick ins Leere setzt einen neuen, Rechtsklick entfernt einen.</p>
       </div>
 
       <div id="opts-waves" class="source-opts" hidden>
         <label class="field">
-          <span class="field-label"><span>Frequenz a (x)</span> <output id="wave-a-out">0,030</output></span>
+          <span class="field-label"><span data-i18n-html="waves.a">Frequenz <span class="ltr">a (x)</span></span> <output id="wave-a-out">0,030</output></span>
           <input id="wave-a" type="range" min="5" max="120" value="30">
         </label>
         <label class="field">
-          <span class="field-label"><span>Frequenz b (y)</span> <output id="wave-b-out">0,030</output></span>
+          <span class="field-label"><span data-i18n-html="waves.b">Frequenz <span class="ltr">b (y)</span></span> <output id="wave-b-out">0,030</output></span>
           <input id="wave-b" type="range" min="5" max="120" value="30">
         </label>
-        <p class="muted small">f = sin(x·a + t) · cos(y·b + t), Werte zwischen −1 und 1.</p>
+        <p class="muted small" data-i18n-html="waves.hint"><span class="ltr">f = sin(x·a + t) · cos(y·b + t)</span>, Werte zwischen <span class="ltr">−1</span> und <span class="ltr">1</span>.</p>
       </div>
 
       <div id="opts-custom" class="source-opts" hidden>
         <label class="field">
-          <span class="field-label">f(x, y, t) =</span>
-          <span class="inline">
-            <input id="expr" class="mono" type="text" value="sin(x*0.02)+cos(y*0.02)" spellcheck="false" autocomplete="off">
-            <button id="btn-expr" class="btn" type="button">Anwenden</button>
+          <span class="field-label ltr">f(x, y, t) =</span>
+          <span class="inline ltr">
+            <input id="expr" class="mono ltr" type="text" dir="ltr" value="sin(x*0.02)+cos(y*0.02)" spellcheck="false" autocomplete="off">
+            <button id="btn-expr" class="btn" type="button" data-i18n="custom.apply">Anwenden</button>
           </span>
         </label>
         <p id="expr-error" class="error" role="alert"></p>
-        <p class="muted small">Erlaubt: <code>x y t w h</code>, Zahlen, <code>+ − * / % **</code>, Klammern sowie <code>sin cos tan exp sqrt abs pow min max hypot atan2 atan asin acos floor ceil round sign log PI E</code>. <code>w</code>, <code>h</code> sind Breite und Höhe der Fläche in Pixeln.</p>
+        <p class="muted small" data-i18n-html="custom.hint">Erlaubt: <code class="ltr">x y t w h</code>, Zahlen, <code class="ltr">+ − * / % **</code>, Klammern sowie <code>sin cos tan exp sqrt abs pow min max hypot atan2 atan asin acos floor ceil round sign log PI E</code>. <code>w</code>, <code>h</code> sind Breite und Höhe der Fläche in Pixeln.</p>
       </div>
 
       <div id="opts-paint" class="source-opts" hidden>
         <label class="field">
-          <span class="field-label"><span>Pinselgröße</span> <output id="brush-out">40 px</output></span>
+          <span class="field-label"><span data-i18n="paint.brush">Pinselgröße</span> <output id="brush-out">40 px</output></span>
           <input id="brush" type="range" min="10" max="150" value="40">
         </label>
         <div class="btn-row">
-          <button id="btn-paint-clear" class="btn" type="button">Malfeld leeren</button>
+          <button id="btn-paint-clear" class="btn" type="button" data-i18n="paint.clear">Malfeld leeren</button>
         </div>
-        <p class="muted small">Linke Maustaste hebt das Feld an, rechte Taste (oder Shift) senkt es. Das Feld selbst ist unsichtbar – schalte die Heatmap ein, um es zu sehen.</p>
+        <p class="muted small" data-i18n-html="paint.hint">Linke Maustaste hebt das Feld an, rechte Taste (oder Shift) senkt es. Das Feld selbst ist unsichtbar – schalte die Heatmap ein, um es zu sehen.</p>
       </div>
     </section>
 
     <section class="panel">
       <h2>Marching Squares</h2>
       <label class="field">
-        <span class="field-label"><span>Zellgröße (Auflösung)</span> <output id="cell-out">8 px</output></span>
+        <span class="field-label"><span data-i18n="ms.cell">Zellgröße (Auflösung)</span> <output id="cell-out">8 px</output></span>
         <input id="cell" type="range" min="4" max="40" value="8">
       </label>
       <label class="field">
-        <span class="field-label"><span>Iso-Level</span> <output id="iso-out">1,00</output></span>
+        <span class="field-label"><span data-i18n="ms.iso">Iso-Level</span> <output id="iso-out">1,00</output></span>
         <input id="iso" type="range" min="-2" max="4" step="0.01" value="1">
       </label>
-      <label class="check"><input id="multi" type="checkbox"> <span>Mehrere Isolinien (Höhenlinien)</span></label>
+      <label class="check"><input id="multi" type="checkbox"> <span data-i18n="ms.multi">Mehrere Isolinien (Höhenlinien)</span></label>
       <label class="field sub">
-        <span class="field-label"><span>Anzahl Level</span> <output id="levels-out">6</output></span>
+        <span class="field-label"><span data-i18n="ms.levels">Anzahl Level</span> <output id="levels-out">6</output></span>
         <input id="levels" type="range" min="2" max="12" value="6" disabled>
       </label>
-      <label class="check"><input id="interp" type="checkbox" checked> <span>Lineare Interpolation</span> <kbd>I</kbd></label>
+      <label class="check"><input id="interp" type="checkbox" checked> <span data-i18n="ms.interp">Lineare Interpolation</span> <kbd>I</kbd></label>
       <label class="field">
-        <span class="field-label">Sattelfälle 5 / 10 auflösen</span>
+        <span class="field-label" data-i18n="ms.saddle">Sattelfälle 5 / 10 auflösen</span>
         <select id="saddle">
-          <option value="center">Mittelwert-Test (korrekt)</option>
-          <option value="connect">immer verbinden</option>
-          <option value="separate">immer trennen</option>
+          <option value="center" data-i18n="saddle.center">Mittelwert-Test (korrekt)</option>
+          <option value="connect" data-i18n="saddle.connect">immer verbinden</option>
+          <option value="separate" data-i18n="saddle.separate">immer trennen</option>
         </select>
       </label>
-      <label class="check"><input id="pad" type="checkbox" checked> <span>Feld am Rand schließen</span></label>
-      <p class="muted small">Ohne Randschluss bleiben Konturen, die den Rand berühren, offene Polylinien und lassen sich nicht sauber füllen.</p>
+      <label class="check"><input id="pad" type="checkbox" checked> <span data-i18n="ms.pad">Feld am Rand schließen</span></label>
+      <p class="muted small" data-i18n="ms.pad.hint">Ohne Randschluss bleiben Konturen, die den Rand berühren, offene Polylinien und lassen sich nicht sauber füllen.</p>
     </section>
 
     <section class="panel">
-      <h2>Darstellung</h2>
-      <label class="check"><input id="show-grid" type="checkbox"> <span>Abtastraster mit Eckpunkten</span> <kbd>G</kbd></label>
-      <label class="check sub"><input id="show-cases" type="checkbox"> <span>Fall-Nummer je Zelle (ab 24 px)</span></label>
-      <label class="check"><input id="show-heat" type="checkbox"> <span>Skalarfeld als Heatmap</span></label>
+      <h2 data-i18n="view.title">Darstellung</h2>
+      <label class="check"><input id="show-grid" type="checkbox"> <span data-i18n="view.grid">Abtastraster mit Eckpunkten</span> <kbd>G</kbd></label>
+      <label class="check sub"><input id="show-cases" type="checkbox"> <span data-i18n-html="view.cases">Fall-Nummer je Zelle (ab <span class="ltr">24 px</span>)</span></label>
+      <label class="check"><input id="show-heat" type="checkbox"> <span data-i18n="view.heat">Skalarfeld als Heatmap</span></label>
       <label class="field sub">
-        <span class="field-label">Palette</span>
+        <span class="field-label" data-i18n="view.palette">Palette</span>
         <select id="palette">
           <option value="viridis">Viridis</option>
           <option value="inferno">Inferno</option>
-          <option value="cool">Blau → Rot</option>
-          <option value="gray">Graustufen</option>
+          <option value="cool" data-i18n="palette.cool">Blau → Rot</option>
+          <option value="gray" data-i18n="palette.gray">Graustufen</option>
         </select>
       </label>
-      <label class="check"><input id="show-segments" type="checkbox" checked> <span>Isolinien (Segmente)</span></label>
-      <label class="check"><input id="show-fill" type="checkbox" checked> <span>Flächen füllen (Even-Odd) mit Glow</span> <kbd>F</kbd></label>
-      <label class="check"><input id="show-balls" type="checkbox" checked> <span>Ballmittelpunkte</span></label>
+      <label class="check"><input id="show-segments" type="checkbox" checked> <span data-i18n="view.segments">Isolinien (Segmente)</span></label>
+      <label class="check"><input id="show-fill" type="checkbox" checked> <span data-i18n-html="view.fill">Flächen füllen (<span class="ltr">Even-Odd</span>) mit Glow</span> <kbd>F</kbd></label>
+      <label class="check"><input id="show-balls" type="checkbox" checked> <span data-i18n="view.balls">Ballmittelpunkte</span></label>
     </section>
 
     <section class="panel">
-      <h2>Voreinstellungen</h2>
+      <h2 data-i18n="presets.title">Voreinstellungen</h2>
       <div id="presets" class="preset-grid"></div>
     </section>
 
     <section class="panel">
-      <h2>Export</h2>
+      <h2 data-i18n="export.title">Export</h2>
       <div class="btn-row">
-        <button id="btn-svg" class="btn" type="button">SVG herunterladen</button>
-        <button id="btn-svg-copy" class="btn" type="button">SVG kopieren</button>
+        <button id="btn-svg" class="btn" type="button" data-i18n="export.download">SVG herunterladen</button>
+        <button id="btn-svg-copy" class="btn" type="button" data-i18n="export.copy">SVG kopieren</button>
       </div>
-      <p class="muted small">Exportiert die aktuellen Polylinien als Pfade (geschlossene Züge mit <code>Z</code>, Füllregel Even-Odd).</p>
+      <p class="muted small" data-i18n-html="export.hint">Exportiert die aktuellen Polylinien als Pfade (geschlossene Züge mit <code>Z</code>, Füllregel <span class="ltr">Even-Odd</span>).</p>
     </section>
 
   </aside>
 
-  <section class="stage" aria-label="Zeichenfläche">
+  <section class="stage" aria-label="Zeichenfläche" data-i18n-attr="aria-label:stage.aria">
     <canvas id="field" tabindex="0" data-mode="metaballs"></canvas>
     <div class="hud" aria-live="off">
-      <span class="chip"><span class="muted">Zellen</span> <b id="hud-cells">0</b></span>
-      <span class="chip"><span class="muted">Segmente</span> <b id="hud-segs">0</b></span>
-      <span class="chip"><span class="muted">Polylinien</span> <b id="hud-polys">0</b></span>
-      <span class="chip"><b id="hud-ms">— ms</b></span>
+      <span class="chip"><span class="muted" data-i18n="hud.cells">Zellen</span> <b id="hud-cells" class="ltr">0</b></span>
+      <span class="chip"><span class="muted" data-i18n="hud.segs">Segmente</span> <b id="hud-segs" class="ltr">0</b></span>
+      <span class="chip"><span class="muted" data-i18n="hud.polys">Polylinien</span> <b id="hud-polys" class="ltr">0</b></span>
+      <span class="chip"><b id="hud-ms" class="ltr">— ms</b></span>
       <span class="chip chip-hint" id="hud-hint"></span>
     </div>
   </section>
@@ -185,45 +186,67 @@
 
 <section id="about" class="about">
   <div class="about-inner">
-    <h2>Über Marching Squares</h2>
-    <p>Ein <strong>Skalarfeld</strong> ordnet jedem Punkt der Ebene eine Zahl zu: f(x, y). Die <strong>Isolinie</strong> zum Wert c ist die Menge aller Punkte mit f(x, y) = c – wie eine Höhenlinie auf einer Landkarte. Alles mit f ≥ c gilt als „innen“. Metaballs sind das klassische Beispiel: Jede Kugel trägt r² / |p − c|² zum Feld bei, die Summen verschmelzen, wenn Kugeln sich nähern.</p>
-    <p><strong>Marching Squares</strong> tastet das Feld an den Ecken eines Rasters ab und betrachtet jede Zelle für sich. Die vier Ecken sind entweder innen oder außen – das ergibt 2⁴ = <strong>16 Fälle</strong>, aus denen eine Tabelle direkt abliest, welche Kanten die Kontur schneidet:</p>
-    <div id="cases" class="cases" aria-label="Die 16 Fälle"></div>
-    <p>Die Fälle 5 und 10 sind <strong>Sattelfälle</strong>: Zwei diagonal gegenüberliegende Ecken liegen innen. Ob die beiden Bereiche verbunden sind oder nicht, lässt sich aus den Ecken allein nicht entscheiden (oben gestrichelt die zweite Möglichkeit). Diese Anwendung schätzt den Wert in der Zellmitte als Mittelwert der Ecken: Liegt er über dem Iso-Level, werden die Innenbereiche verbunden, sonst getrennt. Die Voreinstellung „Sattelpunkt-Demo“ zeigt den Unterschied.</p>
-    <p>Die <strong>lineare Interpolation</strong> verschiebt den Schnittpunkt auf einer Kante dorthin, wo die Werte den Iso-Level tatsächlich kreuzen: t = (c − v₁) / (v₂ − v₁). Ohne sie liegt jeder Punkt auf der Kantenmitte – bei groben Rastern wird die Kontur dann sichtbar kantig.</p>
-    <p>Die Segmente aller Zellen werden über gemeinsame Endpunkte zu <strong>Polylinien</strong> verbunden. Geschlossene Züge lassen sich mit der Even-Odd-Regel füllen und als SVG-Pfad exportieren. Die dreidimensionale Verallgemeinerung heißt <strong>Marching Cubes</strong> – mit 2⁸ = 256 Fällen.</p>
+
+    <div id="explain" class="explain-panel">
+      <h2 data-i18n="explain.title">So funktioniert es</h2>
+      <h3 data-i18n="explain.idea.title">Die Idee</h3>
+      <p data-i18n="explain.idea.p">Kugeln, die verschmelzen, sobald sie sich nahe kommen – wie Quecksilbertropfen. Jede Kugel erzeugt um sich ein „Feld“, das in ihrer Nähe stark und weit weg schwach ist. Gezeichnet wird die Linie, auf der das Feld genau einen gewählten Wert hat – so wie eine Höhenlinie auf der Landkarte. Die Frage ist: Wie zeichnet man diese Linie schnell?</p>
+      <h3 data-i18n="explain.how.title">So arbeitet der Algorithmus</h3>
+      <ol>
+        <li data-i18n="explain.how.s1">Der Wert des Feldes wird an den Ecken eines Rasters aus Quadraten (den Zellen) berechnet.</li>
+        <li data-i18n="explain.how.s2">Jede Ecke liegt entweder im Inneren der Form (Wert über der Schwelle) oder außerhalb. Vier Ecken ergeben 16 mögliche Fälle je Quadrat.</li>
+        <li data-i18n="explain.how.s3">Eine fertige Tabelle sagt für jeden Fall, welche Kanten die Linie schneidet.</li>
+        <li data-i18n="explain.how.s4">Der genaue Schnittpunkt auf einer Kante wird durch lineare Interpolation zwischen den beiden Eckwerten bestimmt; danach werden die Teilstücke zu einer durchgehenden Linie verbunden.</li>
+      </ol>
+      <h3 data-i18n="explain.math.title">Die Mathematik dahinter</h3>
+      <div class="formula" dir="ltr">f(x, y) = Σ r<sub>i</sub>² / ((x − x<sub>i</sub>)² + (y − y<sub>i</sub>)²)</div>
+      <div class="formula" dir="ltr">t = (T − f<sub>a</sub>) / (f<sub>b</sub> − f<sub>a</sub>)</div>
+      <p data-i18n-html="explain.math.p">Die Form ist das Gebiet mit <span class="ltr">f ≥ T</span>; <span class="ltr">T</span> ist der Wert des Reglers „Iso-Level“. <span class="ltr">t</span> gibt an, wo die Linie die Kante zwischen den Ecken <span class="ltr">a</span> und <span class="ltr">b</span> schneidet. Es gibt <span class="ltr">2⁴ = 16</span> Fälle; zwei davon (die Sattelfälle) haben zwei Lösungen und werden über den Wert in der Mitte des Quadrats entschieden.</p>
+      <h3 data-i18n="explain.try.title">Ausprobieren</h3>
+      <p data-i18n-html="explain.try.p">Wähle die Voreinstellung „Grobes Raster (Interpolation zeigen)“ und schalte „Lineare Interpolation“ mit dem Häkchen oder der Taste <kbd>I</kbd> ein und aus: Ohne Interpolation ist die Linie stufig wie eine Treppe, mit ihr wird sie glatt. Bewege danach den Regler „Zellgröße (Auflösung)“ und sieh, wie ein feineres Raster die Kontur verbessert.</p>
+    </div>
+
+    <h2 data-i18n="about.title">Über Marching Squares</h2>
+    <p data-i18n-html="about.p1">Ein <strong>Skalarfeld</strong> ordnet jedem Punkt der Ebene eine Zahl zu: <span class="ltr">f(x, y)</span>. Die <strong>Isolinie</strong> zum Wert <span class="ltr">c</span> ist die Menge aller Punkte mit <span class="ltr">f(x, y) = c</span> – wie eine Höhenlinie auf einer Landkarte. Alles mit <span class="ltr">f ≥ c</span> gilt als „innen“. Metaballs sind das klassische Beispiel: Jede Kugel trägt <span class="ltr">r² / |p − c|²</span> zum Feld bei, die Summen verschmelzen, wenn Kugeln sich nähern.</p>
+    <p data-i18n-html="about.p2"><strong>Marching Squares</strong> tastet das Feld an den Ecken eines Rasters ab und betrachtet jede Zelle für sich. Die vier Ecken sind entweder innen oder außen – das ergibt <span class="ltr">2⁴ = 16</span> <strong>Fälle</strong>, aus denen eine Tabelle direkt abliest, welche Kanten die Kontur schneidet:</p>
+    <div id="cases" class="cases" aria-label="Die 16 Fälle" data-i18n-attr="aria-label:about.cases.aria"></div>
+    <p data-i18n-html="about.p3">Die Fälle 5 und 10 sind <strong>Sattelfälle</strong>: Zwei diagonal gegenüberliegende Ecken liegen innen. Ob die beiden Bereiche verbunden sind oder nicht, lässt sich aus den Ecken allein nicht entscheiden (oben gestrichelt die zweite Möglichkeit). Diese Anwendung schätzt den Wert in der Zellmitte als Mittelwert der Ecken: Liegt er über dem Iso-Level, werden die Innenbereiche verbunden, sonst getrennt. Die Voreinstellung „Sattelpunkt-Demo“ zeigt den Unterschied.</p>
+    <p data-i18n-html="about.p4">Die <strong>lineare Interpolation</strong> verschiebt den Schnittpunkt auf einer Kante dorthin, wo die Werte den Iso-Level tatsächlich kreuzen: <span class="ltr">t = (c − v₁) / (v₂ − v₁)</span>. Ohne sie liegt jeder Punkt auf der Kantenmitte – bei groben Rastern wird die Kontur dann sichtbar kantig.</p>
+    <p data-i18n-html="about.p5">Die Segmente aller Zellen werden über gemeinsame Endpunkte zu <strong>Polylinien</strong> verbunden. Geschlossene Züge lassen sich mit der <span class="ltr">Even-Odd</span>-Regel füllen und als SVG-Pfad exportieren. Die dreidimensionale Verallgemeinerung heißt <strong>Marching Cubes</strong> – mit <span class="ltr">2⁸ = 256</span> Fällen.</p>
 
     <div class="about-cols">
       <div>
-        <h3>Tastaturkürzel</h3>
+        <h3 data-i18n="about.keys.title">Tastaturkürzel</h3>
         <table class="shortcuts">
-          <tr><td><kbd>Space</kbd></td><td>Animation starten / pausieren</td></tr>
-          <tr><td><kbd>G</kbd></td><td>Abtastraster ein/aus</td></tr>
-          <tr><td><kbd>F</kbd></td><td>Flächen füllen ein/aus</td></tr>
-          <tr><td><kbd>I</kbd></td><td>Lineare Interpolation ein/aus</td></tr>
-          <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Ball hinzufügen / entfernen</td></tr>
-          <tr><td><kbd>R</kbd></td><td>Zurücksetzen</td></tr>
+          <tr><td><kbd>Space</kbd></td><td data-i18n="keys.space">Animation starten / pausieren</td></tr>
+          <tr><td><kbd>G</kbd></td><td data-i18n="keys.g">Abtastraster ein/aus</td></tr>
+          <tr><td><kbd>F</kbd></td><td data-i18n="keys.f">Flächen füllen ein/aus</td></tr>
+          <tr><td><kbd>I</kbd></td><td data-i18n="keys.i">Lineare Interpolation ein/aus</td></tr>
+          <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td data-i18n="keys.balls">Ball hinzufügen / entfernen</td></tr>
+          <tr><td><kbd>R</kbd></td><td data-i18n="keys.r">Zurücksetzen</td></tr>
         </table>
       </div>
       <div>
-        <h3>Unter der Haube</h3>
+        <h3 data-i18n="about.tech.title">Unter der Haube</h3>
         <ul class="tech">
-          <li>Das Feld ist ein flaches <code>Float32Array</code> mit Werten an den Zellecken; Marching Squares läuft in einer engen Schleife über alle Zellen.</li>
-          <li>Kantenpunkte werden in kanonischer Richtung berechnet, sodass Nachbarzellen bitgenau denselben Punkt liefern und die Segmente sauber zu Polylinien verschmelzen.</li>
-          <li>Eigene Funktionen durchlaufen einen Tokenizer mit Whitelist – nur Zahlen, Operatoren und ausgewählte <code>Math</code>-Funktionen erreichen den Interpreter.</li>
-          <li>Die gesamte Logik liegt in <code>js/marching.js</code>, läuft ohne DOM auch in Node und ist mit <code>node:test</code> abgedeckt.</li>
+          <li data-i18n-html="tech.field">Das Feld ist ein flaches <code>Float32Array</code> mit Werten an den Zellecken; Marching Squares läuft in einer engen Schleife über alle Zellen.</li>
+          <li data-i18n-html="tech.edges">Kantenpunkte werden in kanonischer Richtung berechnet, sodass Nachbarzellen bitgenau denselben Punkt liefern und die Segmente sauber zu Polylinien verschmelzen.</li>
+          <li data-i18n-html="tech.parser">Eigene Funktionen durchlaufen einen Tokenizer mit Whitelist – nur Zahlen, Operatoren und ausgewählte <code>Math</code>-Funktionen erreichen den Interpreter.</li>
+          <li data-i18n-html="tech.tests">Die gesamte Logik liegt in <code>js/marching.js</code>, läuft ohne DOM auch in Node und ist mit <code>node:test</code> abgedeckt.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="footer">
+<footer class="footer" data-i18n="footer.text">
   Gebaut mit reinem JavaScript und HTML5 Canvas – ohne Frameworks, ohne Abhängigkeiten.
 </footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="js/i18n.js"></script>
+<script src="js/lang.js"></script>
 <script src="js/marching.js"></script>
 <script src="js/app.js"></script>
 </body>

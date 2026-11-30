@@ -12,16 +12,16 @@
   const W_ORTHO = 0.2;
   const W_DIAG = 0.05;
 
-  /** Bekannte (f, k)-Parameterpaare nach Pearson (1993). */
+  /** Bekannte (f, k)-Parameterpaare nach Pearson (1993). `name` ist ein Wörterbuch-Schlüssel (js/lang.js), kein Anzeigetext. */
   const PRESETS = Object.freeze([
-    { id: 'koralle', name: 'Koralle', feed: 0.0545, kill: 0.062 },
-    { id: 'mitose', name: 'Mitose', feed: 0.0367, kill: 0.0649 },
-    { id: 'flecken', name: 'Flecken', feed: 0.035, kill: 0.065 },
-    { id: 'streifen', name: 'Streifen (Zebra)', feed: 0.022, kill: 0.051 },
-    { id: 'wuermer', name: 'Würmer', feed: 0.078, kill: 0.061 },
-    { id: 'wellen', name: 'Wellen / Spiralen', feed: 0.014, kill: 0.045 },
-    { id: 'chaos', name: 'Chaos', feed: 0.026, kill: 0.051 },
-    { id: 'loecher', name: 'Löcher', feed: 0.039, kill: 0.058 }
+    { id: 'koralle', name: 'preset.koralle', feed: 0.0545, kill: 0.062 },
+    { id: 'mitose', name: 'preset.mitose', feed: 0.0367, kill: 0.0649 },
+    { id: 'flecken', name: 'preset.flecken', feed: 0.035, kill: 0.065 },
+    { id: 'streifen', name: 'preset.streifen', feed: 0.022, kill: 0.051 },
+    { id: 'wuermer', name: 'preset.wuermer', feed: 0.078, kill: 0.061 },
+    { id: 'wellen', name: 'preset.wellen', feed: 0.014, kill: 0.045 },
+    { id: 'chaos', name: 'preset.chaos', feed: 0.026, kill: 0.051 },
+    { id: 'loecher', name: 'preset.loecher', feed: 0.039, kill: 0.058 }
   ].map(Object.freeze));
 
   const DEFAULTS = Object.freeze({

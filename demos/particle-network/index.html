@@ -20,9 +20,11 @@
     <span class="brand-text">Particle <strong>Network</strong></span>
   </a>
   <nav class="topbar-actions">
-    <button id="btn-math" class="btn btn-ghost" type="button" aria-pressed="true" title="Mathe-Panel ein/aus (M)">∑ Mathe</button>
-    <a class="btn btn-ghost" href="#about">Über</a>
-    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Helles / dunkles Design umschalten">☾</button>
+    <button id="btn-math" class="btn btn-ghost" type="button" aria-pressed="true" title="Mathe-Panel ein/aus (M)" data-i18n="top.math" data-i18n-attr="title:top.math.title">∑ Mathe</button>
+    <a class="btn btn-ghost nav-explain" href="#explain" data-i18n="top.explain">So funktioniert es</a>
+    <a class="btn btn-ghost nav-about" href="#about-text" data-i18n="top.about">Über</a>
+    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Helles / dunkles Design umschalten" data-i18n-attr="title:top.theme;aria-label:top.theme">☾</button>
+    <div data-lang-switch></div>
   </nav>
 </header>
 
@@ -30,201 +32,201 @@
   <aside class="sidebar">
 
     <section class="panel">
-      <h2>Simulation</h2>
+      <h2 data-i18n="sim.title">Simulation</h2>
       <div class="btn-row">
         <button id="btn-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false">▶ Start</button>
-        <button id="btn-step" class="btn" type="button" title="Ein Schritt (N)">Schritt</button>
-        <button id="btn-reset" class="btn" type="button" title="Partikel aus dem Seed neu erzeugen (R)">Neu erzeugen</button>
+        <button id="btn-step" class="btn" type="button" title="Ein Schritt (N)" data-i18n="sim.step" data-i18n-attr="title:sim.step.title">Schritt</button>
+        <button id="btn-reset" class="btn" type="button" title="Partikel aus dem Seed neu erzeugen (R)" data-i18n="sim.reset" data-i18n-attr="title:sim.reset.title">Neu erzeugen</button>
       </div>
       <label class="field">
-        <span class="field-label"><span>Anzahl Partikel</span> <output id="count-out">400</output></span>
+        <span class="field-label"><span data-i18n="sim.count">Anzahl Partikel</span> <output id="count-out">400</output></span>
         <input id="count" type="range" min="10" max="2000" step="10" value="400">
       </label>
       <label class="field">
-        <span class="field-label">Seed</span>
+        <span class="field-label" data-i18n="sim.seed">Seed</span>
         <span class="inline">
           <input id="seed" type="text" inputmode="numeric" value="2024" spellcheck="false" autocomplete="off">
-          <button id="btn-seed" class="btn" type="button" title="Neuen Seed würfeln und Partikel neu erzeugen">🎲 Würfeln</button>
+          <button id="btn-seed" class="btn" type="button" title="Neuen Seed würfeln und Partikel neu erzeugen" data-i18n="sim.seed.roll" data-i18n-attr="title:sim.seed.roll.title">🎲 Würfeln</button>
         </span>
       </label>
       <div class="two">
         <label class="field">
-          <span class="field-label"><span>Max. Tempo</span> <output id="max-speed-out">40 px/s</output></span>
+          <span class="field-label"><span data-i18n="sim.maxspeed">Max. Tempo</span> <output id="max-speed-out">40 px/s</output></span>
           <input id="max-speed" type="range" min="0" max="300" step="5" value="40">
         </label>
         <label class="field">
-          <span class="field-label"><span>Größe</span> <output id="size-out">4 px</output></span>
+          <span class="field-label"><span data-i18n="sim.size">Größe</span> <output id="size-out">4 px</output></span>
           <input id="size" type="range" min="1" max="12" step="0.5" value="4">
         </label>
       </div>
     </section>
 
     <section class="panel">
-      <h2>Verbindungen</h2>
+      <h2 data-i18n="links.title">Verbindungen</h2>
       <label class="field">
-        <span class="field-label"><span>Reichweite d<sub>max</sub></span> <output id="connect-out">100 px</output></span>
+        <span class="field-label"><span data-i18n-html="links.range">Reichweite d<sub>max</sub></span> <output id="connect-out">100 px</output></span>
         <input id="connect" type="range" min="20" max="300" step="5" value="100">
       </label>
       <div class="field">
-        <span class="field-label">Deckkraft</span>
-        <div class="segmented" role="group" aria-label="Deckkraft-Formel">
-          <button id="alpha-linear" class="active" type="button" aria-pressed="true" title="α = 1 − d/d_max">linear</button>
-          <button id="alpha-quadratic" type="button" aria-pressed="false" title="α = (1 − d/d_max)²">quadratisch</button>
+        <span class="field-label" data-i18n="links.opacity">Deckkraft</span>
+        <div class="segmented" role="group" aria-label="Deckkraft-Formel" data-i18n-attr="aria-label:links.opacity.aria">
+          <button id="alpha-linear" class="active" type="button" aria-pressed="true" title="α = 1 − d/d_max" data-i18n="links.linear">linear</button>
+          <button id="alpha-quadratic" type="button" aria-pressed="false" title="α = (1 − d/d_max)²" data-i18n="links.quadratic">quadratisch</button>
         </div>
       </div>
-      <label class="check"><input id="show-lines" type="checkbox" checked> <span>Linien zeichnen</span> <kbd>L</kbd></label>
+      <label class="check"><input id="show-lines" type="checkbox" checked> <span data-i18n="links.show">Linien zeichnen</span> <kbd>L</kbd></label>
     </section>
 
     <section class="panel">
-      <h2>Maus</h2>
+      <h2 data-i18n="mouse.title">Maus</h2>
       <label class="field">
-        <span class="field-label">Wirkung bei gedrückter Maus</span>
+        <span class="field-label" data-i18n="mouse.mode">Wirkung bei gedrückter Maus</span>
         <select id="mouse-mode">
-          <option value="repel">abstoßen</option>
-          <option value="attract">anziehen</option>
-          <option value="off">aus</option>
+          <option value="repel" data-i18n="mouse.repel">abstoßen</option>
+          <option value="attract" data-i18n="mouse.attract">anziehen</option>
+          <option value="off" data-i18n="mouse.off">aus</option>
         </select>
       </label>
       <div class="two">
         <label class="field">
-          <span class="field-label"><span>Radius R</span> <output id="mouse-radius-out">150 px</output></span>
+          <span class="field-label"><span data-i18n="mouse.radius">Radius R</span> <output id="mouse-radius-out">150 px</output></span>
           <input id="mouse-radius" type="range" min="30" max="400" step="10" value="150">
         </label>
         <label class="field">
-          <span class="field-label"><span>Reibung f</span> <output id="friction-out">0,95</output></span>
+          <span class="field-label"><span data-i18n="mouse.friction">Reibung f</span> <output id="friction-out">0,95</output></span>
           <input id="friction" type="range" min="0.80" max="0.99" step="0.01" value="0.95">
         </label>
       </div>
-      <p class="muted small">Maus gedrückt halten schiebt Partikel mit <span class="formula">F = R/d</span> weg; der Schub zerfällt mit f pro Frame.</p>
+      <p class="muted small" data-i18n-html="mouse.note">Maus gedrückt halten schiebt Partikel mit <span class="formula">F = R/d</span> weg; der Schub zerfällt mit f pro Frame.</p>
     </section>
 
     <section class="panel">
-      <h2>Form</h2>
+      <h2 data-i18n="form.title">Form</h2>
       <label class="field">
-        <span class="field-label">Zielkurve <span class="muted">Tasten 1–6</span></span>
+        <span class="field-label" data-i18n-html="form.target">Zielkurve <span class="muted">Tasten 1–6</span></span>
         <select id="shape"></select>
       </label>
       <label class="field">
-        <span class="field-label"><span>Formstärke s</span> <output id="strength-out">0,00</output></span>
+        <span class="field-label"><span data-i18n="form.strength">Formstärke s</span> <output id="strength-out">0,00</output></span>
         <input id="strength" type="range" min="0" max="1" step="0.01" value="0">
       </label>
       <div class="rule-group">
-        <h3>Feder</h3>
+        <h3 data-i18n="form.spring">Feder</h3>
         <div class="two">
           <label class="field">
-            <span class="field-label"><span>Steifigkeit k</span> <output id="spring-k-out">40</output></span>
+            <span class="field-label"><span data-i18n="form.stiffness">Steifigkeit k</span> <output id="spring-k-out">40</output></span>
             <input id="spring-k" type="range" min="1" max="200" step="1" value="40">
           </label>
           <label class="field">
-            <span class="field-label"><span>Dämpfung c</span> <output id="spring-c-out">12</output></span>
+            <span class="field-label"><span data-i18n="form.damping">Dämpfung c</span> <output id="spring-c-out">12</output></span>
             <input id="spring-c" type="range" min="0" max="40" step="0.5" value="12">
           </label>
         </div>
-        <button id="btn-critical" class="btn btn-sm" type="button" title="kritische Dämpfung: c = 2√k">c = 2√k setzen</button>
+        <button id="btn-critical" class="btn btn-sm" type="button" title="kritische Dämpfung: c = 2√k" data-i18n="form.critical" data-i18n-attr="title:form.critical.title">c = 2√k setzen</button>
       </div>
       <div id="shape-controls" class="rule-group" hidden></div>
       <div id="shape-presets" class="btn-row" hidden></div>
-      <label class="check"><input id="show-curve" type="checkbox" checked> <span>Kurve andeuten</span></label>
+      <label class="check"><input id="show-curve" type="checkbox" checked> <span data-i18n="form.showcurve">Kurve andeuten</span></label>
     </section>
 
     <section class="panel">
-      <h2>Rand</h2>
-      <div class="segmented" role="group" aria-label="Randverhalten">
-        <button id="walls-bounce" class="active" type="button" aria-pressed="true">Abprallen</button>
-        <button id="walls-wrap" type="button" aria-pressed="false">Umbruch (Torus)</button>
+      <h2 data-i18n="walls.title">Rand</h2>
+      <div class="segmented" role="group" aria-label="Randverhalten" data-i18n-attr="aria-label:walls.aria">
+        <button id="walls-bounce" class="active" type="button" aria-pressed="true" data-i18n="walls.bounce">Abprallen</button>
+        <button id="walls-wrap" type="button" aria-pressed="false" data-i18n="walls.wrap">Umbruch (Torus)</button>
       </div>
     </section>
 
     <section class="panel">
-      <h2>Nachbarsuche</h2>
-      <div class="segmented" role="group" aria-label="Nachbarsuche">
+      <h2 data-i18n="search.title">Nachbarsuche</h2>
+      <div class="segmented" role="group" aria-label="Nachbarsuche" data-i18n-attr="aria-label:search.title">
         <button id="search-quadtree" class="active" type="button" aria-pressed="true">Quadtree</button>
         <button id="search-brute" type="button" aria-pressed="false">Brute-Force</button>
       </div>
       <label class="field">
-        <span class="field-label"><span>Kapazität je Zelle</span> <output id="capacity-out">8</output></span>
+        <span class="field-label"><span data-i18n="search.capacity">Kapazität je Zelle</span> <output id="capacity-out">8</output></span>
         <input id="capacity" type="range" min="1" max="32" step="1" value="8">
       </label>
-      <label class="check"><input id="show-tree" type="checkbox"> <span>Quadtree-Zellen anzeigen</span> <kbd>Q</kbd></label>
-      <p class="muted small">Brute-Force prüft n(n−1)/2 Paare, der Quadtree nur Kandidaten im Umkreis – vergleiche „Prüfungen“ im HUD und im Mathe-Panel.</p>
+      <label class="check"><input id="show-tree" type="checkbox"> <span data-i18n="search.showtree">Quadtree-Zellen anzeigen</span> <kbd>Q</kbd></label>
+      <p class="muted small" data-i18n-html="search.note">Brute-Force prüft n(n−1)/2 Paare, der Quadtree nur Kandidaten im Umkreis – vergleiche „Prüfungen“ im HUD und im Mathe-Panel.</p>
     </section>
 
     <section class="panel">
-      <h2>Darstellung</h2>
+      <h2 data-i18n="view.title">Darstellung</h2>
       <label class="field">
-        <span class="field-label">Färbung</span>
+        <span class="field-label" data-i18n="view.colour">Färbung</span>
         <select id="colour">
-          <option value="hue">Farbton nach x (hue = x · 0,5)</option>
-          <option value="gradient">Verlauf weiß → gold → orangerot</option>
-          <option value="speed">nach Geschwindigkeit</option>
-          <option value="degree">nach Grad (Anzahl Verbindungen)</option>
+          <option value="hue" data-i18n="colour.hue">Farbton nach x (hue = x · 0,5)</option>
+          <option value="gradient" data-i18n="colour.gradient">Verlauf weiß → gold → orangerot</option>
+          <option value="speed" data-i18n="colour.speed">nach Geschwindigkeit</option>
+          <option value="degree" data-i18n="colour.degree">nach Grad (Anzahl Verbindungen)</option>
         </select>
       </label>
-      <label class="check"><input id="show-math" type="checkbox" checked> <span>Mathe-Panel anzeigen</span> <kbd>M</kbd></label>
+      <label class="check"><input id="show-math" type="checkbox" checked> <span data-i18n="view.showmath">Mathe-Panel anzeigen</span> <kbd>M</kbd></label>
       <div class="btn-row">
-        <button id="btn-export" class="btn btn-wide" type="button">PNG exportieren</button>
+        <button id="btn-export" class="btn btn-wide" type="button" data-i18n="view.export">PNG exportieren</button>
       </div>
     </section>
 
   </aside>
 
   <div class="main with-math" id="main">
-    <section class="stage" aria-label="Partikel-Zeichenfläche">
+    <section class="stage" aria-label="Partikel-Zeichenfläche" data-i18n-attr="aria-label:stage.aria">
       <canvas id="view" tabindex="0"></canvas>
       <div class="hud" aria-live="off">
-        <span class="chip"><span class="muted">Partikel</span> <b id="hud-n">0</b></span>
-        <span class="chip"><span class="muted">fps</span> <b id="hud-fps">—</b></span>
-        <span class="chip"><span class="muted">ms/Frame</span> <b id="hud-ms">—</b></span>
-        <span class="chip"><span class="muted">Verbindungen</span> <b id="hud-links">—</b></span>
-        <span class="chip" id="hud-checks-chip"><span class="muted">Prüfungen</span> <b id="hud-checks">—</b></span>
-        <span class="chip"><b id="hud-search">Quadtree</b></span>
-        <span class="chip chip-hint" id="hud-hint">Zeigen: Partikel + Abstände hervorheben · Halten: Mauskraft</span>
+        <span class="chip"><span class="muted" data-i18n="hud.particles">Partikel</span> <b id="hud-n">0</b></span>
+        <span class="chip"><span class="muted ltr">fps</span> <b id="hud-fps">—</b></span>
+        <span class="chip"><span class="muted" data-i18n="hud.ms">ms/Frame</span> <b id="hud-ms">—</b></span>
+        <span class="chip"><span class="muted" data-i18n="hud.links">Verbindungen</span> <b id="hud-links">—</b></span>
+        <span class="chip" id="hud-checks-chip"><span class="muted" data-i18n="hud.checks">Prüfungen</span> <b id="hud-checks">—</b></span>
+        <span class="chip"><b id="hud-search" class="ltr">Quadtree</b></span>
+        <span class="chip chip-hint" id="hud-hint" data-i18n="hud.hint">Zeigen: Partikel + Abstände hervorheben · Halten: Mauskraft</span>
       </div>
     </section>
 
-    <section id="math-panel" class="panel math" aria-label="Mathematik live">
+    <section id="math-panel" class="panel math" aria-label="Mathematik live" data-i18n-attr="aria-label:math.title">
       <div class="panel-head">
-        <h2>Mathematik live</h2>
-        <span class="muted small">aktualisiert alle 250 ms · <kbd>M</kbd> blendet aus</span>
+        <h2 data-i18n="math.title">Mathematik live</h2>
+        <span class="muted small" data-i18n-html="math.sub">aktualisiert alle 250 ms · <kbd>M</kbd> blendet aus</span>
       </div>
       <div class="math-grid">
         <div class="math-card">
-          <h3>Abstand <span class="tag">Pythagoras</span></h3>
+          <h3><span data-i18n="math.dist.title">Abstand</span> <span class="tag" data-i18n="math.dist.tag">Pythagoras</span></h3>
           <div class="formula" id="m-dist">d = √(Δx² + Δy²)</div>
           <p class="note" id="m-dist-note">Zeige auf ein Partikel – dann für sein nächstes Paar.</p>
         </div>
         <div class="math-card">
-          <h3>Deckkraft der Linie</h3>
+          <h3 data-i18n="math.alpha.title">Deckkraft der Linie</h3>
           <div class="formula" id="m-alpha">α = 1 − d/d<sub>max</sub></div>
-          <p class="note">Nah = deckend, bei d<sub>max</sub> unsichtbar.</p>
+          <p class="note" data-i18n-html="math.alpha.note">Nah = deckend, bei d<sub>max</sub> unsichtbar.</p>
         </div>
         <div class="math-card">
-          <h3>Paare <span class="tag">Brute-Force vs. Quadtree</span></h3>
+          <h3><span data-i18n="math.pairs.title">Paare</span> <span class="tag" data-i18n="math.pairs.tag">Brute-Force vs. Quadtree</span></h3>
           <div class="formula" id="m-pairs">n(n−1)/2</div>
           <p class="note" id="m-pairs-note">Prüfungen pro Frame.</p>
         </div>
         <div class="math-card">
-          <h3>Mauskraft</h3>
+          <h3 data-i18n="math.mouse.title">Mauskraft</h3>
           <div class="formula" id="m-mouse">F = R / max(d, d<sub>min</sub>)</div>
-          <p class="note">Nächstes betroffenes Partikel bei gedrückter Maus.</p>
+          <p class="note" data-i18n="math.mouse.note">Nächstes betroffenes Partikel bei gedrückter Maus.</p>
         </div>
         <div class="math-card">
-          <h3>Reibung <span class="tag">geometrischer Zerfall</span></h3>
+          <h3><span data-i18n="math.friction.title">Reibung</span> <span class="tag" data-i18n="math.friction.tag">geometrischer Zerfall</span></h3>
           <div class="formula" id="m-friction">v<sub>n+1</sub> = f · v<sub>n</sub></div>
           <p class="note" id="m-friction-note">Halbwertszeit in 60-Hz-Frames.</p>
         </div>
         <div class="math-card">
-          <h3>Feder <span class="tag">Hooke + Dämpfung</span></h3>
+          <h3><span data-i18n="math.spring.title">Feder</span> <span class="tag" data-i18n="math.spring.tag">Hooke + Dämpfung</span></h3>
           <div class="formula" id="m-spring">F = −k(x − x₀) − c·v</div>
           <p class="note" id="m-spring-note">Kritisch gedämpft bei c = 2√k.</p>
         </div>
         <div class="math-card wide">
-          <h3>Kurve <span class="tag" id="m-curve-name">Kreis</span></h3>
+          <h3><span data-i18n="math.curve.title">Kurve</span> <span class="tag" id="m-curve-name">Kreis</span></h3>
           <div class="formula" id="m-curve">x = cos t, y = sin t</div>
           <p class="note" id="m-curve-note">Partikel i bekommt den Zielpunkt bei t<sub>i</sub> = i/n · Periode.</p>
         </div>
         <div class="math-card">
-          <h3>Leistung</h3>
+          <h3 data-i18n="math.perf.title">Leistung</h3>
           <div class="formula" id="m-perf">— fps · — ms/Frame</div>
           <p class="note" id="m-perf-note">dt wird pro Frame gemessen; die Bewegung ist bildratenunabhängig.</p>
         </div>
@@ -235,68 +237,86 @@
 
 <section id="about" class="about">
   <div class="about-inner">
-    <h2>Über Particle Network</h2>
-    <p>Ein Netz aus Partikeln, das sich frei bewegt, sich mit Linien verbindet, der Maus ausweicht und auf Wunsch zu einer mathematischen Kurve zusammenzieht. Der Reiz liegt nicht nur im Bild: Jede Wirkung, die man sieht, ist eine kurze Formel – und das Mathe-Panel über diesem Text zeigt sie live mit den gerade gültigen Zahlen. Hier steht, was dahintersteckt.</p>
+    <div id="explain" class="panel explain-panel">
+      <h2 data-i18n="explain.title">So funktioniert es</h2>
+      <h3 data-i18n="explain.idea">Die Idee</h3>
+      <p data-i18n="explain.idea.p">Punkte bewegen sich und prallen an den Rändern ab. Zwischen je zwei Punkten, die nah beieinander liegen, zeichnen wir eine Linie – so entsteht ein lebendiges Netz, wie Sterne, die man zu Sternbildern verbindet, nur dass es sich ständig ändert. Danach bitten wir die Punkte, sich auf einer mathematischen Kurve aufzustellen: Kreis, Rose, Herz.</p>
+      <h3 data-i18n="explain.how">So arbeitet der Algorithmus</h3>
+      <ol>
+        <li data-i18n="explain.how.s1">Jeder Punkt hat einen Ort und eine Geschwindigkeit. In jedem Frame wird die Geschwindigkeit (mal Frame-Dauer dt) zum Ort addiert; am Rand wird sie umgekehrt.</li>
+        <li data-i18n-html="explain.how.s2">Für jedes Paar berechnen wir den Abstand mit dem Satz des Pythagoras. Ist er kleiner als die Reichweite d<sub>max</sub>, zeichnen wir eine Linie – je näher die Punkte, desto deutlicher.</li>
+        <li data-i18n="explain.how.s3">Bei gedrückter Maustaste schiebt der Zeiger die Punkte in seiner Nähe (im Radius R) weg. Die Kraft wird mit der Entfernung schwächer, und die Reibung f bremst den Schub nach und nach.</li>
+        <li data-i18n="explain.how.s4">Wählst du eine Zielkurve und erhöhst die „Formstärke s“, bekommt jeder Punkt ein Ziel auf der Kurve, und eine „Feder“ zieht ihn dorthin.</li>
+      </ol>
+      <h3 data-i18n="explain.math">Die Mathematik dahinter</h3>
+      <div class="formula">d = √(Δx² + Δy²) ,&nbsp;&nbsp; α = 1 − d/d<sub>max</sub><br>x = sin(a·t + δ) ,&nbsp;&nbsp; y = sin(b·t)<br>r = cos(k·θ)</div>
+      <p data-i18n-html="explain.math.p">Die erste Zeile ist der Abstand und die Deckkraft der Linie, die zweite die Lissajous-Figur, die dritte die Rosenkurve in Polarkoordinaten. Es gibt n(n−1)/2 Paare – deshalb benutzen wir bei vielen Punkten den Quadtree.</p>
+      <h3 data-i18n="explain.try">Ausprobieren</h3>
+      <p data-i18n-html="explain.try.p">Lass das Mathe-Panel offen (Taste <kbd>M</kbd>) und sieh zu, wie sich die Werte live ändern. Wähle dann unter „Zielkurve“ die Rosenkurve, schiebe „Formstärke s“ nach rechts und verändere k: Die Zahl der Blätter ändert sich.</p>
+    </div>
 
-    <h3>Abstand: Pythagoras</h3>
-    <p>Zwei Partikel liegen bei (x₁, y₁) und (x₂, y₂). Ihr Abstand ist die Hypotenuse des rechtwinkligen Dreiecks mit den Katheten Δx = x₂ − x₁ und Δy = y₂ − y₁, also <span class="formula">d = √(Δx² + Δy²)</span>. Diese Wurzel ist die teuerste Rechnung im ganzen Programm; deshalb wird zuerst d² mit d<sub>max</sub>² verglichen und die Wurzel nur für die Paare gezogen, die wirklich eine Linie bekommen. Zeigst du auf ein Partikel, erscheinen die Abstände zu seinen Nachbarn direkt an den Linien.</p>
+    <h2 id="about-text" data-i18n="about.title">Über Particle Network</h2>
+    <p data-i18n-html="about.intro">Ein Netz aus Partikeln, das sich frei bewegt, sich mit Linien verbindet, der Maus ausweicht und auf Wunsch zu einer mathematischen Kurve zusammenzieht. Der Reiz liegt nicht nur im Bild: Jede Wirkung, die man sieht, ist eine kurze Formel – und das Mathe-Panel über diesem Text zeigt sie live mit den gerade gültigen Zahlen. Hier steht, was dahintersteckt.</p>
 
-    <h3>Deckkraft: lineare Abbildung</h3>
-    <p>Eine Linie soll bei d = 0 voll deckend und bei d = d<sub>max</sub> gerade verschwunden sein. Die einfachste Funktion mit diesen zwei Stützstellen ist die Gerade <span class="formula">α = 1 − d/d<sub>max</sub></span>: Der Quotient d/d<sub>max</sub> normiert den Abstand auf 0…1, „1 minus“ dreht die Richtung um. Die Variante <span class="formula">α = (1 − d/d<sub>max</sub>)²</span> fällt zunächst schneller ab und lässt nur nahe Paare kräftig – das Netz wirkt „knotiger“. Beide Kurven treffen sich in den Endpunkten, unterscheiden sich aber in der Mitte: bei d = d<sub>max</sub>/2 ist α linear 0,5 und quadratisch 0,25.</p>
+    <h3 data-i18n="about.dist.h">Abstand: Pythagoras</h3>
+    <p data-i18n-html="about.dist.p">Zwei Partikel liegen bei (x₁, y₁) und (x₂, y₂). Ihr Abstand ist die Hypotenuse des rechtwinkligen Dreiecks mit den Katheten Δx = x₂ − x₁ und Δy = y₂ − y₁, also <span class="formula">d = √(Δx² + Δy²)</span>. Diese Wurzel ist die teuerste Rechnung im ganzen Programm; deshalb wird zuerst d² mit d<sub>max</sub>² verglichen und die Wurzel nur für die Paare gezogen, die wirklich eine Linie bekommen. Zeigst du auf ein Partikel, erscheinen die Abstände zu seinen Nachbarn direkt an den Linien.</p>
 
-    <h3>Paare zählen: n(n−1)/2 und der Quadtree</h3>
-    <p>Jedes Partikel könnte mit jedem anderen verbunden sein. Aus n Partikeln lassen sich n·(n−1) geordnete Paare bilden; da die Verbindung von A nach B dieselbe ist wie von B nach A, halbiert sich das zu <span class="formula">n(n−1)/2</span> – bei 400 Partikeln 79 800, bei 2 000 fast zwei Millionen Abstandsprüfungen pro Frame. Das wächst quadratisch: doppelt so viele Partikel, viermal so viel Arbeit. Ein <strong>Quadtree</strong> teilt die Fläche rekursiv in vier Quadranten, bis jede Zelle höchstens k Punkte hält. Für ein Partikel muss man dann nur die Zellen ansehen, die sein Suchquadrat der Seitenlänge 2·d<sub>max</sub> berühren. Der Aufbau kostet etwa n·log n, jede Abfrage im Mittel log n plus die Treffer – insgesamt statt O(n²) rund O(n log n). Das Mathe-Panel stellt beide Zahlen nebeneinander; <kbd>Q</kbd> zeigt die Zellen.</p>
+    <h3 data-i18n="about.alpha.h">Deckkraft: lineare Abbildung</h3>
+    <p data-i18n-html="about.alpha.p">Eine Linie soll bei d = 0 voll deckend und bei d = d<sub>max</sub> gerade verschwunden sein. Die einfachste Funktion mit diesen zwei Stützstellen ist die Gerade <span class="formula">α = 1 − d/d<sub>max</sub></span>: Der Quotient d/d<sub>max</sub> normiert den Abstand auf 0…1, „1 minus“ dreht die Richtung um. Die Variante <span class="formula">α = (1 − d/d<sub>max</sub>)²</span> fällt zunächst schneller ab und lässt nur nahe Paare kräftig – das Netz wirkt „knotiger“. Beide Kurven treffen sich in den Endpunkten, unterscheiden sich aber in der Mitte: bei d = d<sub>max</sub>/2 ist α linear 0,5 und quadratisch 0,25.</p>
 
-    <h3>Mauskraft: umgekehrt proportional zum Abstand</h3>
-    <p>Wird die Maus gedrückt, bekommt jedes Partikel im Radius R einen Schub vom Zeiger weg mit dem Betrag <span class="formula">F = R/d</span>: am Rand des Kreises (d = R) genau 1, in halber Entfernung 2, ganz nah beliebig groß. Genau dort lag der Fehler des Ursprungsprojekts – bei d = 0 wird R/0 unendlich, und ein einziges unendliches Partikel steckt das ganze Netz mit NaN an. Darum gibt es eine untere Schranke: <span class="formula">F = R / max(d, d<sub>min</sub>)</span> mit d<sub>min</sub> = 1 px begrenzt die Kraft auf höchstens R. Der Schub wird in eine eigene Geschwindigkeit addiert, die die Reibung wieder abbaut; „anziehen“ dreht nur das Vorzeichen um.</p>
+    <h3 data-i18n-html="about.pairs.h">Paare zählen: n(n−1)/2 und der Quadtree</h3>
+    <p data-i18n-html="about.pairs.p">Jedes Partikel könnte mit jedem anderen verbunden sein. Aus n Partikeln lassen sich n·(n−1) geordnete Paare bilden; da die Verbindung von A nach B dieselbe ist wie von B nach A, halbiert sich das zu <span class="formula">n(n−1)/2</span> – bei 400 Partikeln 79 800, bei 2 000 fast zwei Millionen Abstandsprüfungen pro Frame. Das wächst quadratisch: doppelt so viele Partikel, viermal so viel Arbeit. Ein <strong>Quadtree</strong> teilt die Fläche rekursiv in vier Quadranten, bis jede Zelle höchstens k Punkte hält. Für ein Partikel muss man dann nur die Zellen ansehen, die sein Suchquadrat der Seitenlänge 2·d<sub>max</sub> berühren. Der Aufbau kostet etwa n·log n, jede Abfrage im Mittel log n plus die Treffer – insgesamt statt O(n²) rund O(n log n). Das Mathe-Panel stellt beide Zahlen nebeneinander; <kbd>Q</kbd> zeigt die Zellen.</p>
 
-    <h3>Reibung: geometrischer Zerfall und Halbwertszeit</h3>
-    <p>Der Mausschub wird in jedem Frame mit f multipliziert: <span class="formula">v<sub>n+1</sub> = f·v<sub>n</sub></span>, also v<sub>n</sub> = f<sup>n</sup>·v₀ – eine geometrische Folge. Nach wie vielen Frames ist die Hälfte übrig? f<sup>n</sup> = 0,5 löst man mit dem Logarithmus: <span class="formula">n<sub>½</sub> = ln 0,5 / ln f</span>. Für f = 0,95 sind das 13,5 Frames, für f = 0,9 nur 6,6. Damit die Zahl nicht von der Bildrate abhängt, gilt f „pro 60-Hz-Frame“ und wird auf die tatsächliche Frame-Dauer dt umgerechnet: Faktor f<sup>60·dt</sup>. Zwei Frames bei 120 Hz ergeben so exakt einen Frame bei 60 Hz.</p>
+    <h3 data-i18n="about.mouse.h">Mauskraft: umgekehrt proportional zum Abstand</h3>
+    <p data-i18n-html="about.mouse.p">Wird die Maus gedrückt, bekommt jedes Partikel im Radius R einen Schub vom Zeiger weg mit dem Betrag <span class="formula">F = R/d</span>: am Rand des Kreises (d = R) genau 1, in halber Entfernung 2, ganz nah beliebig groß. Genau dort lag der Fehler des Ursprungsprojekts – bei d = 0 wird R/0 unendlich, und ein einziges unendliches Partikel steckt das ganze Netz mit NaN an. Darum gibt es eine untere Schranke: <span class="formula">F = R / max(d, d<sub>min</sub>)</span> mit d<sub>min</sub> = 1 px begrenzt die Kraft auf höchstens R. Der Schub wird in eine eigene Geschwindigkeit addiert, die die Reibung wieder abbaut; „anziehen“ dreht nur das Vorzeichen um.</p>
 
-    <h3>Feder: Hooke und Dämpfung</h3>
-    <p>Jedes Partikel i hat einen Zielpunkt x₀ auf der gewählten Kurve. Eine Feder zieht es dorthin mit der Kraft <span class="formula">F = −k(x − x₀) − c·v</span>: Der erste Term ist das Hookesche Gesetz (Kraft proportional zur Auslenkung, entgegengesetzt), der zweite eine Dämpfung proportional zur Geschwindigkeit. Ohne Dämpfung (c = 0) schwingt das Partikel ewig um sein Ziel, bei kleinem c pendelt es sich langsam ein, bei <span class="formula">c = 2√k</span> ist das System <em>kritisch gedämpft</em> und erreicht das Ziel am schnellsten ohne Überschwingen; noch größeres c bremst nur. Die Formstärke s skaliert die Steifigkeit (s·k) und blendet gleichzeitig den freien Flug mit (1 − s) aus – so morpht das Netz stufenlos zwischen Zufall und Kurve.</p>
+    <h3 data-i18n="about.friction.h">Reibung: geometrischer Zerfall und Halbwertszeit</h3>
+    <p data-i18n-html="about.friction.p">Der Mausschub wird in jedem Frame mit f multipliziert: <span class="formula">v<sub>n+1</sub> = f·v<sub>n</sub></span>, also v<sub>n</sub> = f<sup>n</sup>·v₀ – eine geometrische Folge. Nach wie vielen Frames ist die Hälfte übrig? f<sup>n</sup> = 0,5 löst man mit dem Logarithmus: <span class="formula">n<sub>½</sub> = ln 0,5 / ln f</span>. Für f = 0,95 sind das 13,5 Frames, für f = 0,9 nur 6,6. Damit die Zahl nicht von der Bildrate abhängt, gilt f „pro 60-Hz-Frame“ und wird auf die tatsächliche Frame-Dauer dt umgerechnet: Faktor f<sup>60·dt</sup>. Zwei Frames bei 120 Hz ergeben so exakt einen Frame bei 60 Hz.</p>
 
-    <h3>Die Kurven</h3>
-    <p><strong>Kreis</strong>: x = cos t, y = sin t – die Grundform aller anderen. <strong>Lissajous</strong>: <span class="formula">x = A·sin(a·t + δ), y = B·sin(b·t)</span>, zwei Schwingungen mit den Frequenzen a und b und einer Phasenverschiebung δ. Die Kurve ist genau dann geschlossen, wenn a/b rational ist – bei ganzen Zahlen also immer; a = b mit δ = π/2 gibt einen Kreis, δ = 0 eine Gerade. <strong>Rosenkurve</strong>: <span class="formula">r = cos(k·θ)</span> in Polarkoordinaten. Für gerades k entstehen 2k Blätter, für ungerades k nur k, weil die Kurve dann in π schon fertig ist und sich in der zweiten Hälfte selbst überdeckt. Bei gebrochenem k = p/q schließt sie sich erst nach 2π·q. <strong>Archimedische Spirale</strong>: <span class="formula">r = a + b·θ</span>, der Radius wächst linear mit dem Winkel, benachbarte Windungen haben den konstanten Abstand 2π·b. <strong>Herzkurve</strong>: die klassische Parametrisierung (16 sin³t, 13 cos t − 5 cos 2t − 2 cos 3t − cos 4t), eine Fourier-Summe weniger Cosinus-Terme. <strong>Superformel</strong> nach Gielis: <span class="formula">r(φ) = (|cos(mφ/4)/a|<sup>n₂</sup> + |sin(mφ/4)/b|<sup>n₃</sup>)<sup>−1/n₁</sup></span> verallgemeinert die Ellipse (m = 4, n₁ = n₂ = n₃ = 2, a = b ergibt den Kreis): m legt die Zähligkeit fest, die Exponenten formen zwischen Stern, Blume und Quadrat.</p>
+    <h3 data-i18n="about.spring.h">Feder: Hooke und Dämpfung</h3>
+    <p data-i18n-html="about.spring.p">Jedes Partikel i hat einen Zielpunkt x₀ auf der gewählten Kurve. Eine Feder zieht es dorthin mit der Kraft <span class="formula">F = −k(x − x₀) − c·v</span>: Der erste Term ist das Hookesche Gesetz (Kraft proportional zur Auslenkung, entgegengesetzt), der zweite eine Dämpfung proportional zur Geschwindigkeit. Ohne Dämpfung (c = 0) schwingt das Partikel ewig um sein Ziel, bei kleinem c pendelt es sich langsam ein, bei <span class="formula">c = 2√k</span> ist das System <em>kritisch gedämpft</em> und erreicht das Ziel am schnellsten ohne Überschwingen; noch größeres c bremst nur. Die Formstärke s skaliert die Steifigkeit (s·k) und blendet gleichzeitig den freien Flug mit (1 − s) aus – so morpht das Netz stufenlos zwischen Zufall und Kurve.</p>
 
-    <h3>Zeitschritt: warum dt zählt</h3>
-    <p>Die Ursprungsprojekte addierten pro Frame „x += vx“ – auf einem 144-Hz-Monitor liefen sie deshalb 2,4-mal so schnell wie bei 60 Hz. Hier sind alle Geschwindigkeiten in px/s, und jeder Frame misst seine Dauer dt: <span class="formula">x ← x + v·dt</span>. Der Zerfall der Reibung wird zu f<sup>60·dt</sup>, die Feder wird semi-implizit integriert (erst Geschwindigkeit, dann Position), was auch bei großen Dämpfungen stabil bleibt. Gleiche Bahnen bei jeder Bildrate – die Tests prüfen es nach: zweimal 1/60 s ergibt dasselbe wie einmal 1/30 s.</p>
+    <h3 data-i18n="about.curves.h">Die Kurven</h3>
+    <p data-i18n-html="about.curves.p"><strong>Kreis</strong>: x = cos t, y = sin t – die Grundform aller anderen. <strong>Lissajous</strong>: <span class="formula">x = A·sin(a·t + δ), y = B·sin(b·t)</span>, zwei Schwingungen mit den Frequenzen a und b und einer Phasenverschiebung δ. Die Kurve ist genau dann geschlossen, wenn a/b rational ist – bei ganzen Zahlen also immer; a = b mit δ = π/2 gibt einen Kreis, δ = 0 eine Gerade. <strong>Rosenkurve</strong>: <span class="formula">r = cos(k·θ)</span> in Polarkoordinaten. Für gerades k entstehen 2k Blätter, für ungerades k nur k, weil die Kurve dann in π schon fertig ist und sich in der zweiten Hälfte selbst überdeckt. Bei gebrochenem k = p/q schließt sie sich erst nach 2π·q. <strong>Archimedische Spirale</strong>: <span class="formula">r = a + b·θ</span>, der Radius wächst linear mit dem Winkel, benachbarte Windungen haben den konstanten Abstand 2π·b. <strong>Herzkurve</strong>: die klassische Parametrisierung (16 sin³t, 13 cos t − 5 cos 2t − 2 cos 3t − cos 4t), eine Fourier-Summe weniger Cosinus-Terme. <strong>Superformel</strong> nach Gielis: <span class="formula">r(φ) = (|cos(mφ/4)/a|<sup>n₂</sup> + |sin(mφ/4)/b|<sup>n₃</sup>)<sup>−1/n₁</sup></span> verallgemeinert die Ellipse (m = 4, n₁ = n₂ = n₃ = 2, a = b ergibt den Kreis): m legt die Zähligkeit fest, die Exponenten formen zwischen Stern, Blume und Quadrat.</p>
+
+    <h3 data-i18n="about.dt.h">Zeitschritt: warum dt zählt</h3>
+    <p data-i18n-html="about.dt.p">Die Ursprungsprojekte addierten pro Frame „x += vx“ – auf einem 144-Hz-Monitor liefen sie deshalb 2,4-mal so schnell wie bei 60 Hz. Hier sind alle Geschwindigkeiten in px/s, und jeder Frame misst seine Dauer dt: <span class="formula">x ← x + v·dt</span>. Der Zerfall der Reibung wird zu f<sup>60·dt</sup>, die Feder wird semi-implizit integriert (erst Geschwindigkeit, dann Position), was auch bei großen Dämpfungen stabil bleibt. Gleiche Bahnen bei jeder Bildrate – die Tests prüfen es nach: zweimal 1/60 s ergibt dasselbe wie einmal 1/30 s.</p>
 
     <div class="about-cols">
       <div>
-        <h3>Tastaturkürzel</h3>
+        <h3 data-i18n="keys.h">Tastaturkürzel</h3>
         <table class="shortcuts">
-          <tr><td><kbd>Space</kbd></td><td>Start / Pause</td></tr>
-          <tr><td><kbd>N</kbd></td><td>Ein Schritt</td></tr>
-          <tr><td><kbd>R</kbd></td><td>Partikel aus dem Seed neu erzeugen</td></tr>
-          <tr><td><kbd>Q</kbd></td><td>Quadtree-Zellen ein/aus</td></tr>
-          <tr><td><kbd>L</kbd></td><td>Linien ein/aus</td></tr>
-          <tr><td><kbd>M</kbd></td><td>Mathe-Panel ein/aus</td></tr>
-          <tr><td><kbd>1</kbd>–<kbd>6</kbd></td><td>Kurve: Kreis, Lissajous, Rose, Spirale, Herz, Superformel</td></tr>
+          <tr><td class="ltr"><kbd>Space</kbd></td><td data-i18n="keys.space">Start / Pause</td></tr>
+          <tr><td class="ltr"><kbd>N</kbd></td><td data-i18n="keys.n">Ein Schritt</td></tr>
+          <tr><td class="ltr"><kbd>R</kbd></td><td data-i18n="keys.r">Partikel aus dem Seed neu erzeugen</td></tr>
+          <tr><td class="ltr"><kbd>Q</kbd></td><td data-i18n="keys.q">Quadtree-Zellen ein/aus</td></tr>
+          <tr><td class="ltr"><kbd>L</kbd></td><td data-i18n="keys.l">Linien ein/aus</td></tr>
+          <tr><td class="ltr"><kbd>M</kbd></td><td data-i18n="keys.m">Mathe-Panel ein/aus</td></tr>
+          <tr><td class="ltr"><kbd>1</kbd>–<kbd>6</kbd></td><td data-i18n="keys.digits">Kurve: Kreis, Lissajous, Rose, Spirale, Herz, Superformel</td></tr>
         </table>
-        <p class="small muted" style="margin-top:10px">Maus: Zeigen hebt ein Partikel mit seinen Verbindungen und Abständen hervor, gedrückt halten wirkt die Mauskraft.</p>
+        <p class="small muted" style="margin-top:10px" data-i18n="keys.mouse">Maus: Zeigen hebt ein Partikel mit seinen Verbindungen und Abständen hervor, gedrückt halten wirkt die Mauskraft.</p>
       </div>
       <div>
-        <h3>Unter der Haube</h3>
+        <h3 data-i18n="tech.h">Unter der Haube</h3>
         <ul class="tech">
-          <li>Positionen, freie Geschwindigkeiten, Mausschub und Federgeschwindigkeit liegen in <span class="formula">Float32Array</span>s; der Schritt läuft allokationsfrei.</li>
-          <li>Der Quadtree stammt aus dem Boids-Projekt (<span class="formula">js/quadtree.js</span>) und wird pro Frame neu aufgebaut; Kandidaten kommen aus dem umschließenden Quadrat des Suchkreises.</li>
-          <li>Linien werden nach Deckkraft in 16 Stufen gebündelt, Partikel nach Farbe – wenige Pfade statt tausender Einzelaufrufe. DPR-scharfes Canvas, PNG-Export.</li>
-          <li>Die Logik (<span class="formula">particles.js</span>, <span class="formula">shapes.js</span>) läuft ohne DOM auch in Node und ist mit <span class="formula">node:test</span> abgedeckt.</li>
+          <li data-i18n-html="tech.li1">Positionen, freie Geschwindigkeiten, Mausschub und Federgeschwindigkeit liegen in <span class="formula">Float32Array</span>s; der Schritt läuft allokationsfrei.</li>
+          <li data-i18n-html="tech.li2">Der Quadtree stammt aus dem Boids-Projekt (<span class="formula">js/quadtree.js</span>) und wird pro Frame neu aufgebaut; Kandidaten kommen aus dem umschließenden Quadrat des Suchkreises.</li>
+          <li data-i18n-html="tech.li3">Linien werden nach Deckkraft in 16 Stufen gebündelt, Partikel nach Farbe – wenige Pfade statt tausender Einzelaufrufe. DPR-scharfes Canvas, PNG-Export.</li>
+          <li data-i18n-html="tech.li4">Die Logik (<span class="formula">particles.js</span>, <span class="formula">shapes.js</span>) läuft ohne DOM auch in Node und ist mit <span class="formula">node:test</span> abgedeckt.</li>
         </ul>
-        <h3 style="margin-top:22px">Herkunft</h3>
-        <p class="small">Zusammenlegung zweier kleiner Tutorial-Projekte aus 2024: <em>Particle Effects</em> (400 farbige Partikel, Verbindungslinien unter 100 px, α = 1 − d/d<sub>max</sub>, Farbton aus x) und <em>Particle Physics</em> (300 Partikel, Mausschub F = R/d, Reibung 0,95, Wandabprall, Resize).</p>
+        <h3 style="margin-top:22px" data-i18n="origin.h">Herkunft</h3>
+        <p class="small" data-i18n-html="origin.p">Zusammenlegung zweier kleiner Tutorial-Projekte aus 2024: <em>Particle Effects</em> (400 farbige Partikel, Verbindungslinien unter 100 px, α = 1 − d/d<sub>max</sub>, Farbton aus x) und <em>Particle Physics</em> (300 Partikel, Mausschub F = R/d, Reibung 0,95, Wandabprall, Resize).</p>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="footer">
-  Gebaut mit reinem JavaScript und HTML5 Canvas – ohne Frameworks, ohne Abhängigkeiten.
-</footer>
+<footer class="footer" data-i18n="footer">Gebaut mit reinem JavaScript und HTML5 Canvas – ohne Frameworks, ohne Abhängigkeiten.</footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="js/i18n.js"></script>
+<script src="js/lang.js"></script>
 <script src="js/quadtree.js"></script>
 <script src="js/particles.js"></script>
 <script src="js/shapes.js"></script>

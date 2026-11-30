@@ -18,14 +18,15 @@
   /** Reihenfolge der acht Nachbarschaften, wie Wolfram sie notiert: 111, 110, …, 000. */
   const NEIGHBOURHOODS = [7, 6, 5, 4, 3, 2, 1, 0];
 
+  /* `key` ist ein stabiler Wörterbuch-Schlüssel; die Oberfläche übersetzt ihn (js/lang.js). */
   const ELEMENTARY_PRESETS = [
-    { rule: 30, name: 'Regel 30 – Chaos (Zufallsgenerator)' },
-    { rule: 90, name: 'Regel 90 – Sierpinski-Dreieck' },
-    { rule: 110, name: 'Regel 110 – Turing-vollständig' },
-    { rule: 184, name: 'Regel 184 – Verkehrsmodell' },
-    { rule: 54, name: 'Regel 54 – Gleiter & Kollisionen' },
-    { rule: 150, name: 'Regel 150 – Additiv (XOR aller drei)' },
-    { rule: 254, name: 'Regel 254 – Ausbreitung' }
+    { rule: 30, key: 'el.preset.30' },
+    { rule: 90, key: 'el.preset.90' },
+    { rule: 110, key: 'el.preset.110' },
+    { rule: 184, key: 'el.preset.184' },
+    { rule: 54, key: 'el.preset.54' },
+    { rule: 150, key: 'el.preset.150' },
+    { rule: 254, key: 'el.preset.254' }
   ];
 
   function normalizeRule(rule) {
@@ -100,12 +101,12 @@
 
   const TURNS = { R: 1, L: 3, N: 0, U: 2 };
   const ANT_PRESETS = [
-    { rules: 'RL', name: 'RL – klassische Ameise (Autobahn nach ≈10 000 Schritten)' },
-    { rules: 'RLR', name: 'RLR – chaotisches Wachstum' },
-    { rules: 'LLRR', name: 'LLRR – symmetrisches Muster' },
-    { rules: 'LRRRRRLLR', name: 'LRRRRRLLR – füllt ein Quadrat' },
-    { rules: 'LLRRRLRLRLLR', name: 'LLRRRLRLRLLR – gewachsene Autobahn' },
-    { rules: 'RRLLLRLLLRRR', name: 'RRLLLRLLLRRR – dreieckige Autobahn' }
+    { rules: 'RL', key: 'ant.preset.rl' },
+    { rules: 'RLR', key: 'ant.preset.rlr' },
+    { rules: 'LLRR', key: 'ant.preset.llrr' },
+    { rules: 'LRRRRRLLR', key: 'ant.preset.lrrrrrllr' },
+    { rules: 'LLRRRLRLRLLR', key: 'ant.preset.llrrrlrlrllr' },
+    { rules: 'RRLLLRLLLRRR', key: 'ant.preset.rrlllrlllrrr' }
   ];
 
   /** Regel-String wie „RL“ oder „RRLLLRLLLRRR“ → Array von Drehungen (Vielfache von 90°). */
@@ -407,17 +408,17 @@
   const PRESETS = [
     {
       id: 'diode',
-      name: 'Diode – oben durchlässig, unten sperrend',
+      key: 'wire.preset.diode',
       rows: [].concat(DIODE_FORWARD, ['................'], DIODE_REVERSE)
     },
     {
       id: 'clock',
-      name: 'Taktgeber – Schleife mit einem Elektron',
+      key: 'wire.preset.clock',
       rows: CLOCK
     },
     {
       id: 'xor',
-      name: 'XOR-Gatter – nur A · nur B · A und B',
+      key: 'wire.preset.xor',
       rows: (function () {
         const A = xorGate(true, false), B = xorGate(false, true), AB = xorGate(true, true);
         return A.map((l, i) => l + '...' + B[i] + '...' + AB[i]);
@@ -425,7 +426,7 @@
     },
     {
       id: 'and',
-      name: 'UND-Gatter – (A ∨ B) ⊕ (A ⊕ B), beide Eingänge aktiv',
+      key: 'wire.preset.and',
       rows: andGate(true, true)
     }
   ];

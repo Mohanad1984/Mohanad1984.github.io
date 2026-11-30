@@ -1,11 +1,27 @@
-/* app.js – UI, Rendering und Eingabe für Marching Squares und Metaballs. Benötigt marching.js. */
+/* app.js – UI, Rendering und Eingabe für Marching Squares und Metaballs.
+ * Benötigt i18n.js, lang.js (Texte in Deutsch, Englisch, Arabisch) und marching.js. */
 (function () {
   'use strict';
 
   const M = window.Marching;
+  const I18n = window.I18n;
+  I18n.init(); // Sprache festlegen, bevor die ersten Texte gesetzt werden
+
   const $ = (id) => document.getElementById(id);
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-  const fmt = (v, d = 2) => Number(v).toFixed(d).replace('.', ',');
+  /* Dezimalkomma nur auf Deutsch; Englisch und Arabisch mit Punkt, immer westliche Ziffern. */
+  const fmt = (v, d = 2) => {
+    const s = Number(v).toFixed(d);
+    return I18n.lang() === 'de' ? s.replace('.', ',') : s;
+  };
+  const fmtInt = (n) => n.toLocaleString(I18n.lang() === 'de' ? 'de-DE' : 'en-US');
+  const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  /** Text mit HTML aus dem Wörterbuch; die eingesetzten Werte werden vorher maskiert. */
+  function tHtml(key, vars) {
+    const safe = {};
+    for (const k in (vars || {})) safe[k] = escHtml(vars[k]);
+    return I18n.t(key, safe);
+  }
 
   const THEME_KEY = 'metaballs.theme';
   const MAX_BALLS = 30;
@@ -43,7 +59,7 @@
     // Eigene Funktion
     exprText: 'sin(x*0.02)+cos(y*0.02)',
     exprFn: null,
-    exprError: '',
+    exprError: null, // { key, params } – Wortlaut kommt aus dem Wörterbuch
     // Malen
     brush: 40
   };
@@ -146,7 +162,7 @@
   }
 
   function addBall(x, y) {
-    if (state.balls.length >= MAX_BALLS) { toast('Höchstens ' + MAX_BALLS + ' Bälle'); return; }
+    if (state.balls.length >= MAX_BALLS) { toast('toast.max', { n: MAX_BALLS }); return; }
     const b = randomBall(state.radius * (0.7 + Math.random() * 0.6));
     if (x !== undefined) { b.x = x; b.y = y; }
     state.balls.push(b);
@@ -156,7 +172,7 @@
   }
 
   function removeBall(index) {
-    if (state.balls.length <= 1) { toast('Mindestens ein Ball bleibt'); return; }
+    if (state.balls.length <= 1) { toast('toast.min'); return; }
     state.balls.splice(index === undefined ? state.balls.length - 1 : index, 1);
     state.count = state.balls.length;
     syncControls();
@@ -220,19 +236,36 @@
 
   /* -------------------------------------------------------- eigene funktion */
 
+  /** Macht aus einem Fehler von compileExpression (stabiler Schlüssel in e.code) einen Wörterbuch-Eintrag. */
+  function exprErrorFrom(e) {
+    if (e && e.code && I18n.has(e.code)) {
+      const params = Object.assign({}, e.params);
+      if (e.code === 'expr.name') params.allowed = M.VAR_NAMES.join(' ') + ', ' + M.MATH_NAMES.join(' ');
+      return { key: e.code, params };
+    }
+    return { key: 'expr.runtime', params: { msg: e && e.message ? e.message : String(e) } };
+  }
+
+  /** Zeigt die aktuelle Fehlermeldung in der gewählten Sprache (auch nach einem Sprachwechsel). */
+  function showExprError() {
+    const el = $('expr-error');
+    if (!state.exprError) { el.textContent = ''; return; }
+    el.innerHTML = tHtml(state.exprError.key, state.exprError.params);
+  }
+
   function applyExpression(text, silent) {
     const input = $('expr');
     try {
       state.exprFn = M.compileExpression(text);
       state.exprText = text;
-      state.exprError = '';
+      state.exprError = null;
       input.classList.remove('invalid');
-      $('expr-error').textContent = '';
+      showExprError();
       needsRender = true;
       return true;
     } catch (e) {
-      state.exprError = e.message;
-      $('expr-error').textContent = e.message;
+      state.exprError = exprErrorFrom(e);
+      showExprError();
       if (!silent) { input.classList.remove('invalid'); void input.offsetWidth; input.classList.add('invalid'); }
       return false;
     }
@@ -267,7 +300,11 @@
           f = M.sampleField((x, y, t) => fn(x, y, t, W, H), g.fc, g.fr, c, state.t, g.ox, g.oy, fieldBuf);
         } catch (e) {
           fieldBuf.fill(0);
-          $('expr-error').textContent = 'Fehler bei der Auswertung: ' + e.message;
+          const known = state.exprError;
+          if (!known || known.key !== 'expr.runtime' || known.params.msg !== e.message) {
+            state.exprError = { key: 'expr.runtime', params: { msg: e.message } };
+            showExprError();
+          }
         }
         break;
       }
@@ -465,9 +502,9 @@
 
     const ms = performance.now() - t0;
     msAvg = msAvg ? msAvg * 0.9 + ms * 0.1 : ms;
-    $('hud-cells').textContent = (g.cols * g.rows).toLocaleString('de-DE') + ' (' + g.cols + ' × ' + g.rows + ')';
-    $('hud-segs').textContent = segCount.toLocaleString('de-DE');
-    $('hud-polys').textContent = polyCount.toLocaleString('de-DE');
+    $('hud-cells').textContent = fmtInt(g.cols * g.rows) + ' (' + g.cols + ' × ' + g.rows + ')';
+    $('hud-segs').textContent = fmtInt(segCount);
+    $('hud-polys').textContent = fmtInt(polyCount);
     $('hud-ms').textContent = fmt(msAvg, 1) + ' ms';
   }
 
@@ -489,7 +526,7 @@
   function setRunning(on) {
     state.running = on;
     const btn = $('btn-play');
-    btn.textContent = on ? '❚❚ Pause' : '▶ Start';
+    btn.textContent = I18n.t(on ? 'anim.pause' : 'anim.start');
     btn.setAttribute('aria-pressed', String(on));
   }
 
@@ -637,7 +674,7 @@
     state.source = e.target.value;
     state.iso = DEFAULT_ISO[state.source];
     if (state.source === 'custom' && !state.exprFn) applyExpression(state.exprText, true);
-    if (state.source === 'paint') { ensurePaint(); if (!state.showHeat) toast('Tipp: Heatmap einschalten, um das gemalte Feld zu sehen'); }
+    if (state.source === 'paint') { ensurePaint(); if (!state.showHeat) toast('toast.heat'); }
     syncControls();
     needsRender = true;
   });
@@ -668,18 +705,18 @@
     $('source').value = state.source;
     for (const s of ['metaballs', 'waves', 'custom', 'paint']) $('opts-' + s).hidden = s !== state.source;
     canvas.dataset.mode = state.source;
-    $('count').value = state.count; $('count-out').textContent = String(state.count);
-    $('radius').value = state.radius; $('radius-out').textContent = state.radius + ' px';
-    $('speed').value = Math.round(state.speed * 10); $('speed-out').textContent = fmt(state.speed, 1) + '×';
+    $('count').value = state.count;
+    $('radius').value = state.radius;
+    $('speed').value = Math.round(state.speed * 10);
     $('formula').value = state.formula;
-    $('wave-a').value = Math.round(state.waveA * 1000); $('wave-a-out').textContent = fmt(state.waveA, 3);
-    $('wave-b').value = Math.round(state.waveB * 1000); $('wave-b-out').textContent = fmt(state.waveB, 3);
+    $('wave-a').value = Math.round(state.waveA * 1000);
+    $('wave-b').value = Math.round(state.waveB * 1000);
     $('expr').value = state.exprText;
-    $('brush').value = state.brush; $('brush-out').textContent = state.brush + ' px';
-    $('cell').value = state.cell; $('cell-out').textContent = state.cell + ' px';
-    $('iso').value = state.iso; $('iso-out').textContent = fmt(state.iso, 2);
+    $('brush').value = state.brush;
+    $('cell').value = state.cell;
+    $('iso').value = state.iso;
     $('multi').checked = state.multi; $('levels').disabled = !state.multi; $('iso').disabled = state.multi;
-    $('levels').value = state.levels; $('levels-out').textContent = String(state.levels);
+    $('levels').value = state.levels;
     $('interp').checked = state.interp;
     $('saddle').value = state.saddle;
     $('pad').checked = state.pad;
@@ -692,19 +729,35 @@
     $('show-balls').checked = state.showBalls;
     const ballsOnly = state.source === 'metaballs';
     $('btn-add').disabled = !ballsOnly; $('btn-remove').disabled = !ballsOnly;
-    $('hud-hint').textContent = {
-      metaballs: 'Ball ziehen · Klick setzt einen Ball · Rechtsklick entfernt',
-      waves: 'Feld sin(x·a + t) · cos(y·b + t)',
-      custom: 'Feld aus eigener Funktion – t läuft, wenn die Animation läuft',
-      paint: 'Linke Taste malt, rechte Taste / Shift radiert'
-    }[state.source];
+    syncTexts();
+  }
+
+  /** Setzt alle von JavaScript erzeugten Anzeigen (Reglerwerte, HUD-Hinweis) in der gewählten Sprache.
+   *  Fasst keine Eingabefelder an – ein Sprachwechsel verwirft also keine angefangene Formel. */
+  function syncTexts() {
+    $('count-out').textContent = String(state.count);
+    $('radius-out').textContent = state.radius + ' px';
+    $('speed-out').textContent = fmt(state.speed, 1) + '×';
+    $('wave-a-out').textContent = fmt(state.waveA, 3);
+    $('wave-b-out').textContent = fmt(state.waveB, 3);
+    $('brush-out').textContent = state.brush + ' px';
+    $('cell-out').textContent = state.cell + ' px';
+    $('iso-out').textContent = fmt(state.iso, 2);
+    $('levels-out').textContent = String(state.levels);
+    // Nur feste Wörterbuch-Texte (mit <span class="ltr"> für Formeln), keine Nutzereingaben
+    $('hud-hint').innerHTML = I18n.t({
+      metaballs: 'hud.hint.metaballs',
+      waves: 'hud.hint.waves',
+      custom: 'hud.hint.custom',
+      paint: 'hud.hint.paint'
+    }[state.source]);
   }
 
   /* --------------------------------------------------------------- presets */
 
   const PRESETS = [
     {
-      name: 'Metaballs klassisch', desc: '8 Bälle, feines Raster, gefüllte Blobs mit Glow',
+      name: 'preset.classic.name', desc: 'preset.classic.desc',
       apply() {
         Object.assign(state, { source: 'metaballs', count: 8, radius: 55, speed: 1, formula: 'squared', cell: 6, iso: 1, multi: false, interp: true, saddle: 'center', pad: true, showGrid: false, showCases: false, showHeat: false, showSegments: true, showFill: true, showBalls: true });
         resetBalls();
@@ -712,7 +765,7 @@
       }
     },
     {
-      name: 'Zwei verschmelzende Kugeln', desc: 'Langsam, mit Heatmap – die Brücke beim Verschmelzen beobachten',
+      name: 'preset.merge.name', desc: 'preset.merge.desc',
       apply() {
         Object.assign(state, { source: 'metaballs', count: 2, radius: 90, speed: 0.3, formula: 'squared', cell: 6, iso: 1, multi: false, interp: true, saddle: 'center', pad: true, showGrid: false, showCases: false, showHeat: true, palette: 'viridis', showSegments: true, showFill: true, showBalls: true });
         const a = new M.Ball(W * 0.28, H * 0.5, 45, 12, 90), b = new M.Ball(W * 0.72, H * 0.5, -45, -12, 90);
@@ -722,23 +775,23 @@
       }
     },
     {
-      name: 'Höhenlinien (Wellen)', desc: '8 Iso-Level als Konturkarte über einem animierten Wellenfeld',
+      name: 'preset.contours.name', desc: 'preset.contours.desc',
       apply() {
         Object.assign(state, { source: 'waves', waveA: 0.02, waveB: 0.026, cell: 5, iso: 0, multi: true, levels: 8, interp: true, saddle: 'center', pad: false, showGrid: false, showCases: false, showHeat: true, palette: 'gray', showSegments: true, showFill: false, showBalls: false });
         setRunning(true);
       }
     },
     {
-      name: 'Grobes Raster (Interpolation zeigen)', desc: '32-px-Zellen ohne Interpolation – mit I vergleichen',
+      name: 'preset.coarse.name', desc: 'preset.coarse.desc',
       apply() {
         Object.assign(state, { source: 'metaballs', count: 3, radius: 90, speed: 0.5, formula: 'squared', cell: 32, iso: 1, multi: false, interp: false, saddle: 'center', pad: true, showGrid: true, showCases: true, showHeat: false, showSegments: true, showFill: false, showBalls: true });
         resetBalls();
         setRunning(true);
-        toast('Drücke I, um lineare Interpolation und Kantenmitten zu vergleichen');
+        toast('toast.interp');
       }
     },
     {
-      name: 'Sattelpunkt-Demo', desc: 'Sattel f = x·y im Zellzentrum: Fall 5 und die Auflösungsregel',
+      name: 'preset.saddle.name', desc: 'preset.saddle.desc',
       apply() {
         const cell = 40;
         const cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
@@ -746,11 +799,12 @@
         Object.assign(state, { source: 'custom', cell, iso: 0.05, multi: false, interp: true, saddle: 'center', pad: true, showGrid: true, showCases: true, showHeat: true, palette: 'cool', showSegments: true, showFill: false, showBalls: false });
         applyExpression('(x-' + cx + ')*(y-' + cy + ')/2500', true);
         setRunning(false);
-        toast('Wechsle unter „Sattelfälle auflösen“ zwischen Mittelwert-Test, verbinden und trennen');
+        toast('toast.saddle');
       }
     }
   ];
 
+  const presetButtons = [];
   function buildPresets() {
     const box = $('presets');
     for (const p of PRESETS) {
@@ -758,10 +812,18 @@
       btn.type = 'button';
       btn.className = 'preset-btn';
       btn.innerHTML = '<strong></strong><span></span>';
-      btn.firstChild.textContent = p.name;
-      btn.lastChild.textContent = p.desc;
       btn.addEventListener('click', () => { p.apply(); syncControls(); msAvg = 0; needsRender = true; });
       box.appendChild(btn);
+      presetButtons.push({ btn, preset: p });
+    }
+    labelPresets();
+  }
+
+  /** Namen und Beschreibungen der Voreinstellungen in der gewählten Sprache (feste Wörterbuch-Texte). */
+  function labelPresets() {
+    for (const { btn, preset } of presetButtons) {
+      btn.firstChild.innerHTML = I18n.t(preset.name);
+      btn.lastChild.innerHTML = I18n.t(preset.desc);
     }
   }
 
@@ -813,27 +875,42 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    toast('SVG heruntergeladen');
+    toast('toast.downloaded');
   }
 
   function copySvg() {
     const svg = buildSvg();
-    const done = () => toast('SVG in die Zwischenablage kopiert');
-    const fail = () => toast('Kopieren nicht möglich – bitte herunterladen', true);
+    const done = () => toast('toast.copied');
+    const fail = () => toast('toast.copyfail', null, true);
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(svg).then(done, fail);
     else fail();
   }
 
   /* ----------------------------------------------------------------- toast */
 
-  function toast(msg, isError) {
+  let lastToast = null; // { key, vars } – damit ein sichtbarer Hinweis beim Sprachwechsel mitwechselt
+  function toast(key, vars, isError) {
     const el = $('toast');
-    el.textContent = msg;
+    lastToast = { key, vars };
+    el.textContent = I18n.t(key, vars);
     el.classList.toggle('error', !!isError);
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    toastTimer = setTimeout(() => { el.classList.remove('show'); lastToast = null; }, 2600);
   }
+
+  /* ---------------------------------------------------------------- sprache */
+
+  /* Alles, was JavaScript an Texten gesetzt hat, in der neuen Sprache neu setzen. Der Zustand
+   * (Bälle, Zeit, Malfeld, Regler, laufende Animation) bleibt unberührt. */
+  I18n.onChange(() => {
+    setRunning(state.running);
+    syncTexts();
+    labelPresets();
+    showExprError();
+    if (lastToast) $('toast').textContent = I18n.t(lastToast.key, lastToast.vars);
+    needsRender = true; // HUD-Zahlen im neuen Zahlenformat
+  });
 
   /* ------------------------------------------------------------------ init */
 

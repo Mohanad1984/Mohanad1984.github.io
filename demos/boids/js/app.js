@@ -1,13 +1,23 @@
-/* app.js – UI, Rendering und Eingabe für die Boids-Seite. Hängt von boids.js und quadtree.js ab. */
+/* app.js – UI, Rendering und Eingabe für die Boids-Seite. Hängt von i18n.js, lang.js, boids.js und quadtree.js ab. */
 (function () {
   'use strict';
 
   const $ = (id) => document.getElementById(id);
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const SETTINGS_KEY = 'boids.settings.v1';
-  const nf0 = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
-  const nf1 = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const nf2 = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  /* Sprache festlegen, bevor die ersten Texte gesetzt werden (Skripte stehen am Ende von <body>) */
+  I18n.init();
+
+  /* Zahlen: deutsch mit Komma, englisch und arabisch mit Punkt – immer westliche Ziffern */
+  let nf0, nf1, nf2;
+  function buildNumberFormats() {
+    const locale = I18n.lang() === 'de' ? 'de-DE' : 'en-US';
+    nf0 = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+    nf1 = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    nf2 = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  buildNumberFormats();
 
   /* ------------------------------------------------------------ settings */
 
@@ -242,7 +252,7 @@
 
   /* ----------------------------------------------------------------- HUD */
 
-  let fpsEma = 0, stepEma = 0, hudTick = 0;
+  let fpsEma = 0, stepEma = 0, hudTick = 0, hudSearchHtml = '';
 
   function updateHud(force) {
     if (!force && (++hudTick % 6) !== 0) return;
@@ -254,7 +264,8 @@
     $('hud-checks-chip').classList.toggle('chip-warn', opts.search === 'brute' && st.checks > 1e6);
     $('hud-speed').textContent = nf0.format(st.avgSpeed) + ' px/s';
     $('hud-phi').textContent = nf2.format(st.polarisation);
-    $('hud-search').textContent = opts.search === 'brute' ? 'Brute-Force O(n²)' : 'Quadtree O(n log n)';
+    const searchHtml = opts.search === 'brute' ? I18n.t('hud.search.brute') : I18n.t('hud.search.quadtree');
+    if (searchHtml !== hudSearchHtml) { hudSearchHtml = searchHtml; $('hud-search').innerHTML = searchHtml; }
   }
 
   /* ---------------------------------------------------------------- loop */
@@ -282,7 +293,7 @@
   function setRunning(on) {
     running = on;
     const btn = $('btn-play');
-    btn.textContent = on ? '❚❚ Pause' : '▶ Start';
+    btn.textContent = on ? I18n.t('sim.pause') : I18n.t('sim.start');
     btn.setAttribute('aria-pressed', String(on));
     if (!on) { fpsEma = 0; updateHud(true); }
   }
@@ -301,10 +312,13 @@
 
   /* ------------------------------------------------------------ controls */
 
+  const rangeOutputs = [];   // [Regler, Ausgabe, Format] – beim Sprachwechsel neu formatieren
+
   function bindRange(id, initial, fmt, onInput) {
     const el = $(id), out = $(id + '-out');
     el.value = initial;
     out.textContent = fmt(+el.value);
+    rangeOutputs.push([el, out, fmt]);
     el.addEventListener('input', () => {
       const v = +el.value;
       out.textContent = fmt(v);
@@ -337,13 +351,13 @@
   function buildPresetSelect() {
     const sel = $('preset');
     sel.innerHTML = '';
-    for (const [key, preset] of Object.entries(Boids.PRESETS)) {
+    for (const key of Object.keys(Boids.PRESETS)) {
       const o = document.createElement('option');
-      o.value = key; o.textContent = preset.name;
+      o.value = key; o.textContent = I18n.t('preset.' + key);
       sel.appendChild(o);
     }
     const custom = document.createElement('option');
-    custom.value = 'custom'; custom.textContent = 'Eigene Einstellungen';
+    custom.value = 'custom'; custom.textContent = I18n.t('preset.custom');
     sel.appendChild(custom);
     sel.value = opts.preset;
   }
@@ -366,7 +380,7 @@
     $('search-quadtree').setAttribute('aria-pressed', String(opts.search === 'quadtree'));
     $('search-brute').setAttribute('aria-pressed', String(opts.search === 'brute'));
     stepEma = 0;
-    if (opts.search === 'brute' && flock.n >= 1500) toast(`Brute-Force mit ${nf0.format(flock.n)} Boids: rund ${nf0.format(flock.n * (flock.n - 1) / 1e6)} Mio. Prüfungen pro Schritt`);
+    if (opts.search === 'brute' && flock.n >= 1500) toast(I18n.t('toast.brute', { n: nf0.format(flock.n), m: nf0.format(flock.n * (flock.n - 1) / 1e6) }));
     saveSettings();
     updateHud(true);
   }
@@ -377,7 +391,7 @@
     if (!Number.isFinite(v) || String(v) !== el.value.trim()) {
       el.classList.add('invalid');
       setTimeout(() => el.classList.remove('invalid'), 400);
-      toast('Seed muss eine ganze Zahl sein', true);
+      toast(I18n.t('toast.seed'), true);
       return;
     }
     el.classList.remove('invalid');
@@ -532,6 +546,20 @@
     });
   }
 
+  /* ------------------------------------------------------------- Sprache */
+
+  /** Nach einem Sprachwechsel alles neu setzen, was JavaScript beschriftet hat. Der Schwarm läuft weiter. */
+  function onLanguageChange() {
+    buildNumberFormats();
+    buildPresetSelect();
+    for (const [el, out, fmt] of rangeOutputs) out.textContent = fmt(+el.value);
+    $('btn-play').textContent = running ? I18n.t('sim.pause') : I18n.t('sim.start');
+    $('toast').classList.remove('show');
+    hudSearchHtml = '';
+    updateHud(true);
+    resizeCanvas();   // Schriftart und Zeilenhöhe ändern sich: Größe der Zeichenfläche nachführen
+  }
+
   /* ---------------------------------------------------------------- init */
 
   function init() {
@@ -545,6 +573,7 @@
     respawn();
     setRunning(true);
     requestAnimationFrame(frame);
+    I18n.onChange(onLanguageChange);
   }
 
   init();

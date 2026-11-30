@@ -12,17 +12,19 @@
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#top" aria-label="Boids und Flocking">
+  <a class="brand" href="#top" aria-label="Boids und Flocking" data-i18n-attr="aria-label:brand.label">
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3 13l8-3-2 8z"/>
       <path d="M11 6l9-3-3 9z" opacity=".8"/>
       <path d="M13 16l9-3-3 9z" opacity=".6"/>
     </svg>
-    <span class="brand-text">Boids <strong>&amp; Flocking</strong></span>
+    <span class="brand-text" data-i18n-html="brand.html">Boids <strong>&amp; Flocking</strong></span>
   </a>
   <nav class="topbar-actions">
-    <a class="btn btn-ghost" href="#about">Über</a>
-    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Helles / dunkles Design umschalten">☾</button>
+    <a class="btn btn-ghost" href="#explain" data-i18n="nav.explain">So funktioniert es</a>
+    <a class="btn btn-ghost" href="#about" data-i18n="nav.about">Über</a>
+    <div data-lang-switch></div>
+    <button id="btn-theme" class="btn btn-ghost btn-icon" type="button" title="Helles / dunkles Design umschalten" aria-label="Helles / dunkles Design umschalten" data-i18n-attr="title:theme.toggle;aria-label:theme.toggle">☾</button>
   </nav>
 </header>
 
@@ -30,196 +32,217 @@
   <aside class="sidebar">
 
     <section class="panel">
-      <h2>Simulation</h2>
+      <h2 data-i18n="sim.title">Simulation</h2>
       <div class="btn-row">
-        <button id="btn-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false">▶ Start</button>
-        <button id="btn-step" class="btn" type="button" title="Ein Schritt (N)">Schritt</button>
-        <button id="btn-reset" class="btn" type="button" title="Schwarm aus dem Seed neu erzeugen (R)">Neu erzeugen</button>
+        <button id="btn-play" class="btn btn-primary btn-wide" type="button" aria-pressed="false" title="Start / Pause (Space)" data-i18n-attr="title:sim.play.title">▶ Start</button>
+        <button id="btn-step" class="btn" type="button" title="Ein Schritt (N)" data-i18n="sim.step" data-i18n-attr="title:sim.step.title">Schritt</button>
+        <button id="btn-reset" class="btn" type="button" title="Schwarm aus dem Seed neu erzeugen (R)" data-i18n="sim.reset" data-i18n-attr="title:sim.reset.title">Neu erzeugen</button>
       </div>
       <label class="field">
-        <span class="field-label">Vorlage</span>
+        <span class="field-label" data-i18n="sim.preset">Vorlage</span>
         <select id="preset"></select>
       </label>
       <label class="field">
-        <span class="field-label"><span>Anzahl Boids</span> <output id="count-out">800</output></span>
+        <span class="field-label"><span data-i18n="sim.count">Anzahl Boids</span> <output id="count-out">800</output></span>
         <input id="count" type="range" min="10" max="3000" step="10" value="800">
       </label>
       <label class="field">
-        <span class="field-label">Seed</span>
+        <span class="field-label" data-i18n="sim.seed">Seed</span>
         <span class="inline">
           <input id="seed" type="text" inputmode="numeric" value="1234" spellcheck="false" autocomplete="off">
-          <button id="btn-seed" class="btn" type="button" title="Neuen Seed würfeln und Schwarm neu erzeugen">🎲 Würfeln</button>
+          <button id="btn-seed" class="btn" type="button" title="Neuen Seed würfeln und Schwarm neu erzeugen" data-i18n="sim.dice" data-i18n-attr="title:sim.dice.title">🎲 Würfeln</button>
         </span>
       </label>
-      <p class="muted small">Gleicher Seed, gleiche Startaufstellung – der Zufall kommt aus <span class="formula">mulberry32</span>.</p>
+      <p class="muted small" data-i18n-html="sim.seed.note">Gleicher Seed, gleiche Startaufstellung – der Zufall kommt aus <span class="formula">mulberry32</span>.</p>
     </section>
 
     <section class="panel">
-      <h2>Regeln</h2>
+      <h2 data-i18n="rules.title">Regeln</h2>
       <div class="rule-group">
-        <h3>Trennung (Separation)</h3>
+        <h3 data-i18n="rules.separation">Trennung (Separation)</h3>
         <div class="two">
           <label class="field">
-            <span class="field-label"><span>Gewicht</span> <output id="sep-w-out">1,5</output></span>
+            <span class="field-label"><span data-i18n="rules.weight">Gewicht</span> <output id="sep-w-out">1,5</output></span>
             <input id="sep-w" type="range" min="0" max="5" step="0.1" value="1.5">
           </label>
           <label class="field">
-            <span class="field-label"><span>Radius</span> <output id="sep-r-out">25 px</output></span>
+            <span class="field-label"><span data-i18n="rules.radius">Radius</span> <output id="sep-r-out">25 px</output></span>
             <input id="sep-r" type="range" min="5" max="200" step="1" value="25">
           </label>
         </div>
       </div>
       <div class="rule-group">
-        <h3>Ausrichtung (Alignment)</h3>
+        <h3 data-i18n="rules.alignment">Ausrichtung (Alignment)</h3>
         <div class="two">
           <label class="field">
-            <span class="field-label"><span>Gewicht</span> <output id="ali-w-out">1,0</output></span>
+            <span class="field-label"><span data-i18n="rules.weight">Gewicht</span> <output id="ali-w-out">1,0</output></span>
             <input id="ali-w" type="range" min="0" max="5" step="0.1" value="1">
           </label>
           <label class="field">
-            <span class="field-label"><span>Radius</span> <output id="ali-r-out">50 px</output></span>
+            <span class="field-label"><span data-i18n="rules.radius">Radius</span> <output id="ali-r-out">50 px</output></span>
             <input id="ali-r" type="range" min="5" max="200" step="1" value="50">
           </label>
         </div>
       </div>
       <div class="rule-group">
-        <h3>Zusammenhalt (Cohesion)</h3>
+        <h3 data-i18n="rules.cohesion">Zusammenhalt (Cohesion)</h3>
         <div class="two">
           <label class="field">
-            <span class="field-label"><span>Gewicht</span> <output id="coh-w-out">1,0</output></span>
+            <span class="field-label"><span data-i18n="rules.weight">Gewicht</span> <output id="coh-w-out">1,0</output></span>
             <input id="coh-w" type="range" min="0" max="5" step="0.1" value="1">
           </label>
           <label class="field">
-            <span class="field-label"><span>Radius</span> <output id="coh-r-out">50 px</output></span>
+            <span class="field-label"><span data-i18n="rules.radius">Radius</span> <output id="coh-r-out">50 px</output></span>
             <input id="coh-r" type="range" min="5" max="200" step="1" value="50">
           </label>
         </div>
       </div>
       <label class="field">
-        <span class="field-label"><span>Sichtfeld</span> <output id="fov-out">270°</output></span>
+        <span class="field-label"><span data-i18n="rules.fov">Sichtfeld</span> <output id="fov-out">270°</output></span>
         <input id="fov" type="range" min="30" max="360" step="10" value="270">
       </label>
       <div class="two">
         <label class="field">
-          <span class="field-label"><span>Max. Tempo</span> <output id="max-speed-out">120 px/s</output></span>
+          <span class="field-label"><span data-i18n="rules.maxspeed">Max. Tempo</span> <output id="max-speed-out">120 px/s</output></span>
           <input id="max-speed" type="range" min="20" max="300" step="5" value="120">
         </label>
         <label class="field">
-          <span class="field-label"><span>Max. Lenkkraft</span> <output id="max-force-out">200</output></span>
+          <span class="field-label"><span data-i18n="rules.maxforce">Max. Lenkkraft</span> <output id="max-force-out">200</output></span>
           <input id="max-force" type="range" min="10" max="1000" step="10" value="200">
         </label>
       </div>
     </section>
 
     <section class="panel">
-      <h2>Welt</h2>
+      <h2 data-i18n="world.title">Welt</h2>
       <label class="field">
-        <span class="field-label">Rand</span>
+        <span class="field-label" data-i18n="world.boundary">Rand</span>
         <select id="boundary">
-          <option value="wrap">Ränder verbinden (Torus)</option>
-          <option value="bounce">Randzone – weich abwenden</option>
+          <option value="wrap" data-i18n="world.wrap">Ränder verbinden (Torus)</option>
+          <option value="bounce" data-i18n="world.bounce">Randzone – weich abwenden</option>
         </select>
       </label>
       <label class="field" id="margin-field" hidden>
-        <span class="field-label"><span>Breite der Randzone</span> <output id="margin-out">60 px</output></span>
+        <span class="field-label"><span data-i18n="world.margin">Breite der Randzone</span> <output id="margin-out">60 px</output></span>
         <input id="margin" type="range" min="10" max="200" step="5" value="60">
       </label>
       <div class="btn-row">
-        <button id="btn-clear-obstacles" class="btn btn-wide" type="button">Hindernisse entfernen</button>
+        <button id="btn-clear-obstacles" class="btn btn-wide" type="button" data-i18n="world.clear">Hindernisse entfernen</button>
       </div>
-      <p class="muted small">Klick setzt ein Hindernis, Rechtsklick entfernt es. Maus gedrückt halten = Räuber (Boids fliehen), mit <kbd>Shift</kbd> = Lockpunkt.</p>
+      <p class="muted small" data-i18n-html="world.hint">Klick setzt ein Hindernis, Rechtsklick entfernt es. Maus gedrückt halten = Räuber (Boids fliehen), mit <kbd>Shift</kbd> = Lockpunkt.</p>
     </section>
 
     <section class="panel">
-      <h2>Nachbarsuche</h2>
-      <div class="segmented" role="group" aria-label="Nachbarsuche">
-        <button id="search-quadtree" class="active" type="button" aria-pressed="true">Quadtree</button>
-        <button id="search-brute" type="button" aria-pressed="false">Brute-Force</button>
+      <h2 data-i18n="search.title">Nachbarsuche</h2>
+      <div class="segmented" role="group" aria-label="Nachbarsuche" data-i18n-attr="aria-label:search.title">
+        <button id="search-quadtree" class="active" type="button" aria-pressed="true" data-i18n="search.quadtree">Quadtree</button>
+        <button id="search-brute" type="button" aria-pressed="false" data-i18n="search.brute">Brute-Force</button>
       </div>
       <label class="field">
-        <span class="field-label"><span>Kapazität je Zelle</span> <output id="capacity-out">8</output></span>
+        <span class="field-label"><span data-i18n="search.capacity">Kapazität je Zelle</span> <output id="capacity-out">8</output></span>
         <input id="capacity" type="range" min="1" max="32" step="1" value="8">
       </label>
-      <label class="check"><input id="show-tree" type="checkbox"> <span>Quadtree-Zellen anzeigen</span> <kbd>Q</kbd></label>
-      <p class="muted small">Brute-Force prüft n·(n−1) Paare pro Schritt, der Quadtree nur Kandidaten im Umkreis – vergleiche ms/Schritt und Prüfungen im HUD.</p>
+      <label class="check"><input id="show-tree" type="checkbox"> <span data-i18n="search.showtree">Quadtree-Zellen anzeigen</span> <kbd>Q</kbd></label>
+      <p class="muted small" data-i18n-html="search.note">Brute-Force prüft <span class="ltr">n·(n−1)</span> Paare pro Schritt, der Quadtree nur Kandidaten im Umkreis – vergleiche ms/Schritt und Prüfungen im HUD.</p>
     </section>
 
     <section class="panel">
-      <h2>Darstellung</h2>
+      <h2 data-i18n="view.title">Darstellung</h2>
       <label class="field">
-        <span class="field-label">Färbung</span>
+        <span class="field-label" data-i18n="view.colour">Färbung</span>
         <select id="colour">
-          <option value="heading">nach Flugrichtung (Farbton)</option>
-          <option value="speed">nach Geschwindigkeit</option>
-          <option value="density">nach lokaler Dichte</option>
+          <option value="heading" data-i18n="view.heading">nach Flugrichtung (Farbton)</option>
+          <option value="speed" data-i18n="view.speed">nach Geschwindigkeit</option>
+          <option value="density" data-i18n="view.density">nach lokaler Dichte</option>
         </select>
       </label>
-      <label class="check"><input id="trails" type="checkbox"> <span>Spuren</span> <kbd>T</kbd></label>
+      <label class="check"><input id="trails" type="checkbox"> <span data-i18n="view.trails">Spuren</span> <kbd>T</kbd></label>
       <label class="field">
-        <span class="field-label"><span>Größe</span> <output id="size-out">6 px</output></span>
+        <span class="field-label"><span data-i18n="view.size">Größe</span> <output id="size-out">6 px</output></span>
         <input id="size" type="range" min="3" max="14" step="1" value="6">
       </label>
     </section>
 
   </aside>
 
-  <section class="stage" aria-label="Schwarm-Zeichenfläche">
-    <canvas id="view" tabindex="0"></canvas>
+  <section class="stage" aria-label="Schwarm-Zeichenfläche" data-i18n-attr="aria-label:stage.label">
+    <canvas id="view" tabindex="0" aria-label="Schwarm-Zeichenfläche" data-i18n-attr="aria-label:stage.label"></canvas>
     <div class="hud" aria-live="off">
-      <span class="chip"><span class="muted">Boids</span> <b id="hud-n">0</b></span>
-      <span class="chip"><span class="muted">fps</span> <b id="hud-fps">—</b></span>
-      <span class="chip"><span class="muted">ms/Schritt</span> <b id="hud-ms">—</b></span>
-      <span class="chip" id="hud-checks-chip"><span class="muted">Prüfungen</span> <b id="hud-checks">—</b></span>
-      <span class="chip"><span class="muted">ø Tempo</span> <b id="hud-speed">—</b></span>
-      <span class="chip" title="Ordnungsparameter φ = |Σ v̂| / N"><span class="muted">φ</span> <b id="hud-phi">—</b></span>
-      <span class="chip"><b id="hud-search">Quadtree</b></span>
-      <span class="chip chip-hint" id="hud-hint">Klick: Hindernis · Halten: Räuber · Shift+Halten: Lockpunkt · Rechtsklick: Hindernis entfernen</span>
+      <span class="chip"><span class="muted" data-i18n="hud.boids">Boids</span> <b id="hud-n" class="ltr">0</b></span>
+      <span class="chip"><span class="muted" data-i18n="hud.fps">fps</span> <b id="hud-fps" class="ltr">—</b></span>
+      <span class="chip"><span class="muted" data-i18n="hud.ms">ms/Schritt</span> <b id="hud-ms" class="ltr">—</b></span>
+      <span class="chip" id="hud-checks-chip"><span class="muted" data-i18n="hud.checks">Prüfungen</span> <b id="hud-checks" class="ltr">—</b></span>
+      <span class="chip"><span class="muted" data-i18n="hud.speed">ø Tempo</span> <b id="hud-speed" class="ltr">—</b></span>
+      <span class="chip" title="Ordnungsparameter φ = |Σ v̂| / N" data-i18n-attr="title:hud.phi.title"><span class="muted ltr">φ</span> <b id="hud-phi" class="ltr">—</b></span>
+      <span class="chip"><b id="hud-search">Quadtree <span class="ltr">O(n log n)</span></b></span>
+      <span class="chip chip-hint" id="hud-hint" data-i18n="hud.hint">Klick: Hindernis · Halten: Räuber · Shift+Halten: Lockpunkt · Rechtsklick: Hindernis entfernen</span>
     </div>
   </section>
 </main>
 
+<section id="explain" class="about explain-panel">
+  <div class="about-inner">
+    <h2 data-i18n="explain.title">So funktioniert es</h2>
+    <h3 data-i18n="explain.idea.h">Die Idee</h3>
+    <p data-i18n="explain.idea">Ein Vogelschwarm hat keinen Anführer. Jeder Vogel sieht nur seine nächsten Nachbarn und folgt drei einfachen Regeln – aus ihrem Zusammenspiel entsteht die geordnete Bewegung des ganzen Schwarms.</p>
+    <h3 data-i18n="explain.algo.h">So arbeitet der Algorithmus</h3>
+    <ol>
+      <li data-i18n-html="explain.step1"><strong>Trennung:</strong> Kommt dir ein Nachbar zu nahe, weich ihm aus.</li>
+      <li data-i18n-html="explain.step2"><strong>Ausrichtung:</strong> Lenke in die mittlere Flugrichtung deiner Nachbarn.</li>
+      <li data-i18n-html="explain.step3"><strong>Zusammenhalt:</strong> Steuere auf den Mittelpunkt deiner Nachbarn zu.</li>
+      <li data-i18n-html="explain.step4">Die drei Kräfte werden mit ihren Gewichten addiert, das Tempo wird auf das Höchsttempo begrenzt, dann fliegt der Vogel ein Stück weiter – und das in jedem Bild aufs Neue.</li>
+    </ol>
+    <h3 data-i18n="explain.math.h">Die Mathematik dahinter</h3>
+    <div class="formula" dir="ltr">v ← v + w<sub>s</sub>·S + w<sub>a</sub>·A + w<sub>c</sub>·C &nbsp;&nbsp;|&nbsp;&nbsp; φ = | Σ v<sub>i</sub> / |v<sub>i</sub>| | / N</div>
+    <p data-i18n-html="explain.math"><span class="ltr">S</span>, <span class="ltr">A</span> und <span class="ltr">C</span> sind die Lenkkräfte der drei Regeln, <span class="ltr">w<sub>s</sub></span>, <span class="ltr">w<sub>a</sub></span> und <span class="ltr">w<sub>c</sub></span> ihre Gewichte – das sind die Regler „Gewicht“ in der Seitenleiste.</p>
+    <p data-i18n-html="explain.math2">Am teuersten ist die Suche nach den Nachbarn: Vergleicht sich jeder Vogel mit jedem anderen, sind das <span class="ltr">n·(n−1)</span> Abstandsprüfungen in jedem Schritt. Ein Quadtree teilt die Fläche immer wieder in vier Quadrate, sodass nur die Quadrate in der Nähe geprüft werden. <span class="ltr">φ</span> misst die Ordnung: 0 heißt völliges Durcheinander, 1 heißt alle fliegen in dieselbe Richtung.</p>
+    <h3 data-i18n="explain.try.h">Ausprobieren</h3>
+    <p data-i18n-html="explain.try">Stelle bei „Ausrichtung“ das Gewicht auf 0 und sieh zu, wie der Schwarm zerfällt – <span class="ltr">φ</span> in der Anzeige unten sinkt. Schalte dann unter „Nachbarsuche“ zwischen „Brute-Force“ und „Quadtree“ um und vergleiche „Prüfungen“ und „ms/Schritt“.</p>
+  </div>
+</section>
+
 <section id="about" class="about">
   <div class="about-inner">
-    <h2>Über Boids</h2>
-    <p><strong>Boids</strong> (von „bird-oid objects“) sind Craig Reynolds’ Modell aus dem Jahr 1986 für Schwarmverhalten. Jeder Boid kennt nur seine Nachbarn in einem begrenzten Umkreis und Sichtfeld und folgt drei einfachen Regeln – aus dem Zusammenspiel entsteht ein Schwarm, der wie ein Vogelzug oder eine Fischschule wirkt, ohne dass irgendwo ein Anführer oder ein globaler Plan existiert.</p>
+    <h2 data-i18n="about.title">Über Boids</h2>
+    <p data-i18n-html="about.p1"><strong>Boids</strong> (von „bird-oid objects“) sind Craig Reynolds’ Modell aus dem Jahr 1986 für Schwarmverhalten. Jeder Boid kennt nur seine Nachbarn in einem begrenzten Umkreis und Sichtfeld und folgt drei einfachen Regeln – aus dem Zusammenspiel entsteht ein Schwarm, der wie ein Vogelzug oder eine Fischschule wirkt, ohne dass irgendwo ein Anführer oder ein globaler Plan existiert.</p>
     <ol class="rules">
-      <li><strong>Trennung</strong> – nicht zu dicht auffliegen: <span class="formula">s = Σ −(pⱼ − pᵢ) / |pⱼ − pᵢ|²</span> über alle Nachbarn im kleinen Trennradius.</li>
-      <li><strong>Ausrichtung</strong> – die mittlere Flugrichtung übernehmen: <span class="formula">a = (1/k) · Σ vⱼ</span>.</li>
-      <li><strong>Zusammenhalt</strong> – zum lokalen Schwerpunkt steuern: <span class="formula">c = (1/k) · Σ pⱼ − pᵢ</span>.</li>
+      <li data-i18n-html="about.rule1"><strong>Trennung</strong> – nicht zu dicht auffliegen: <span class="formula">s = Σ −(pⱼ − pᵢ) / |pⱼ − pᵢ|²</span> über alle Nachbarn im kleinen Trennradius.</li>
+      <li data-i18n-html="about.rule2"><strong>Ausrichtung</strong> – die mittlere Flugrichtung übernehmen: <span class="formula">a = (1/k) · Σ vⱼ</span>.</li>
+      <li data-i18n-html="about.rule3"><strong>Zusammenhalt</strong> – zum lokalen Schwerpunkt steuern: <span class="formula">c = (1/k) · Σ pⱼ − pᵢ</span>.</li>
     </ol>
-    <p>Aus jeder Wunschrichtung <span class="formula">d</span> wird nach Reynolds eine Lenkkraft <span class="formula">f = limit(d̂ · v<sub>max</sub> − v, f<sub>max</sub>)</span>: die Differenz zwischen gewünschter und aktueller Geschwindigkeit, auf eine maximale Kraft begrenzt. Die drei Kräfte werden gewichtet addiert, die Geschwindigkeit auf <span class="formula">v<sub>max</sub></span> begrenzt und die Position integriert. Das <strong>Sichtfeld</strong> blendet Nachbarn aus, die hinter dem Boid liegen (Winkel zur Flugrichtung größer als FOV/2). Der <strong>Ordnungsparameter</strong> <span class="formula">φ = |Σ v̂ᵢ| / N</span> misst die Polarisation des Schwarms: 1 bedeutet alle fliegen parallel, 0 heißt die Richtungen heben sich auf.</p>
-    <p>Die Nachbarsuche ist der teure Teil: Naiv prüft jeder Boid jeden anderen, also <span class="formula">n·(n−1)</span> Paare – bei 2 000 Boids fast vier Millionen Abstände pro Schritt. Ein <strong>Quadtree</strong> zerlegt die Fläche rekursiv in Quadranten, bis jede Zelle höchstens <em>k</em> Punkte enthält. Aufbau: <span class="formula">O(n log n)</span>; eine Umkreis-Abfrage besucht nur Zellen, die den Kreis schneiden, und ist bei gleichmäßiger Verteilung <span class="formula">O(log n + m)</span> für <em>m</em> Treffer. Alle n Abfragen zusammen kosten damit etwa <span class="formula">O(n log n)</span> statt <span class="formula">O(n²)</span>. Schalte oben zwischen beiden Verfahren um und beobachte ms/Schritt und Prüfungen im HUD; <kbd>Q</kbd> blendet die Zellen ein.</p>
+    <p data-i18n-html="about.p2">Aus jeder Wunschrichtung <span class="formula">d</span> wird nach Reynolds eine Lenkkraft <span class="formula">f = limit(d̂ · v<sub>max</sub> − v, f<sub>max</sub>)</span>: die Differenz zwischen gewünschter und aktueller Geschwindigkeit, auf eine maximale Kraft begrenzt. Die drei Kräfte werden gewichtet addiert, die Geschwindigkeit auf <span class="formula">v<sub>max</sub></span> begrenzt und die Position integriert. Das <strong>Sichtfeld</strong> blendet Nachbarn aus, die hinter dem Boid liegen (Winkel zur Flugrichtung größer als das halbe Sichtfeld). Der <strong>Ordnungsparameter</strong> <span class="formula">φ = |Σ v̂ᵢ| / N</span> misst die Polarisation des Schwarms: 1 bedeutet alle fliegen parallel, 0 heißt die Richtungen heben sich auf.</p>
+    <p data-i18n-html="about.p3">Die Nachbarsuche ist der teure Teil: Naiv prüft jeder Boid jeden anderen, also <span class="formula">n·(n−1)</span> Paare – bei 2 000 Boids fast vier Millionen Abstände pro Schritt. Ein <strong>Quadtree</strong> zerlegt die Fläche rekursiv in Quadranten, bis jede Zelle höchstens <span class="ltr"><em>k</em></span> Punkte enthält. Aufbau: <span class="formula">O(n log n)</span>; eine Umkreis-Abfrage besucht nur Zellen, die den Kreis schneiden, und ist bei gleichmäßiger Verteilung <span class="formula">O(log n + m)</span> für <span class="ltr"><em>m</em></span> Treffer. Alle <span class="ltr">n</span> Abfragen zusammen kosten damit etwa <span class="formula">O(n log n)</span> statt <span class="formula">O(n²)</span>. Schalte oben zwischen beiden Verfahren um und beobachte „ms/Schritt“ und „Prüfungen“ in der Anzeige unter dem Schwarm; <kbd>Q</kbd> blendet die Zellen ein.</p>
 
     <div class="about-cols">
       <div>
-        <h3>Tastaturkürzel</h3>
+        <h3 data-i18n="about.keys.title">Tastaturkürzel</h3>
         <table class="shortcuts">
-          <tr><td><kbd>Space</kbd></td><td>Start / Pause</td></tr>
-          <tr><td><kbd>N</kbd></td><td>Ein Schritt</td></tr>
-          <tr><td><kbd>R</kbd></td><td>Schwarm aus dem Seed neu erzeugen</td></tr>
-          <tr><td><kbd>Q</kbd></td><td>Quadtree-Zellen ein/aus</td></tr>
-          <tr><td><kbd>T</kbd></td><td>Spuren ein/aus</td></tr>
+          <tr><td><kbd>Space</kbd></td><td data-i18n="key.play">Start / Pause</td></tr>
+          <tr><td><kbd>N</kbd></td><td data-i18n="key.step">Ein Schritt</td></tr>
+          <tr><td><kbd>R</kbd></td><td data-i18n="key.reset">Schwarm aus dem Seed neu erzeugen</td></tr>
+          <tr><td><kbd>Q</kbd></td><td data-i18n="key.tree">Quadtree-Zellen ein/aus</td></tr>
+          <tr><td><kbd>T</kbd></td><td data-i18n="key.trails">Spuren ein/aus</td></tr>
         </table>
       </div>
       <div>
-        <h3>Unter der Haube</h3>
+        <h3 data-i18n="about.tech.title">Unter der Haube</h3>
         <ul class="tech">
-          <li>Positionen und Geschwindigkeiten liegen verschachtelt in <span class="formula">Float32Array</span>s; der Schritt läuft allokationsfrei und schafft 2 000 Boids bei 60 fps.</li>
-          <li>Der Quadtree in <span class="formula">js/quadtree.js</span> wird pro Schritt neu aufgebaut; im Torus-Modus werden Abfragekreise, die über den Rand ragen, gespiegelt abgefragt.</li>
-          <li>Gezeichnet wird DPR-scharf auf einem HTML5-Canvas; die Boids werden nach Farbe gebündelt, damit wenige Pfade genügen. Spuren entstehen durch eine halbtransparente Überblendung statt Löschen.</li>
-          <li>Die Logik läuft ohne DOM auch in Node und ist mit <span class="formula">node:test</span> abgedeckt – inklusive Vergleich Quadtree gegen Brute-Force.</li>
+          <li data-i18n-html="about.tech1">Positionen und Geschwindigkeiten liegen verschachtelt in <span class="formula">Float32Array</span>s; der Schritt läuft allokationsfrei und schafft 2 000 Boids bei <span class="ltr">60&nbsp;fps</span>.</li>
+          <li data-i18n-html="about.tech2">Der Quadtree in <span class="formula">js/quadtree.js</span> wird pro Schritt neu aufgebaut; im Torus-Modus werden Abfragekreise, die über den Rand ragen, gespiegelt abgefragt.</li>
+          <li data-i18n-html="about.tech3">Gezeichnet wird DPR-scharf auf einem HTML5-Canvas; die Boids werden nach Farbe gebündelt, damit wenige Pfade genügen. Spuren entstehen durch eine halbtransparente Überblendung statt Löschen.</li>
+          <li data-i18n-html="about.tech4">Die Logik läuft ohne DOM auch in Node und ist mit <span class="formula">node:test</span> abgedeckt – inklusive Vergleich Quadtree gegen Brute-Force.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="footer">
-  Gebaut mit reinem JavaScript und HTML5 Canvas – ohne Frameworks, ohne Abhängigkeiten.
-</footer>
+<footer class="footer" data-i18n-html="footer.text">Gebaut mit reinem JavaScript und HTML5 Canvas – ohne Frameworks, ohne Abhängigkeiten.</footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="js/i18n.js"></script>
+<script src="js/lang.js"></script>
 <script src="js/quadtree.js"></script>
 <script src="js/boids.js"></script>
 <script src="js/app.js"></script>

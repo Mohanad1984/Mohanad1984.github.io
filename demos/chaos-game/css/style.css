@@ -135,7 +135,7 @@ code { font: 12px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; backgr
   position: sticky; top: calc(var(--topbar-h) + 16px);
   max-height: calc(100vh - var(--topbar-h) - 32px);
   overflow-y: auto;
-  padding-right: 2px;
+  padding-inline-end: 2px;
   scrollbar-width: thin;
 }
 .panel {
@@ -198,13 +198,13 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
   background: transparent; color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1;
 }
 .row-del:hover { background: var(--panel-2); color: var(--danger); }
-.chip-inline { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip-inline { margin-inline-start: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .chip-inline b { color: var(--text); font-weight: 600; }
 .chip-inline.bad b { color: var(--warn); }
 
 /* --------------------------------------------------------------- Symbole */
 .symbols { border-collapse: collapse; font-size: 12px; }
-.symbols td { padding: 3px 8px 3px 0; vertical-align: top; color: var(--muted); }
+.symbols td { padding: 3px 0; padding-inline-end: 8px; vertical-align: top; color: var(--muted); }
 .symbols td:first-child { white-space: nowrap; }
 kbd {
   display: inline-block; min-width: 20px; text-align: center;
@@ -252,7 +252,7 @@ kbd {
 .about h3 { font-size: 15px; margin: 0 0 10px; }
 .about p { font-size: 15px; color: var(--text); margin: 0 0 14px; max-width: 70ch; }
 .about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 20px; }
-.tech { margin: 0; padding-left: 18px; font-size: 14px; }
+.tech { margin: 0; padding-inline-start: 18px; font-size: 14px; }
 .tech li { margin: 6px 0; }
 
 .footer { text-align: center; color: var(--muted); font-size: 13px; padding: 12px 20px 28px; }
@@ -284,4 +284,116 @@ kbd {
   .brand-text { display: none; }
   .tab { padding: 6px 10px; }
   .hud .chip { font-size: 11px; padding: 3px 8px; }
+}
+/* i18n.css – Umschalter DE | EN | AR und Grundregeln für die arabische Fassung (rechts nach links).
+ * Referenzfassung: C:\dev\Portfolio-Altahhan\tools\demo-i18n\i18n.css – Inhalt ans Ende der css/style.css der Demo
+ * anhängen (oder als css/i18n.css einbinden). Farben kommen aus den Tokens der Demo; die Rückfallwerte greifen,
+ * falls ein Token anders heißt. */
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border, var(--line, rgba(127, 127, 127, .35)));
+  border-radius: 8px;
+  direction: ltr;
+}
+.lang-switch__btn {
+  min-width: 2.4em;
+  padding: .28em .5em;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  cursor: pointer;
+  opacity: .7;
+}
+.lang-switch__btn:hover { opacity: 1; }
+.lang-switch__btn.is-active {
+  opacity: 1;
+  background: var(--hover, rgba(127, 127, 127, .22));
+  outline: 1px solid var(--border, var(--line, rgba(127, 127, 127, .35)));
+}
+.lang-switch__btn:focus-visible { outline: 2px solid var(--accent, #4f8cff); outline-offset: 1px; }
+
+/* ---------------------------------------------------------------- Arabisch */
+html[dir="rtl"] body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif; }
+html[dir="rtl"] { line-height: 1.75; }
+
+/* Zahlen, Formeln, Code, Regler und Eingaben bleiben links nach rechts */
+html[dir="rtl"] input[type="range"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[inputmode="numeric"],
+html[dir="rtl"] input[inputmode="decimal"],
+html[dir="rtl"] output,
+html[dir="rtl"] code,
+html[dir="rtl"] kbd,
+html[dir="rtl"] pre,
+html[dir="rtl"] .formula,
+html[dir="rtl"] .ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] .formula, html[dir="rtl"] pre { text-align: left; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+
+/* Zeichenflächen nie spiegeln */
+canvas, svg.plot, .canvas-wrap { direction: ltr; }
+
+/* ------------------------------------------------- Erklärkasten „So funktioniert es“ */
+.explain-panel h3 { margin: 1em 0 .3em; font-size: .95em; }
+.explain-panel ol { margin: 0; padding-inline-start: 1.4em; }
+.explain-panel li { margin-bottom: .3em; }
+.explain-panel .formula { display: block; margin: .5em 0; overflow-x: auto; }
+
+/* ------------------------------------------------- Ergänzungen dieser Demo zur Mehrsprachigkeit */
+
+/* Beschriftung mit eingebettetem <code>: als Fließtext setzen, nicht als Flex-Zeile auseinanderziehen */
+.field-label-text { display: block; }
+
+/* Daten bleiben in jeder Sprache links nach rechts: Koeffizienten-Tabelle, Axiom, Regeln, Σ p */
+.table-wrap, .maps-table { direction: ltr; }
+input.ltr, textarea.ltr { direction: ltr; text-align: left; }
+/* kurze Formeln im Fließtext nicht umbrechen */
+span.ltr, em.ltr { white-space: nowrap; }
+
+/* Arabisch: Die Schrift braucht mehr Zeilenhöhe; gesperrte Großbuchstaben-Überschriften gibt es dort nicht */
+html[dir="rtl"] body { line-height: 1.7; }
+html[dir="rtl"] .panel h2 { letter-spacing: 0; text-transform: none; font-size: 13px; }
+html[dir="rtl"] .field-label, html[dir="rtl"] .small, html[dir="rtl"] .symbols { font-size: 13px; }
+html[dir="rtl"] .about p { line-height: 1.9; }
+
+/* Erklärkasten „So funktioniert es“ am Anfang des Abschnitts „Über“ */
+.explain-panel {
+  margin-bottom: 40px;
+  padding: 20px 24px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  scroll-margin-top: calc(var(--topbar-h) + 12px);
+}
+.about .explain-panel h2 { font-size: 20px; margin: 0 0 4px; }
+.about .explain-panel h3 { font-size: 15px; margin: 18px 0 6px; }
+.about .explain-panel p { max-width: none; margin: 0 0 10px; }
+.explain-panel ol { font-size: 15px; }
+.explain-panel .formula {
+  padding: 10px 14px;
+  font: 15px/1.6 "Cambria Math", Cambria, "Times New Roman", serif;
+  white-space: nowrap;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.about h3.about-sub { margin-top: 28px; }
+
+/* Schmale Fenster: Die Kopfzeile darf umbrechen, damit der Sprachumschalter Platz findet */
+@media (max-width: 560px) {
+  .topbar { height: auto; min-height: var(--topbar-h); flex-wrap: wrap; justify-content: center; padding-block: 6px; }
+  .explain-panel { padding: 14px 14px 6px; }
 }

@@ -2,7 +2,9 @@
  * shapes.js – Parametrische Kurven als Zielformen für das Partikelnetz.
  * Reine Logik ohne DOM. Läuft im Browser (window.Shapes) und in Node (require).
  *
- * Jede Form liefert { id, name, params, controls, period(p), point(t, p), formulaHtml(p) }.
+ * Jede Form liefert { id, nameKey, params, controls, period(p), point(t, p), formulaHtml(p), info(p) }.
+ * Texte stehen hier nicht: nameKey, labelKey und info(p).key sind stabile Schlüssel, die die Oberfläche
+ * über ihr Wörterbuch (js/lang.js) übersetzt. info(p) liefert einen Zusatz zur Formel oder null.
  * point(t, p) gibt [x, y] in mathematischen Koordinaten (y nach oben) für t ∈ [0, period).
  * fitToBox() skaliert eine Punktliste seitenverhältnistreu in ein Rechteck und spiegelt y
  * für das Canvas (y nach unten).
@@ -19,12 +21,17 @@
 
   /* ---------------------------------------------------------- Formatierung */
 
-  /** Zahl im deutschen Format mit bis zu `digits` Nachkommastellen, ohne Nachnullen. */
+  /* Dezimaltrennzeichen: Standard deutsches Komma; die Oberfläche stellt es je Sprache um
+   * (setDecimalSeparator('.') für Englisch und Arabisch). */
+  let decimalSep = ',';
+  function setDecimalSeparator(sep) { decimalSep = sep === '.' ? '.' : ','; }
+
+  /** Zahl mit bis zu `digits` Nachkommastellen, ohne Nachnullen (Trennzeichen siehe oben). */
   function fmt(v, digits) {
     if (!Number.isFinite(v)) return '—';
     const d = digits === undefined ? 2 : digits;
     let s = (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toString();
-    return s.replace('.', ',').replace(/^-/, '−');
+    return s.replace('.', decimalSep).replace(/^-/, '−');
   }
 
   const PI_FRACTIONS = [
@@ -106,22 +113,26 @@
 
   /* --------------------------------------------------------------- Formen */
 
+  const noInfo = () => null;
+
   const kreis = {
-    id: 'kreis', name: 'Kreis', params: {}, controls: [],
+    id: 'kreis', nameKey: 'shape.kreis', params: {}, controls: [],
     period: () => TWO_PI,
     polar: () => 1,
     point: (t) => [Math.cos(t), Math.sin(t)],
-    formulaHtml: () => 'x = cos t, y = sin t'
+    formulaHtml: () => 'x = cos t, y = sin t',
+    info: noInfo
   };
 
   const lissajous = {
-    id: 'lissajous', name: 'Lissajous-Figur',
+    id: 'lissajous', nameKey: 'shape.lissajous',
     params: { a: 3, b: 2, delta: PI / 2, A: 1, B: 1 },
     controls: [
-      { key: 'a', label: 'a (Frequenz x)', min: 1, max: 9, step: 1 },
-      { key: 'b', label: 'b (Frequenz y)', min: 1, max: 9, step: 1 },
-      { key: 'delta', label: 'δ (Phase)', min: 0, max: PI, step: PI / 12, angle: true }
+      { key: 'a', labelKey: 'ctl.lissajous.a', min: 1, max: 9, step: 1 },
+      { key: 'b', labelKey: 'ctl.lissajous.b', min: 1, max: 9, step: 1 },
+      { key: 'delta', labelKey: 'ctl.lissajous.delta', min: 0, max: PI, step: PI / 12, angle: true }
     ],
+    info: noInfo,
     period: (p) => {
       // geschlossen nach 2π·q, wenn a/b = p/q gekürzt – für ganzzahlige a, b genügt 2π
       const r = rationalApprox(p.a / p.b, 12);
@@ -132,26 +143,27 @@
   };
 
   const rose = {
-    id: 'rose', name: 'Rosenkurve',
+    id: 'rose', nameKey: 'shape.rose',
     params: { k: 3 },
-    controls: [{ key: 'k', label: 'k', min: 0.5, max: 9, step: 0.5 }],
+    controls: [{ key: 'k', labelKey: 'ctl.rose.k', min: 0.5, max: 9, step: 0.5 }],
     period: (p) => TWO_PI * rationalApprox(p.k, 12).q,
     polar: (t, p) => Math.cos(p.k * t),
     point: (t, p) => { const r = Math.cos(p.k * t); return [r * Math.cos(t), r * Math.sin(t)]; },
-    formulaHtml: (p) => {
-      const r = rationalApprox(p.k, 12);
-      const petals = Number.isInteger(p.k) ? (p.k % 2 === 0 ? 2 * p.k : p.k) + ' Blätter' : `Periode 2π·${r.q}`;
-      return `r = cos(${coef(p.k)}θ) &nbsp;·&nbsp; ${petals}`;
-    }
+    formulaHtml: (p) => `r = cos(${coef(p.k)}θ)`,
+    /** Ganzes k: Zahl der Blätter (gerade → 2k, ungerade → k); gebrochenes k = p/q: Periode 2π·q. */
+    info: (p) => Number.isInteger(p.k)
+      ? { key: 'shape.rose.petals', vars: { n: p.k % 2 === 0 ? 2 * p.k : p.k } }
+      : { key: 'shape.rose.period', vars: { q: rationalApprox(p.k, 12).q } }
   };
 
   const spirale = {
-    id: 'spirale', name: 'Archimedische Spirale',
+    id: 'spirale', nameKey: 'shape.spirale',
     params: { a: 0, b: 1, turns: 4 },
     controls: [
-      { key: 'turns', label: 'Windungen N', min: 1, max: 10, step: 1 },
-      { key: 'b', label: 'b (Abstand)', min: 0.2, max: 2, step: 0.1 }
+      { key: 'turns', labelKey: 'ctl.spirale.turns', min: 1, max: 10, step: 1 },
+      { key: 'b', labelKey: 'ctl.spirale.b', min: 0.2, max: 2, step: 0.1 }
     ],
+    info: noInfo,
     period: () => TWO_PI,
     polar: (t, p) => p.a + p.b * t * p.turns,
     point: (t, p) => { const th = t * p.turns, r = p.a + p.b * th; return [r * Math.cos(th), r * Math.sin(th)]; },
@@ -159,7 +171,7 @@
   };
 
   const herz = {
-    id: 'herz', name: 'Herzkurve', params: {}, controls: [],
+    id: 'herz', nameKey: 'shape.herz', params: {}, controls: [], info: noInfo,
     period: () => TWO_PI,
     point: (t) => {
       const s = Math.sin(t);
@@ -176,14 +188,15 @@
   }
 
   const superformel = {
-    id: 'superformel', name: 'Superformel (Gielis)',
+    id: 'superformel', nameKey: 'shape.superformel',
     params: { m: 5, n1: 2, n2: 7, n3: 7, a: 1, b: 1 },
     controls: [
-      { key: 'm', label: 'm (Symmetrie)', min: 1, max: 12, step: 1 },
-      { key: 'n1', label: 'n₁', min: 0.2, max: 20, step: 0.1 },
-      { key: 'n2', label: 'n₂', min: 0.2, max: 20, step: 0.1 },
-      { key: 'n3', label: 'n₃', min: 0.2, max: 20, step: 0.1 }
+      { key: 'm', labelKey: 'ctl.superformel.m', min: 1, max: 12, step: 1 },
+      { key: 'n1', labelKey: 'ctl.superformel.n1', min: 0.2, max: 20, step: 0.1 },
+      { key: 'n2', labelKey: 'ctl.superformel.n2', min: 0.2, max: 20, step: 0.1 },
+      { key: 'n3', labelKey: 'ctl.superformel.n3', min: 0.2, max: 20, step: 0.1 }
     ],
+    info: noInfo,
     period: () => TWO_PI,
     polar: superRadius,
     point: (t, p) => { const r = superRadius(t, p); return [r * Math.cos(t), r * Math.sin(t)]; },
@@ -196,14 +209,14 @@
 
   /** Voreinstellungen für die Superformel. */
   const PRESETS = [
-    { id: 'stern', shape: 'superformel', name: 'Stern', params: { m: 5, n1: 2, n2: 7, n3: 7, a: 1, b: 1 } },
-    { id: 'blume', shape: 'superformel', name: 'Blume', params: { m: 6, n1: 1, n2: 7, n3: 8, a: 1, b: 1 } },
-    { id: 'quadrat', shape: 'superformel', name: 'Quadrat-ähnlich', params: { m: 4, n1: 12, n2: 15, n3: 15, a: 1, b: 1 } }
+    { id: 'stern', shape: 'superformel', nameKey: 'preset.stern', params: { m: 5, n1: 2, n2: 7, n3: 7, a: 1, b: 1 } },
+    { id: 'blume', shape: 'superformel', nameKey: 'preset.blume', params: { m: 6, n1: 1, n2: 7, n3: 8, a: 1, b: 1 } },
+    { id: 'quadrat', shape: 'superformel', nameKey: 'preset.quadrat', params: { m: 4, n1: 12, n2: 15, n3: 15, a: 1, b: 1 } }
   ];
 
   return {
     SHAPES, SHAPE_ORDER, PRESETS,
     samplePoints, fitToBox, fitTransform, applyTransform, bbox,
-    rationalApprox, fmt, fmtAngle
+    rationalApprox, fmt, fmtAngle, setDecimalSeparator
   };
 }));
