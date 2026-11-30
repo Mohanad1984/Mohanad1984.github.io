@@ -123,6 +123,22 @@ window.PORTFOLIO_PROJECTS = [
     "highlight": false
   },
   {
+    "id": "minhaj",
+    "category": "produkt",
+    "year": "2026",
+    "status": "privat",
+    "title": { "de": "Minhaj (منهاج) – Kundenprojekt: Verwaltung für Koran-Institute", "en": "Minhaj (منهاج) – client project: management for Quran institutes", "ar": "منهاج – مشروع لعميل: نظام إدارة معاهد تحفيظ القرآن الكريم" },
+    "summary": {
+      "de": "Kundenprojekt aus Jordanien. Offline-fähige Web-Anwendung in einer einzigen Datei: Schüler und Lerngruppen, Rezitationsprotokolle, Prüfungen und Zertifikate, Gebühren, doppelte Buchführung und Elternportal. Ich habe Version 32 entwickelt und gehärtet, aufbauend auf der Arbeit des ursprünglichen Autors Bassel Al-Hajj Ali: Passwort-Hashing mit automatischer Migration, XSS-Prüfung, automatische Backups, achtfach schnellere Seiten bei 2 000 Schülern und ein arabisches Handbuch.",
+      "en": "A client project from Jordan. An offline-first web application in a single file: students and study circles, recitation logs, exams and certificates, fees, double-entry accounting and a parent portal. I developed and hardened release 32, building on the original work by Bassel Al-Hajj Ali: password hashing with automatic migration, an XSS review, automatic backups, pages eight times faster at 2,000 students, and an Arabic user guide.",
+      "ar": "مشروع لعميل في الأردن. تطبيق ويب يعمل دون إنترنت في ملف واحد: الطلاب والحلقات، سجلات التسميع، الاختبارات والشهادات، الرسوم، محاسبة بالقيد المزدوج وبوابة لولي الأمر. توليتُ تطوير الإصدار 32 وتحصينه انطلاقاً من عمل المؤلف الأصلي باسل الحاج علي: تشفير كلمات المرور مع ترقية آلية، مراجعة XSS، نسخ احتياطي آلي، تسريع ثمانية أضعاف عند 2000 طالب، ودليل استخدام عربي."
+    },
+    "tags": ["JavaScript", "IndexedDB", "WebCrypto", "Node"],
+    "thumb": "thumbs/minhaj.png",
+    "links": {},
+    "highlight": false
+  },
+  {
     "id": "schulverwaltung",
     "category": "produkt",
     "year": "2024–2026",
@@ -160,9 +176,9 @@ window.PORTFOLIO_PROJECTS = [
     "status": "lokal",
     "title": { "de": "SmartShop (Fork) – Onlineshop mit Verwaltungsbereich", "en": "SmartShop (fork) – online shop with back office", "ar": "SmartShop (نسخة مطوَّرة) – متجر إلكتروني مع لوحة إدارة" },
     "summary": {
-      "de": "Fork eines zugekauften Shopsystems, von mir geprüft, abgesichert und umgebaut: Anmeldung per Einmalcode mit Versuchs- und Ratenbegrenzung, serverseitig geprüfter Bestell- und Zahlungsablauf, eigenes zweisprachiges Design ohne das ursprüngliche Theme, arabische Texte durchgängig in Unicode. Läuft lokal.",
-      "en": "Fork of a purchased shop system that I audited, hardened and rebuilt: one-time-code sign-in with attempt and rate limits, server-side validated order and payment flow, my own bilingual design without the original theme, Arabic text in Unicode throughout. Runs locally.",
-      "ar": "نسخة مطوَّرة (Fork) من نظام متجر مُشترى، دققتُه وحصّنتُه وأعدتُ بناءه: تسجيل دخول برمز لمرة واحدة مع حدود للمحاولات، مسار طلب ودفع يُتحقَّق منه على الخادم، تصميم خاص ثنائي اللغة بدلاً من القالب الأصلي، ونصوص عربية بترميز Unicode. يعمل محلياً."
+      "de": "Fork eines Shopsystems, von mir geprüft, abgesichert und umgebaut: Anmeldung per Einmalcode mit Versuchs- und Ratenbegrenzung, serverseitig geprüfter Bestell- und Zahlungsablauf, eigenes zweisprachiges Design ohne das ursprüngliche Theme, arabische Texte durchgängig in Unicode. Läuft lokal.",
+      "en": "Fork of a shop system that I audited, hardened and rebuilt: one-time-code sign-in with attempt and rate limits, server-side validated order and payment flow, my own bilingual design without the original theme, Arabic text in Unicode throughout. Runs locally.",
+      "ar": "نسخة مطوَّرة (Fork) من نظام متجر، دققتُه وحصّنتُه وأعدتُ بناءه: تسجيل دخول برمز لمرة واحدة مع حدود للمحاولات، مسار طلب ودفع يُتحقَّق منه على الخادم، تصميم خاص ثنائي اللغة بدلاً من القالب الأصلي، ونصوص عربية بترميز Unicode. يعمل محلياً."
     },
     "tags": ["Fork", "ASP.NET MVC 5", ".NET Framework 4.8", "SQL Server"],
     "links": {},
@@ -175,9 +191,9 @@ window.PORTFOLIO_PROJECTS = [
     "status": "lokal",
     "title": { "de": "AdvancedPOS (Fork) – Verkaufssystem für den Einzelhandel", "en": "AdvancedPOS (fork) – retail point of sale", "ar": "AdvancedPOS (نسخة مطوَّرة) – نظام نقاط بيع للتجزئة" },
     "summary": {
-      "de": "Zugekaufte Vorlage eines mandantenfähigen Verkaufssystems, von mir modernisiert: Umstieg von .NET 7 auf .NET 10, Geldbeträge von double auf decimal, abgesichertes Job-Dashboard, Bereinigung der Vorlagenreste und über 200 eigene Unit-Tests für Rechnungs-, Retouren- und Bestandslogik.",
-      "en": "A purchased template of a multi-tenant point-of-sale system that I modernised: move from .NET 7 to .NET 10, money amounts from double to decimal, a protected job dashboard, clean-up of template leftovers and more than 200 unit tests of my own for invoice, return and stock logic.",
-      "ar": "قالب مُشترى لنظام نقاط بيع متعدد المستأجرين، حدّثتُه: الانتقال من .NET 7 إلى .NET 10، تحويل المبالغ المالية من double إلى decimal، حماية لوحة المهام، إزالة بقايا القالب، وأكثر من 200 اختبار وحدة كتبتُها لمنطق الفواتير والمرتجعات والمخزون."
+      "de": "Vorlage eines mandantenfähigen Verkaufssystems, von mir modernisiert: Umstieg von .NET 7 auf .NET 10, Geldbeträge von double auf decimal, abgesichertes Job-Dashboard, Bereinigung der Vorlagenreste und über 200 eigene Unit-Tests für Rechnungs-, Retouren- und Bestandslogik.",
+      "en": "A template of a multi-tenant point-of-sale system that I modernised: move from .NET 7 to .NET 10, money amounts from double to decimal, a protected job dashboard, clean-up of template leftovers and more than 200 unit tests of my own for invoice, return and stock logic.",
+      "ar": "قالب لنظام نقاط بيع متعدد المستأجرين، حدّثتُه: الانتقال من .NET 7 إلى .NET 10، تحويل المبالغ المالية من double إلى decimal، حماية لوحة المهام، إزالة بقايا القالب، وأكثر من 200 اختبار وحدة كتبتُها لمنطق الفواتير والمرتجعات والمخزون."
     },
     "tags": ["Fork", "ASP.NET Core", ".NET 10", "EF Core", "SQL Server"],
     "links": {},
@@ -190,9 +206,9 @@ window.PORTFOLIO_PROJECTS = [
     "status": "lokal",
     "title": { "de": "WerkstattManager (Fork) – Verwaltung für Kfz-Werkstätten", "en": "WerkstattManager (fork) – management for car repair shops", "ar": "WerkstattManager (نسخة مطوَّرة) – إدارة ورش السيارات" },
     "summary": {
-      "de": "Aus einer zugekauften Lagerverwaltungs-Vorlage wurde eine Werkstatt-Anwendung auf .NET 10: vollständiges Code-Review, danach Pakete zu Sicherheit, Bibliotheken, Frontend und Fachlogik, eigenes Erscheinungsbild und Entfernen aller Demo-Sperren und Herstellerreste.",
-      "en": "A purchased inventory-management template turned into a workshop application on .NET 10: a full code review, followed by work packages on security, libraries, front end and business logic, my own visual identity and removal of all demo locks and vendor leftovers.",
-      "ar": "قالب مُشترى لإدارة المخزون حوّلتُه إلى تطبيق لورش السيارات على .NET 10: مراجعة كاملة للكود، ثم حزم عمل للأمان والمكتبات والواجهة ومنطق العمل، مع هوية بصرية خاصة وإزالة كل قيود النسخة التجريبية وبقايا البائع."
+      "de": "Aus einer Lagerverwaltungs-Vorlage wurde eine Werkstatt-Anwendung auf .NET 10: vollständiges Code-Review, danach Pakete zu Sicherheit, Bibliotheken, Frontend und Fachlogik, eigenes Erscheinungsbild und Entfernen aller Demo-Sperren und Herstellerreste.",
+      "en": "An inventory-management template turned into a workshop application on .NET 10: a full code review, followed by work packages on security, libraries, front end and business logic, my own visual identity and removal of all demo locks and vendor leftovers.",
+      "ar": "قالب لإدارة المخزون حوّلتُه إلى تطبيق لورش السيارات على .NET 10: مراجعة كاملة للكود، ثم حزم عمل للأمان والمكتبات والواجهة ومنطق العمل، مع هوية بصرية خاصة وإزالة كل قيود النسخة التجريبية وبقايا البائع."
     },
     "tags": ["Fork", "ASP.NET Core MVC", ".NET 10", "SQL Server"],
     "links": {},
@@ -205,9 +221,9 @@ window.PORTFOLIO_PROJECTS = [
     "status": "lokal",
     "title": { "de": "Academix (Fork) – E-Learning-Plattform", "en": "Academix (fork) – e-learning platform", "ar": "Academix (نسخة مطوَّرة) – منصة تعليم إلكتروني" },
     "summary": {
-      "de": "Zugekaufte Lernplattform mit Blazor-WebAssembly-Oberfläche und ASP.NET-Core-API, von mir auf .NET 10 gehoben und in mehreren Runden gehärtet: Paket- und Sicherheitsaktualisierungen, ein eigenes Prüfprogramm mit 154 Szenario-Prüfungen und die Korrektur der dabei gefundenen Fehler.",
-      "en": "A purchased learning platform with a Blazor WebAssembly front end and an ASP.NET Core API that I moved to .NET 10 and hardened in several rounds: package and security updates, my own test program with 154 scenario checks, and fixes for the defects it uncovered.",
-      "ar": "منصة تعليم مُشتراة بواجهة Blazor WebAssembly وواجهة برمجية ASP.NET Core، رفعتُها إلى .NET 10 وحصّنتُها على عدة جولات: تحديثات للحزم والأمان، برنامج فحص خاص من 154 اختبار سيناريو، وتصحيح الأخطاء التي كشفها."
+      "de": "Lernplattform-Vorlage mit Blazor-WebAssembly-Oberfläche und ASP.NET-Core-API, von mir auf .NET 10 gehoben und in mehreren Runden gehärtet: Paket- und Sicherheitsaktualisierungen, ein eigenes Prüfprogramm mit 154 Szenario-Prüfungen und die Korrektur der dabei gefundenen Fehler.",
+      "en": "A learning-platform template with a Blazor WebAssembly front end and an ASP.NET Core API that I moved to .NET 10 and hardened in several rounds: package and security updates, my own test program with 154 scenario checks, and fixes for the defects it uncovered.",
+      "ar": "قالب منصة تعليم بواجهة Blazor WebAssembly وواجهة برمجية ASP.NET Core، رفعتُها إلى .NET 10 وحصّنتُها على عدة جولات: تحديثات للحزم والأمان، برنامج فحص خاص من 154 اختبار سيناريو، وتصحيح الأخطاء التي كشفها."
     },
     "tags": ["Fork", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "JWT"],
     "links": {},
@@ -220,26 +236,11 @@ window.PORTFOLIO_PROJECTS = [
     "status": "lokal",
     "title": { "de": "SmartOnlineSchool (Fork) – modulare Schulverwaltung", "en": "SmartOnlineSchool (fork) – modular school management", "ar": "SmartOnlineSchool (نسخة مطوَّرة) – إدارة مدرسية بوحدات" },
     "summary": {
-      "de": "Zugekauftes modulares Schulverwaltungssystem (Razor Pages, Clean Architecture, rund 50 Projekte), von mir von .NET 7 auf .NET 10 gebracht: Startzeit von etwa 15 auf 1,5 Sekunden gesenkt, vollständiger Technik- und Logiktest mit 98 Befunden und anschließende Sicherheitspakete, unter anderem Eigentumsprüfung bei jedem Schreibzugriff.",
-      "en": "A purchased modular school management system (Razor Pages, Clean Architecture, about 50 projects) that I took from .NET 7 to .NET 10: start-up time cut from roughly 15 to 1.5 seconds, a full technical and logic test with 98 findings, followed by security packages including ownership checks on every write.",
-      "ar": "نظام إدارة مدرسية مُشترى مبني على وحدات (Razor Pages، Clean Architecture، نحو 50 مشروعاً)، نقلتُه من .NET 7 إلى .NET 10: زمن الإقلاع انخفض من نحو 15 ثانية إلى 1.5 ثانية، اختبار تقني ومنطقي كامل خرج بـ 98 ملاحظة، ثم حزم أمان منها التحقق من الملكية عند كل عملية كتابة."
+      "de": "Modulares Schulverwaltungssystem auf Vorlagenbasis (Razor Pages, Clean Architecture, rund 50 Projekte), von mir von .NET 7 auf .NET 10 gebracht: Startzeit von etwa 15 auf 1,5 Sekunden gesenkt, vollständiger Technik- und Logiktest mit 98 Befunden und anschließende Sicherheitspakete, unter anderem Eigentumsprüfung bei jedem Schreibzugriff.",
+      "en": "A template-based modular school management system (Razor Pages, Clean Architecture, about 50 projects) that I took from .NET 7 to .NET 10: start-up time cut from roughly 15 to 1.5 seconds, a full technical and logic test with 98 findings, followed by security packages including ownership checks on every write.",
+      "ar": "نظام إدارة مدرسية جاهز مبني على وحدات (Razor Pages، Clean Architecture، نحو 50 مشروعاً)، نقلتُه من .NET 7 إلى .NET 10: زمن الإقلاع انخفض من نحو 15 ثانية إلى 1.5 ثانية، اختبار تقني ومنطقي كامل خرج بـ 98 ملاحظة، ثم حزم أمان منها التحقق من الملكية عند كل عملية كتابة."
     },
     "tags": ["Fork", "Razor Pages", ".NET 10", "Clean Architecture", "Hangfire"],
-    "links": {},
-    "highlight": false
-  },
-  {
-    "id": "minhaj",
-    "category": "fork",
-    "year": "2026",
-    "status": "lokal",
-    "title": { "de": "Minhaj (منهاج) – Verwaltung für Koran-Institute", "en": "Minhaj (منهاج) – management for Quran institutes", "ar": "منهاج – نظام إدارة معاهد تحفيظ القرآن الكريم" },
-    "summary": {
-      "de": "Offline-fähige Web-Anwendung in einer einzigen Datei: Schüler und Lerngruppen, Rezitationsprotokolle, Prüfungen und Zertifikate, Gebühren, doppelte Buchführung und Elternportal. Ich habe Version 32 entwickelt und gehärtet, aufbauend auf der Arbeit des ursprünglichen Autors Bassel Al-Hajj Ali: Passwort-Hashing mit automatischer Migration, XSS-Prüfung, automatische Backups, achtfach schnellere Seiten bei 2 000 Schülern und ein arabisches Handbuch.",
-      "en": "An offline-first web application in a single file: students and study circles, recitation logs, exams and certificates, fees, double-entry accounting and a parent portal. I developed and hardened release 32, building on the original work by Bassel Al-Hajj Ali: password hashing with automatic migration, an XSS review, automatic backups, pages eight times faster at 2,000 students, and an Arabic user guide.",
-      "ar": "تطبيق ويب يعمل دون إنترنت في ملف واحد: الطلاب والحلقات، سجلات التسميع، الاختبارات والشهادات، الرسوم، محاسبة بالقيد المزدوج وبوابة لولي الأمر. توليتُ تطوير الإصدار 32 وتحصينه انطلاقاً من عمل المؤلف الأصلي باسل الحاج علي: تشفير كلمات المرور مع ترقية آلية، مراجعة XSS، نسخ احتياطي آلي، تسريع ثمانية أضعاف عند 2000 طالب، ودليل استخدام عربي."
-    },
-    "tags": ["JavaScript", "IndexedDB", "WebCrypto", "Node"],
     "links": {},
     "highlight": false
   },
@@ -545,9 +546,9 @@ window.PORTFOLIO_PROJECTS = [
     "status": "lokal",
     "title": { "de": "Quiz Exam Management System", "en": "Quiz Exam Management System", "ar": "Quiz Exam Management System – نظام اختبارات" },
     "summary": {
-      "de": "Lernprojekt auf Grundlage eines gekauften Kursprojekts: Kandidaten legen Multiple-Choice-Prüfungen je Fach ab, ein Admin pflegt Fächer, Fragen und Kandidaten. 2026 noch einmal aufgegriffen: Verbindung konfigurierbar, SQL parametrisiert, Anmeldung und Prüfungsablauf korrigiert.",
-      "en": "A learning project based on a purchased course project: candidates take multiple-choice exams per subject, an admin maintains subjects, questions and candidates. Revisited in 2026: configurable connection, parameterised SQL, corrected sign-in and exam flow.",
-      "ar": "مشروع تعلّم مبني على مشروع تعليمي مُشترى: يؤدي المرشّحون اختبارات اختيار من متعدد لكل مادة، ويدير المشرف المواد والأسئلة والمرشّحين. عدتُ إليه عام 2026: إعداد الاتصال من ملف الإعدادات، استعلامات SQL بمعاملات، وتصحيح تسجيل الدخول وسير الاختبار."
+      "de": "Lernprojekt auf Grundlage eines Kursprojekts: Kandidaten legen Multiple-Choice-Prüfungen je Fach ab, ein Admin pflegt Fächer, Fragen und Kandidaten. 2026 noch einmal aufgegriffen: Verbindung konfigurierbar, SQL parametrisiert, Anmeldung und Prüfungsablauf korrigiert.",
+      "en": "A learning project based on a course project: candidates take multiple-choice exams per subject, an admin maintains subjects, questions and candidates. Revisited in 2026: configurable connection, parameterised SQL, corrected sign-in and exam flow.",
+      "ar": "مشروع تعلّم مبني على مشروع تعليمي: يؤدي المرشّحون اختبارات اختيار من متعدد لكل مادة، ويدير المشرف المواد والأسئلة والمرشّحين. عدتُ إليه عام 2026: إعداد الاتصال من ملف الإعدادات، استعلامات SQL بمعاملات، وتصحيح تسجيل الدخول وسير الاختبار."
     },
     "tags": ["C#", "WinForms", ".NET Framework 4.8", "SQL Server"],
     "links": { "repo": "https://github.com/Mohanad1984/Quiz_Exam_Management_System" },
@@ -560,9 +561,9 @@ window.PORTFOLIO_PROJECTS = [
     "status": "lokal",
     "title": { "de": "GarageTuto – Werkstattverwaltung", "en": "GarageTuto – garage management", "ar": "GarageTuto – إدارة ورشة سيارات" },
     "summary": {
-      "de": "Gekauftes Tutorial-Projekt (WinForms) mit Fahrzeugen, Lager, Mitarbeitern, Abrechnung und Dashboard, von mir lauffähig gemacht und überarbeitet: Passwörter als PBKDF2-Hash, parametrisierte Abfragen, Abrechnung mit Lagerabzug in einer Transaktion und eine Startmigration der Datenbank.",
-      "en": "A purchased tutorial project (WinForms) with cars, stock, employees, billing and a dashboard that I got running and reworked: passwords as PBKDF2 hashes, parameterised queries, billing with stock deduction in one transaction, and a start-up migration of the database.",
-      "ar": "مشروع تعليمي مُشترى (WinForms) فيه السيارات والمخزون والموظفون والفوترة ولوحة معلومات، شغّلتُه وأعدتُ العمل عليه: كلمات المرور بتجزئة PBKDF2، استعلامات بمعاملات، فوترة مع خصم المخزون ضمن معاملة واحدة، وترحيل لقاعدة البيانات عند الإقلاع."
+      "de": "Tutorial-Projekt (WinForms) mit Fahrzeugen, Lager, Mitarbeitern, Abrechnung und Dashboard, von mir lauffähig gemacht und überarbeitet: Passwörter als PBKDF2-Hash, parametrisierte Abfragen, Abrechnung mit Lagerabzug in einer Transaktion und eine Startmigration der Datenbank.",
+      "en": "A tutorial project (WinForms) with cars, stock, employees, billing and a dashboard that I got running and reworked: passwords as PBKDF2 hashes, parameterised queries, billing with stock deduction in one transaction, and a start-up migration of the database.",
+      "ar": "مشروع تعليمي (WinForms) فيه السيارات والمخزون والموظفون والفوترة ولوحة معلومات، شغّلتُه وأعدتُ العمل عليه: كلمات المرور بتجزئة PBKDF2، استعلامات بمعاملات، فوترة مع خصم المخزون ضمن معاملة واحدة، وترحيل لقاعدة البيانات عند الإقلاع."
     },
     "tags": ["C#", "WinForms", ".NET Framework 4.8", "LocalDB"],
     "links": {},
@@ -575,9 +576,9 @@ window.PORTFOLIO_PROJECTS = [
     "status": "lokal",
     "title": { "de": "OnlineCarRental – Autovermietung", "en": "OnlineCarRental – car rental", "ar": "OnlineCarRental – تأجير سيارات" },
     "summary": {
-      "de": "Gekauftes Tutorial-Projekt (ASP.NET Web Forms) mit Adminbereich für Autos, Kunden, Vermietungen und Rückgaben und einem Kundenbereich zum Buchen. Überarbeitet: parametrisierte Abfragen, verschlüsseltes Anmelde-Cookie, Sperre nach fünf Fehlversuchen, Buchung und Rückgabe je in einer Transaktion, Verzugsgebühr aus dem Fälligkeitsdatum.",
-      "en": "A purchased tutorial project (ASP.NET Web Forms) with an admin area for cars, customers, rentals and returns and a customer area for booking. Reworked: parameterised queries, an encrypted sign-in cookie, lock-out after five failed attempts, booking and return each in one transaction, late fee computed from the due date.",
-      "ar": "مشروع تعليمي مُشترى (ASP.NET Web Forms) فيه قسم إدارة للسيارات والعملاء والإيجارات والإرجاع وقسم للعملاء للحجز. أعدتُ العمل عليه: استعلامات بمعاملات، ملف ارتباط مشفّر لتسجيل الدخول، قفل بعد خمس محاولات فاشلة، الحجز والإرجاع كلٌّ في معاملة واحدة، وغرامة التأخير تُحسب من تاريخ الاستحقاق."
+      "de": "Tutorial-Projekt (ASP.NET Web Forms) mit Adminbereich für Autos, Kunden, Vermietungen und Rückgaben und einem Kundenbereich zum Buchen. Überarbeitet: parametrisierte Abfragen, verschlüsseltes Anmelde-Cookie, Sperre nach fünf Fehlversuchen, Buchung und Rückgabe je in einer Transaktion, Verzugsgebühr aus dem Fälligkeitsdatum.",
+      "en": "A tutorial project (ASP.NET Web Forms) with an admin area for cars, customers, rentals and returns and a customer area for booking. Reworked: parameterised queries, an encrypted sign-in cookie, lock-out after five failed attempts, booking and return each in one transaction, late fee computed from the due date.",
+      "ar": "مشروع تعليمي (ASP.NET Web Forms) فيه قسم إدارة للسيارات والعملاء والإيجارات والإرجاع وقسم للعملاء للحجز. أعدتُ العمل عليه: استعلامات بمعاملات، ملف ارتباط مشفّر لتسجيل الدخول، قفل بعد خمس محاولات فاشلة، الحجز والإرجاع كلٌّ في معاملة واحدة، وغرامة التأخير تُحسب من تاريخ الاستحقاق."
     },
     "tags": ["C#", "ASP.NET Web Forms", ".NET Framework", "LocalDB"],
     "links": {},
@@ -590,9 +591,9 @@ window.PORTFOLIO_PROJECTS = [
     "status": "lokal",
     "title": { "de": "OnlineGrocery – Web Forms und Neubau auf .NET 10", "en": "OnlineGrocery – Web Forms and a rebuild on .NET 10", "ar": "OnlineGrocery – من Web Forms إلى إعادة بناء على .NET 10" },
     "summary": {
-      "de": "Gekauftes Tutorial-Projekt eines kleinen Verkaufs- und Verwaltungssystems mit den Rollen Admin und Verkäufer. Erst das Web-Forms-Original überarbeitet (parametrisiertes SQL, PBKDF2-Passwörter, Transaktion beim Rechnungsabschluss), dann als Übung komplett neu gebaut: Razor Pages auf .NET 10 mit Dapper, Cookie-Anmeldung mit Rollen und eigener Belegseite.",
-      "en": "A purchased tutorial project of a small sales and management system with the roles admin and seller. First I reworked the Web Forms original (parameterised SQL, PBKDF2 passwords, a transaction when closing a bill), then rebuilt it from scratch as an exercise: Razor Pages on .NET 10 with Dapper, cookie sign-in with roles and a dedicated receipt page.",
-      "ar": "مشروع تعليمي مُشترى لنظام بيع وإدارة صغير بدورَي المشرف والبائع. أعدتُ أولاً العمل على نسخة Web Forms الأصلية (استعلامات بمعاملات، كلمات مرور PBKDF2، معاملة عند إغلاق الفاتورة)، ثم أعدتُ بناءه كاملاً كتمرين: Razor Pages على .NET 10 مع Dapper وتسجيل دخول بملف ارتباط وأدوار وصفحة خاصة للإيصال."
+      "de": "Tutorial-Projekt eines kleinen Verkaufs- und Verwaltungssystems mit den Rollen Admin und Verkäufer. Erst das Web-Forms-Original überarbeitet (parametrisiertes SQL, PBKDF2-Passwörter, Transaktion beim Rechnungsabschluss), dann als Übung komplett neu gebaut: Razor Pages auf .NET 10 mit Dapper, Cookie-Anmeldung mit Rollen und eigener Belegseite.",
+      "en": "A tutorial project of a small sales and management system with the roles admin and seller. First I reworked the Web Forms original (parameterised SQL, PBKDF2 passwords, a transaction when closing a bill), then rebuilt it from scratch as an exercise: Razor Pages on .NET 10 with Dapper, cookie sign-in with roles and a dedicated receipt page.",
+      "ar": "مشروع تعليمي لنظام بيع وإدارة صغير بدورَي المشرف والبائع. أعدتُ أولاً العمل على نسخة Web Forms الأصلية (استعلامات بمعاملات، كلمات مرور PBKDF2، معاملة عند إغلاق الفاتورة)، ثم أعدتُ بناءه كاملاً كتمرين: Razor Pages على .NET 10 مع Dapper وتسجيل دخول بملف ارتباط وأدوار وصفحة خاصة للإيصال."
     },
     "tags": ["C#", "ASP.NET Web Forms", "Razor Pages", ".NET 10", "Dapper"],
     "links": {},

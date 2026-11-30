@@ -1,0 +1,65 @@
+/* i18n.css – Umschalter DE | EN | AR und Grundregeln für die arabische Fassung (rechts nach links).
+ * Referenzfassung: C:\dev\Portfolio-Altahhan\tools\demo-i18n\i18n.css – Inhalt ans Ende der css/style.css der Demo
+ * anhängen (oder als css/i18n.css einbinden). Farben kommen aus den Tokens der Demo; die Rückfallwerte greifen,
+ * falls ein Token anders heißt. */
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border, var(--line, rgba(127, 127, 127, .35)));
+  border-radius: 8px;
+  direction: ltr;
+}
+.lang-switch__btn {
+  min-width: 2.4em;
+  padding: .28em .5em;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  cursor: pointer;
+  opacity: .7;
+}
+.lang-switch__btn:hover { opacity: 1; }
+.lang-switch__btn.is-active {
+  opacity: 1;
+  background: var(--hover, rgba(127, 127, 127, .22));
+  outline: 1px solid var(--border, var(--line, rgba(127, 127, 127, .35)));
+}
+.lang-switch__btn:focus-visible { outline: 2px solid var(--accent, #4f8cff); outline-offset: 1px; }
+
+/* ---------------------------------------------------------------- Arabisch */
+html[dir="rtl"] body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif; }
+html[dir="rtl"] { line-height: 1.75; }
+
+/* Zahlen, Formeln, Code, Regler und Eingaben bleiben links nach rechts */
+html[dir="rtl"] input[type="range"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[inputmode="numeric"],
+html[dir="rtl"] input[inputmode="decimal"],
+html[dir="rtl"] output,
+html[dir="rtl"] code,
+html[dir="rtl"] kbd,
+html[dir="rtl"] pre,
+html[dir="rtl"] .formula,
+html[dir="rtl"] .ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] .formula, html[dir="rtl"] pre { text-align: left; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+
+/* Zeichenflächen nie spiegeln */
+canvas, svg.plot, .canvas-wrap { direction: ltr; }
+
+/* ------------------------------------------------- Erklärkasten „So funktioniert es“ */
+.explain-panel h3 { margin: 1em 0 .3em; font-size: .95em; }
+.explain-panel ol { margin: 0; padding-inline-start: 1.4em; }
+.explain-panel li { margin-bottom: .3em; }
+.explain-panel .formula { display: block; margin: .5em 0; overflow-x: auto; }
