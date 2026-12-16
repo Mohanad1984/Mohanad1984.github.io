@@ -142,16 +142,16 @@ window.PORTFOLIO_PROJECTS = [
     "id": "schulverwaltung",
     "category": "produkt",
     "year": "2024–2026",
-    "status": "in-arbeit",
+    "status": "live",
     "title": { "de": "SMS-Portal – Schulverwaltung", "en": "SMS Portal – school management", "ar": "SMS Portal – نظام إدارة المدرسة" },
     "summary": {
-      "de": "Schulverwaltung für syrische Schulen: Register für Anwesenheit, Noten, Zeugnisse, Personal und Schriftverkehr, ein Portal für Eltern und Schüler und Drucke nach den amtlichen Vorlagen. Rollen und Rechte über eine Matrix, schulische Regeln im Schulprofil statt im Code. Pilotversion für eine Schule, nicht öffentlich.",
-      "en": "School management for Syrian schools: registers for attendance, grades, report cards, staff and correspondence, a portal for parents and students, and printouts that follow the official forms. Roles and permissions via a matrix, school rules kept in the school profile rather than in code. Pilot version for one school, not public.",
-      "ar": "نظام إدارة مدرسية للمدارس السورية: سجلات الدوام والدرجات والجلاءات والعاملين والديوان، بوابة لأولياء الأمور والتلاميذ، ومطبوعات مطابقة للنماذج الرسمية. الأدوار والصلاحيات عبر مصفوفة، وقواعد المدرسة في ملف المدرسة لا في الكود. نسخة تجريبية لمدرسة واحدة، غير متاحة للعموم."
+      "de": "Schulverwaltung für syrische Schulen: Register für Anwesenheit, Noten, Zeugnisse, Personal und Schriftverkehr, ein Portal für Eltern und Schüler und Drucke nach den amtlichen Vorlagen. Rollen und Rechte über eine Matrix, schulische Regeln im Schulprofil statt im Code. Online als Demo erreichbar – Anmeldung als Direktor: Benutzername Hussein, Kennwort Hussein.",
+      "en": "School management for Syrian schools: registers for attendance, grades, report cards, staff and correspondence, a portal for parents and students, and printouts that follow the official forms. Roles and permissions via a matrix, school rules kept in the school profile rather than in code. Online as a demo – sign in as the principal: user name Hussein, password Hussein.",
+      "ar": "نظام إدارة مدرسية للمدارس السورية: سجلات الدوام والدرجات والجلاءات والعاملين والديوان، بوابة لأولياء الأمور والتلاميذ، ومطبوعات مطابقة للنماذج الرسمية. الأدوار والصلاحيات عبر مصفوفة، وقواعد المدرسة في ملف المدرسة لا في الكود. متاح على الإنترنت للتجربة – الدخول بصفة المدير: اسم المستخدم Hussein وكلمة المرور Hussein."
     },
     "tags": ["ASP.NET Core MVC", ".NET 10", "Dapper", "SQL Server"],
     "thumb": "thumbs/schulverwaltung.png",
-    "links": {},
+    "links": { "demo": "https://sms.m-groups.eu/" },
     "highlight": false
   },
   {
@@ -221,16 +221,16 @@ window.PORTFOLIO_PROJECTS = [
     "id": "academix",
     "category": "fork",
     "year": "2026",
-    "status": "lokal",
-    "title": { "de": "Academix (Fork) – E-Learning-Plattform", "en": "Academix (fork) – e-learning platform", "ar": "Academix (نسخة مطوَّرة) – منصة تعليم إلكتروني" },
+    "status": "live",
+    "title": { "de": "Darsak (Fork von Academix) – E-Learning-Plattform", "en": "Darsak (fork of Academix) – e-learning platform", "ar": "درسك Darsak (نسخة مطوَّرة من Academix) – منصة تعليم إلكتروني" },
     "summary": {
-      "de": "Lernplattform-Vorlage mit Blazor-WebAssembly-Oberfläche und ASP.NET-Core-API, von mir auf .NET 10 gehoben und in mehreren Runden gehärtet: Paket- und Sicherheitsaktualisierungen, ein eigenes Prüfprogramm mit 154 Szenario-Prüfungen und die Korrektur der dabei gefundenen Fehler.",
-      "en": "A learning-platform template with a Blazor WebAssembly front end and an ASP.NET Core API that I moved to .NET 10 and hardened in several rounds: package and security updates, my own test program with 154 scenario checks, and fixes for the defects it uncovered.",
-      "ar": "قالب منصة تعليم بواجهة Blazor WebAssembly وواجهة برمجية ASP.NET Core، رفعتُها إلى .NET 10 وحصّنتُها على عدة جولات: تحديثات للحزم والأمان، برنامج فحص خاص من 154 اختبار سيناريو، وتصحيح الأخطاء التي كشفها."
+      "de": "Lernplattform-Vorlage mit Blazor-WebAssembly-Oberfläche und ASP.NET-Core-API, von mir auf .NET 10 gehoben und in mehreren Runden gehärtet: Paket- und Sicherheitsaktualisierungen, ein eigenes Prüfprogramm mit 236 Szenario-Prüfungen und die Korrektur der dabei gefundenen Fehler. Unter dem Namen Darsak online erreichbar.",
+      "en": "A learning-platform template with a Blazor WebAssembly front end and an ASP.NET Core API that I moved to .NET 10 and hardened in several rounds: package and security updates, my own test program with 236 scenario checks, and fixes for the defects it uncovered. Online under the name Darsak.",
+      "ar": "قالب منصة تعليم بواجهة Blazor WebAssembly وواجهة برمجية ASP.NET Core، رفعتُها إلى .NET 10 وحصّنتُها على عدة جولات: تحديثات للحزم والأمان، برنامج فحص خاص من 236 اختبار سيناريو، وتصحيح الأخطاء التي كشفها. متاحة على الإنترنت باسم «درسك»."
     },
     "tags": ["Fork", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "JWT"],
     "thumb": "thumbs/academix.png",
-    "links": {},
+    "links": { "demo": "https://darsak.m-groups.eu/" },
     "highlight": false
   },
   {
