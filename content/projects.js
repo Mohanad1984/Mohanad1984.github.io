@@ -71,6 +71,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     "tags": [".NET 10", "WPF", "Blazor Hybrid", "KaTeX"],
     "thumb": "thumbs/smartmathgen.png",
+    "page": { "de": "smartmathgen.html", "en": "smartmathgen-en.html", "ar": "smartmathgen-ar.html" },
     "links": {},
     "highlight": false
   },
@@ -222,14 +223,14 @@ window.PORTFOLIO_PROJECTS = [
     "category": "fork",
     "year": "2026",
     "status": "live",
-    "title": { "de": "Darsak (Fork von Academix) – E-Learning-Plattform", "en": "Darsak (fork of Academix) – e-learning platform", "ar": "درسك Darsak (نسخة مطوَّرة من Academix) – منصة تعليم إلكتروني" },
+    "title": { "de": "Darsak – E-Learning-Plattform", "en": "Darsak – e-learning platform", "ar": "درسك Darsak – منصة تعليم إلكتروني" },
     "summary": {
       "de": "Lernplattform-Vorlage mit Blazor-WebAssembly-Oberfläche und ASP.NET-Core-API, von mir auf .NET 10 gehoben und in mehreren Runden gehärtet: Paket- und Sicherheitsaktualisierungen, ein eigenes Prüfprogramm mit 236 Szenario-Prüfungen und die Korrektur der dabei gefundenen Fehler. Unter dem Namen Darsak online erreichbar.",
       "en": "A learning-platform template with a Blazor WebAssembly front end and an ASP.NET Core API that I moved to .NET 10 and hardened in several rounds: package and security updates, my own test program with 236 scenario checks, and fixes for the defects it uncovered. Online under the name Darsak.",
       "ar": "قالب منصة تعليم بواجهة Blazor WebAssembly وواجهة برمجية ASP.NET Core، رفعتُها إلى .NET 10 وحصّنتُها على عدة جولات: تحديثات للحزم والأمان، برنامج فحص خاص من 236 اختبار سيناريو، وتصحيح الأخطاء التي كشفها. متاحة على الإنترنت باسم «درسك»."
     },
-    "tags": ["Fork", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "JWT"],
-    "thumb": "thumbs/academix.png",
+    "tags": [".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "JWT"],
+    "thumb": "thumbs/darsak.png",
     "links": { "demo": "https://darsak.m-groups.eu/" },
     "highlight": false
   },
@@ -313,7 +314,7 @@ window.PORTFOLIO_PROJECTS = [
     "thumb": "thumbs/wave-function-collapse.png",
     "links": {},
     "explain": { "ar": "algorithms-ar.html#wfc", "en": "algorithms-en.html#wfc" },
-    "highlight": true
+    "highlight": false
   },
   {
     "id": "fraktal-explorer",
@@ -493,7 +494,7 @@ window.PORTFOLIO_PROJECTS = [
     "thumb": "thumbs/particle-network.png",
     "links": {},
     "explain": { "ar": "algorithms-ar.html#particles", "en": "algorithms-en.html#particles" },
-    "highlight": true
+    "highlight": false
   },
   {
     "id": "game-of-life",

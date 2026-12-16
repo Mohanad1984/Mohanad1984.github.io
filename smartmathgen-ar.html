@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartMathGen – مولّد أوراق عمل الرياضيات – محمد مهند الطحان</title>
+  <meta name="description" content="SmartMathGen: برنامج يولّد أوراق عمل رياضيات جاهزة للطباعة وفق المنهاج السوري للصفوف 3–9، مع ورقة الإجابات ونسخة المعلّم، وكل مسألة يُبنى حلّها معها.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">الانتقال إلى المحتوى</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index-ar.html" aria-label="الصفحة الرئيسية">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">مهند الطحان</span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+      <ul class="nav__links">
+        <li><a href="index-ar.html#about">من أنا</a></li>
+        <li><a href="index-ar.html#career">المسيرة</a></li>
+        <li><a href="index-ar.html#skills">المهارات</a></li>
+        <li><a href="projects-ar.html">المشاريع</a></li>
+        <li><a href="index-ar.html#contact">اتصل بي</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang" aria-label="اللغة">
+          <a href="smartmathgen.html" lang="de" hreflang="de">DE</a><span class="lang__sep">|</span>
+          <a href="smartmathgen-en.html" lang="en" hreflang="en">EN</a><span class="lang__sep">|</span>
+          <a href="smartmathgen-ar.html" aria-current="page" lang="ar">AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="المظهر الفاتح">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section page" id="smartmathgen">
+    <div class="container">
+
+      <div class="product-hero">
+        <div>
+          <h1 class="section__title"><span class="section__num">SmartMathGen</span>مولّد أوراق عمل الرياضيات</h1>
+          <p class="section__lead">ورقة عمل كاملة في دقيقة واحدة: تختار الصف والدرس، تضبط الخيارات، ويكتب البرنامج المسائل ويحلّها ويُخرجها جاهزة للطباعة، مع ورقة الإجابات ونسخة المعلّم. كل ذلك وفق المنهاج السوري وبالعربية أولاً.</p>
+          <ul class="product-points">
+            <li><strong>98</strong> نموذج مسائل للصفوف من الثالث حتى التاسع.</li>
+            <li>حلّ كل مسألة يُبنى معها، فلا توجد مسألة بلا حلّ صحيح.</li>
+            <li>أرقام جديدة بضغطة زر: نسخة مختلفة لكل شعبة أو لكل مجموعة.</li>
+            <li>طباعة مباشرة أو ملف PDF على ورق A4، ويعمل البرنامج دون إنترنت.</li>
+          </ul>
+          <div class="product-hero__actions">
+            <a class="btn btn--primary" href="index-ar.html#contact">تواصل معي</a>
+            <a class="btn" href="#sheets">أمثلة من أوراق العمل</a>
+          </div>
+        </div>
+        <figure class="shot">
+          <img src="img/smartmathgen/app-fragen.jpg" alt="نافذة البرنامج: شجرة المواضيع، خيارات نموذج «تجارب عشوائية مركبة» ومسألة دولابين مع الحل" width="1384" height="781">
+          <figcaption>نافذة البرنامج: اختيار الدرس، الخيارات، ومسألة احتمالات مولَّدة مع رسمها وحلّها.</figcaption>
+        </figure>
+      </div>
+
+      <div class="product-section">
+        <h2>كيف يعمل؟</h2>
+        <ol class="steps">
+          <li><strong>اختر الدرس</strong> من شجرة المواضيع، مرتّبةً حسب الموضوع أو حسب الكتاب المدرسي، أو ابحث بالاسم.</li>
+          <li><strong>اضبط الخيارات:</strong> الصف، مستوى الصعوبة من 1 إلى 4، نوع الطلب، عدد المسائل، وإن شئت مسائل اختيار من متعدد.</li>
+          <li><strong>اضغط «توليد»:</strong> يكتب البرنامج المسائل ويرسم الأشكال ويحسب الحلول. لا تعجبك مسألة؟ أعد توليدها وحدها.</li>
+          <li><strong>اطبع أو احفظ PDF:</strong> ورقة العمل للتلاميذ، ورقة الإجابات، ونسخة المعلّم التي يظهر فيها الحل تحت كل مسألة.</li>
+        </ol>
+      </div>
+
+      <div class="product-section">
+        <h2>ما الذي يميّزه؟</h2>
+        <div class="feature-grid">
+          <div class="card"><h3>مطابق للمنهاج السوري</h3><p>الدروس والمصطلحات وصيغ الأسئلة مأخوذة من الكتب المدرسية، والأرقام تُكتب كما في كتاب الصف.</p></div>
+          <div class="card"><h3>الحل يُبنى مع السؤال</h3><p>لا يبحث البرنامج عن الجواب بعد كتابة المسألة، بل يبني المسألة وحلّها معاً ويختار الأعداد بحيث تناسب الصف، ولهذا تخرج الحلول صحيحة ونظيفة.</p></div>
+          <div class="card"><h3>نُسخ متكافئة</h3><p>قيمة البذرة تحدّد الورقة: البذرة نفسها تعيد الورقة نفسها، وبذرة جديدة تعطي مسائل بالصعوبة نفسها وأرقام مختلفة.</p></div>
+          <div class="card"><h3>عدة دروس في ورقة واحدة</h3><p>مجموعات أسئلة من دروس مختلفة، لكل مجموعة عنوانها ودرجتها، مع ترويسة امتحان: المادة والمدة والدرجة الكلية.</p></div>
+          <div class="card"><h3>أشكال مرسومة آلياً</h3><p>أهرامات الأعداد، الدواليب، المجسّمات ومقاطعها، الجداول: كلها تُرسم من بيانات المسألة نفسها.</p></div>
+          <div class="card"><h3>صيغ رياضية بجودة الطباعة</h3><p>الكسور والقوى والرموز تُنضَّد بـ KaTeX داخل النص العربي، من اليمين إلى اليسار دون تشوّه.</p></div>
+        </div>
+      </div>
+
+      <div class="product-section">
+        <h2>من داخل البرنامج</h2>
+        <div class="shots-2">
+          <figure class="shot">
+            <img src="img/smartmathgen/app-lehrer.jpg" alt="معاينة نسخة المعلّم مع إعدادات رأس الورقة والأعمدة" width="1384" height="781" loading="lazy" decoding="async">
+            <figcaption>معاينة نسخة المعلّم: مجموعتا أسئلة، رأس الورقة، ترويسة الامتحان وتخطيط الصفحة.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="img/smartmathgen/app-start.jpg" alt="شاشة البداية: شجرة المواضيع واختيار الصف" width="1384" height="781" loading="lazy" decoding="async">
+            <figcaption>شجرة المواضيع: كل الدروس مرتّبة حسب الموضوع أو حسب الكتاب، مع تصفية حسب الصف.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="product-section" id="sheets">
+        <h2>أوراق عمل حقيقية من البرنامج</h2>
+        <p>صفحات مطبوعة كما يُخرجها البرنامج دون أي تعديل. انقر على الصورة لتكبيرها.</p>
+        <div class="sheet-gallery">
+          <a href="img/smartmathgen/blatt-mjassamat.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartmathgen/blatt-mjassamat.jpg" alt="ورقة عمل: مقاطع مجسّمات" width="992" height="1404" loading="lazy" decoding="async"><figcaption>مقاطع مجسّمات – الصف التاسع، عمودان</figcaption></figure></a>
+          <a href="img/smartmathgen/blatt-lehrer.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartmathgen/blatt-lehrer.jpg" alt="نسخة المعلّم: الحساب الذهني للجمع والطرح" width="992" height="1404" loading="lazy" decoding="async"><figcaption>الحساب الذهني – الصف الرابع، نسخة المعلّم</figcaption></figure></a>
+          <a href="img/smartmathgen/blatt-wahrscheinlichkeit.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartmathgen/blatt-wahrscheinlichkeit.jpg" alt="نسخة المعلّم: تجارب عشوائية مركبة" width="992" height="1404" loading="lazy" decoding="async"><figcaption>تجارب عشوائية مركبة – الصف التاسع، نسخة المعلّم</figcaption></figure></a>
+          <a href="img/smartmathgen/blatt-zeit.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartmathgen/blatt-zeit.jpg" alt="ورقة عمل: المدة الزمنية" width="992" height="1404" loading="lazy" decoding="async"><figcaption>المدة الزمنية – الصف السادس، عمودان</figcaption></figure></a>
+        </div>
+      </div>
+
+      <div class="product-section">
+        <h2>الوضع الحالي والتقنية</h2>
+        <p>الصفوف من الثالث حتى التاسع مكتملة بـ 98 نموذجاً، والنسخة التجريبية قيد الاختبار. الصفوف من العاشر حتى الثاني عشر في مرحلة التخطيط. البرنامج تطبيق سطح مكتب لنظام Windows مبني بـ .NET 10 و WPF مع Blazor Hybrid، والصيغ تُنضَّد بـ KaTeX دون اتصال، وملفات PDF تُنشأ محلياً. خلفه مجموعة كبيرة من الاختبارات الآلية تتحقق من كل نموذج: هل الحل صحيح، وهل تبقى الأعداد ضمن حدود الصف.</p>
+        <ul class="chips">
+          <li class="chip chip--small">.NET 10</li><li class="chip chip--small">WPF</li><li class="chip chip--small">Blazor Hybrid</li><li class="chip chip--small">KaTeX</li><li class="chip chip--small">WebView2 PDF</li><li class="chip chip--small">xUnit</li>
+        </ul>
+      </div>
+
+      <div class="card product-cta">
+        <p>مدرسة أو معلّم وتريد أن تجرّب SmartMathGen أو تحتاج درساً غير موجود بعد؟ اكتب لي.</p>
+        <a class="btn btn--primary" href="index-ar.html#contact">تواصل معي</a>
+        <a class="btn" href="projects-ar.html">كل المشاريع</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 محمد مهند الطحان<span class="footer__sep">·</span><a href="datenschutz.html">سياسة الخصوصية (بالألمانية)</a><span class="footer__sep">·</span>لا ملفات تعريف ارتباط، لا تتبّع.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

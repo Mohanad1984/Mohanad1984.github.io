@@ -83,6 +83,11 @@ if (projects) {
         if (!fs.existsSync(file)) return fail(pj, tag + ' Erklärseite fehlt: ' + m[1]);
         if (m[2] && !fs.readFileSync(file, 'utf8').includes('id="' + m[2] + '"')) fail(pj, tag + ' Anker fehlt in ' + m[1] + ': #' + m[2]);
       });
+      /* Eigene Projektseite je Sprache (Feld page): Datei im Wurzelverzeichnis muss existieren */
+      Object.keys(p.page || {}).forEach((l) => {
+        if (!/^[a-z0-9-]+\.html$/.test(p.page[l] || '')) return fail(pj, tag + ' page.' + l + ' muss "seite.html" sein: ' + p.page[l]);
+        if (!fs.existsSync(path.join(root, p.page[l]))) fail(pj, tag + ' Projektseite fehlt: ' + p.page[l]);
+      });
       /* Gebündelte Demo + Vorschaubild: relative Pfade, Datei muss auf der Platte liegen */
       if (p.demo != null) {
         if (!/^demos\/[a-z0-9-]+\/index\.html$/.test(p.demo)) fail(pj, tag + ' demo muss "demos/<slug>/index.html" sein: ' + p.demo);

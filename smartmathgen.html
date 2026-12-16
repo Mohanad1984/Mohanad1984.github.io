@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartMathGen – Arbeitsblatt-Generator für Mathematik – Mhd Mohanad Altahhan</title>
+  <meta name="description" content="SmartMathGen erzeugt druckfertige Mathematik-Arbeitsblätter nach dem syrischen Lehrplan für die Klassen 3–9, mit Antwortblatt und Lehrerexemplar; jede Aufgabe entsteht zusammen mit ihrer Lösung.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html" aria-label="Startseite">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">Mohanad Altahhan</span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Hauptnavigation">
+      <ul class="nav__links">
+        <li><a href="index.html#ueber-mich">Über mich</a></li>
+        <li><a href="index.html#werdegang">Werdegang</a></li>
+        <li><a href="index.html#kenntnisse">Kenntnisse</a></li>
+        <li><a href="projekte.html">Projekte</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang" aria-label="Sprache">
+          <a href="smartmathgen.html" aria-current="page" lang="de">DE</a><span class="lang__sep">|</span>
+          <a href="smartmathgen-en.html" lang="en" hreflang="en">EN</a><span class="lang__sep">|</span>
+          <a href="smartmathgen-ar.html" lang="ar" hreflang="ar">AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Helles Design">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section page" id="smartmathgen">
+    <div class="container">
+
+      <div class="product-hero">
+        <div>
+          <h1 class="section__title"><span class="section__num">SmartMathGen</span>Arbeitsblatt-Generator für Mathematik</h1>
+          <p class="section__lead">Ein komplettes Arbeitsblatt in einer Minute: Klasse und Lektion wählen, Optionen einstellen – das Programm schreibt die Aufgaben, löst sie und gibt sie druckfertig aus, mit Antwortblatt und Lehrerexemplar. Nach dem syrischen Lehrplan, Arabisch zuerst.</p>
+          <ul class="product-points">
+            <li><strong>98</strong> Aufgabenformen für die Klassen 3 bis 9.</li>
+            <li>Jede Aufgabe entsteht zusammen mit ihrer Lösung – keine Aufgabe ohne richtige Lösung.</li>
+            <li>Neue Zahlen auf Knopfdruck: eine eigene Fassung für jede Klasse oder Gruppe.</li>
+            <li>Direkt drucken oder als PDF auf A4 – das Programm läuft ohne Internet.</li>
+          </ul>
+          <div class="product-hero__actions">
+            <a class="btn btn--primary" href="index.html#kontakt">Kontakt aufnehmen</a>
+            <a class="btn" href="#sheets">Beispielblätter ansehen</a>
+          </div>
+        </div>
+        <figure class="shot">
+          <img src="img/smartmathgen/app-fragen.jpg" alt="Programmfenster: Themenbaum, Optionen der Form „Zusammengesetzte Zufallsexperimente“ und eine Glücksrad-Aufgabe mit Lösung" width="1384" height="781">
+          <figcaption>Das Programm: Lektion wählen, Optionen setzen – hier eine erzeugte Wahrscheinlichkeitsaufgabe mit Zeichnung und Lösung.</figcaption>
+        </figure>
+      </div>
+
+      <div class="product-section">
+        <h2>So funktioniert es</h2>
+        <ol class="steps">
+          <li><strong>Lektion wählen</strong> im Themenbaum – nach Thema oder nach Schulbuch geordnet – oder per Suche.</li>
+          <li><strong>Optionen einstellen:</strong> Klasse, Schwierigkeitsstufe 1 bis 4, Art der Aufgabe, Anzahl, auf Wunsch Multiple Choice.</li>
+          <li><strong>„Erzeugen“ klicken:</strong> Das Programm schreibt die Aufgaben, zeichnet die Figuren und berechnet die Lösungen. Eine Aufgabe gefällt nicht? Nur diese neu erzeugen.</li>
+          <li><strong>Drucken oder als PDF speichern:</strong> Arbeitsblatt für die Schüler, Antwortblatt und Lehrerexemplar mit der Lösung unter jeder Aufgabe.</li>
+        </ol>
+      </div>
+
+      <div class="product-section">
+        <h2>Was es besonders macht</h2>
+        <div class="feature-grid">
+          <div class="card"><h3>Nah am syrischen Lehrplan</h3><p>Lektionen, Fachbegriffe und Aufgabenstellungen folgen den Schulbüchern; die Zahlen stehen so da wie im Buch der jeweiligen Klasse.</p></div>
+          <div class="card"><h3>Lösung entsteht mit der Aufgabe</h3><p>Das Programm sucht die Lösung nicht nachträglich, sondern baut Aufgabe und Lösung gemeinsam und wählt die Zahlen passend zur Klasse – deshalb gehen die Lösungen sauber auf.</p></div>
+          <div class="card"><h3>Gleichwertige Fassungen</h3><p>Ein Startwert (Seed) legt das Blatt fest: derselbe Wert ergibt dasselbe Blatt, ein neuer Wert gleich schwere Aufgaben mit anderen Zahlen.</p></div>
+          <div class="card"><h3>Mehrere Lektionen auf einem Blatt</h3><p>Aufgabengruppen aus verschiedenen Lektionen mit eigenem Titel und eigener Punktzahl, dazu ein Prüfungskopf mit Fach, Dauer und Gesamtpunktzahl.</p></div>
+          <div class="card"><h3>Figuren automatisch gezeichnet</h3><p>Zahlenpyramiden, Glücksräder, Körper und ihre Schnitte, Tabellen – alles wird aus den Daten der Aufgabe selbst gezeichnet.</p></div>
+          <div class="card"><h3>Formelsatz in Druckqualität</h3><p>Brüche, Potenzen und Symbole werden mit KaTeX mitten im arabischen Text gesetzt – von rechts nach links, ohne Verzerrung.</p></div>
+        </div>
+      </div>
+
+      <div class="product-section">
+        <h2>Aus dem Programm</h2>
+        <div class="shots-2">
+          <figure class="shot">
+            <img src="img/smartmathgen/app-lehrer.jpg" alt="Vorschau des Lehrerexemplars mit Einstellungen für Blattkopf und Spalten" width="1384" height="781" loading="lazy" decoding="async">
+            <figcaption>Vorschau des Lehrerexemplars: zwei Aufgabengruppen, Blattkopf, Prüfungskopf und Seitenlayout.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="img/smartmathgen/app-start.jpg" alt="Startansicht: Themenbaum und Auswahl der Klasse" width="1384" height="781" loading="lazy" decoding="async">
+            <figcaption>Der Themenbaum: alle Lektionen nach Thema oder Schulbuch, mit Filter nach Klasse.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="product-section" id="sheets">
+        <h2>Echte Arbeitsblätter aus dem Programm</h2>
+        <p>Seiten genau so, wie das Programm sie ausgibt – nichts nachbearbeitet. Zum Vergrößern auf ein Bild klicken.</p>
+        <div class="sheet-gallery">
+          <a href="img/smartmathgen/blatt-mjassamat.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartmathgen/blatt-mjassamat.jpg" alt="Arbeitsblatt: Schnitte von Körpern" width="992" height="1404" loading="lazy" decoding="async"><figcaption>Schnitte von Körpern – Klasse 9, zweispaltig</figcaption></figure></a>
+          <a href="img/smartmathgen/blatt-lehrer.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartmathgen/blatt-lehrer.jpg" alt="Lehrerexemplar: Kopfrechnen Addition und Subtraktion" width="992" height="1404" loading="lazy" decoding="async"><figcaption>Kopfrechnen – Klasse 4, Lehrerexemplar</figcaption></figure></a>
+          <a href="img/smartmathgen/blatt-wahrscheinlichkeit.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartmathgen/blatt-wahrscheinlichkeit.jpg" alt="Lehrerexemplar: zusammengesetzte Zufallsexperimente" width="992" height="1404" loading="lazy" decoding="async"><figcaption>Zufallsexperimente – Klasse 9, Lehrerexemplar</figcaption></figure></a>
+          <a href="img/smartmathgen/blatt-zeit.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartmathgen/blatt-zeit.jpg" alt="Arbeitsblatt: Zeitdauer" width="992" height="1404" loading="lazy" decoding="async"><figcaption>Zeitdauer – Klasse 6, zweispaltig</figcaption></figure></a>
+        </div>
+      </div>
+
+      <div class="product-section">
+        <h2>Stand und Technik</h2>
+        <p>Die Klassen 3 bis 9 sind mit 98 Aufgabenformen fertig, die Testversion wird gerade erprobt; die Klassen 10 bis 12 sind in Planung. SmartMathGen ist eine Windows-Desktop-App mit .NET 10 und WPF samt Blazor Hybrid; Formeln setzt KaTeX offline, PDFs entstehen lokal. Dahinter steht eine große Sammlung automatischer Tests, die jede Aufgabenform prüft: Stimmt die Lösung, bleiben die Zahlen im Rahmen der Klasse?</p>
+        <ul class="chips">
+          <li class="chip chip--small">.NET 10</li><li class="chip chip--small">WPF</li><li class="chip chip--small">Blazor Hybrid</li><li class="chip chip--small">KaTeX</li><li class="chip chip--small">WebView2 PDF</li><li class="chip chip--small">xUnit</li>
+        </ul>
+      </div>
+
+      <div class="card product-cta">
+        <p>Sie sind Schule oder Lehrkraft und möchten SmartMathGen ausprobieren oder brauchen eine Lektion, die noch fehlt? Schreiben Sie mir.</p>
+        <a class="btn btn--primary" href="index.html#kontakt">Kontakt aufnehmen</a>
+        <a class="btn" href="projekte.html">Alle Projekte</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 Mhd Mohanad Altahhan<span class="footer__sep">·</span><a href="datenschutz.html">Datenschutzerklärung</a><span class="footer__sep">·</span>Keine Cookies, kein Tracking.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

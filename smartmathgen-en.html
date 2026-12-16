@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartMathGen – maths worksheet generator – Mhd Mohanad Altahhan</title>
+  <meta name="description" content="SmartMathGen produces print-ready maths worksheets that follow the Syrian curriculum for grades 3–9, with answer sheet and teacher copy; every exercise is built together with its solution.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index-en.html" aria-label="Home">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">Mohanad Altahhan</span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <ul class="nav__links">
+        <li><a href="index-en.html#about">About</a></li>
+        <li><a href="index-en.html#career">Career</a></li>
+        <li><a href="index-en.html#skills">Skills</a></li>
+        <li><a href="projects-en.html">Projects</a></li>
+        <li><a href="index-en.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang" aria-label="Language">
+          <a href="smartmathgen.html" lang="de" hreflang="de">DE</a><span class="lang__sep">|</span>
+          <a href="smartmathgen-en.html" aria-current="page" lang="en">EN</a><span class="lang__sep">|</span>
+          <a href="smartmathgen-ar.html" lang="ar" hreflang="ar">AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Light theme">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section page" id="smartmathgen">
+    <div class="container">
+
+      <div class="product-hero">
+        <div>
+          <h1 class="section__title"><span class="section__num">SmartMathGen</span>Maths worksheet generator</h1>
+          <p class="section__lead">A complete worksheet in one minute: pick the grade and the lesson, set the options – the program writes the exercises, solves them and lays them out ready to print, with an answer sheet and a teacher copy. Following the Syrian curriculum, Arabic first.</p>
+          <ul class="product-points">
+            <li><strong>98</strong> exercise types for grades 3 to 9.</li>
+            <li>Every exercise is built together with its solution – no exercise without a correct answer.</li>
+            <li>New numbers at the push of a button: a separate version for every class or group.</li>
+            <li>Print directly or save as PDF on A4 – the program works offline.</li>
+          </ul>
+          <div class="product-hero__actions">
+            <a class="btn btn--primary" href="index-en.html#contact">Get in touch</a>
+            <a class="btn" href="#sheets">See sample sheets</a>
+          </div>
+        </div>
+        <figure class="shot">
+          <img src="img/smartmathgen/app-fragen.jpg" alt="Program window: topic tree, options of the “compound random experiments” type and a spinner exercise with its solution" width="1384" height="781">
+          <figcaption>The program: choose a lesson, set the options – here a generated probability exercise with drawing and solution.</figcaption>
+        </figure>
+      </div>
+
+      <div class="product-section">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><strong>Choose a lesson</strong> in the topic tree – ordered by topic or by school book – or search for it.</li>
+          <li><strong>Set the options:</strong> grade, difficulty level 1 to 4, kind of task, number of exercises, multiple choice if you like.</li>
+          <li><strong>Click “Generate”:</strong> the program writes the exercises, draws the figures and computes the solutions. Don’t like one exercise? Regenerate just that one.</li>
+          <li><strong>Print or save as PDF:</strong> the worksheet for the students, the answer sheet, and the teacher copy with the solution under every exercise.</li>
+        </ol>
+      </div>
+
+      <div class="product-section">
+        <h2>What makes it different</h2>
+        <div class="feature-grid">
+          <div class="card"><h3>Close to the Syrian curriculum</h3><p>Lessons, terminology and the wording of tasks follow the school books; numbers are written the way the book of that grade writes them.</p></div>
+          <div class="card"><h3>Solution built with the exercise</h3><p>The program does not search for the answer afterwards; it builds exercise and solution together and picks numbers that suit the grade – so the solutions come out clean.</p></div>
+          <div class="card"><h3>Equivalent versions</h3><p>A seed fixes the sheet: the same seed gives the same sheet, a new seed gives exercises of equal difficulty with different numbers.</p></div>
+          <div class="card"><h3>Several lessons on one sheet</h3><p>Question groups from different lessons, each with its own title and marks, plus an exam header with subject, duration and total marks.</p></div>
+          <div class="card"><h3>Figures drawn automatically</h3><p>Number pyramids, spinners, solids and their cross-sections, tables – all drawn from the exercise’s own data.</p></div>
+          <div class="card"><h3>Print-quality typesetting</h3><p>Fractions, powers and symbols are set with KaTeX inside Arabic text – right to left, without distortion.</p></div>
+        </div>
+      </div>
+
+      <div class="product-section">
+        <h2>Inside the program</h2>
+        <div class="shots-2">
+          <figure class="shot">
+            <img src="img/smartmathgen/app-lehrer.jpg" alt="Preview of the teacher copy with settings for sheet header and columns" width="1384" height="781" loading="lazy" decoding="async">
+            <figcaption>Teacher-copy preview: two question groups, sheet header, exam header and page layout.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="img/smartmathgen/app-start.jpg" alt="Start view: topic tree and grade selection" width="1384" height="781" loading="lazy" decoding="async">
+            <figcaption>The topic tree: every lesson by topic or by school book, filtered by grade.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="product-section" id="sheets">
+        <h2>Real worksheets from the program</h2>
+        <p>Pages exactly as the program prints them – nothing retouched. Click an image to enlarge it.</p>
+        <div class="sheet-gallery">
+          <a href="img/smartmathgen/blatt-mjassamat.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartmathgen/blatt-mjassamat.jpg" alt="Worksheet: cross-sections of solids" width="992" height="1404" loading="lazy" decoding="async"><figcaption>Cross-sections of solids – grade 9, two columns</figcaption></figure></a>
+          <a href="img/smartmathgen/blatt-lehrer.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartmathgen/blatt-lehrer.jpg" alt="Teacher copy: mental addition and subtraction" width="992" height="1404" loading="lazy" decoding="async"><figcaption>Mental arithmetic – grade 4, teacher copy</figcaption></figure></a>
+          <a href="img/smartmathgen/blatt-wahrscheinlichkeit.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartmathgen/blatt-wahrscheinlichkeit.jpg" alt="Teacher copy: compound random experiments" width="992" height="1404" loading="lazy" decoding="async"><figcaption>Random experiments – grade 9, teacher copy</figcaption></figure></a>
+          <a href="img/smartmathgen/blatt-zeit.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartmathgen/blatt-zeit.jpg" alt="Worksheet: time and duration" width="992" height="1404" loading="lazy" decoding="async"><figcaption>Time and duration – grade 6, two columns</figcaption></figure></a>
+        </div>
+      </div>
+
+      <div class="product-section">
+        <h2>Status and technology</h2>
+        <p>Grades 3 to 9 are complete with 98 exercise types, and the test version is being tried out; grades 10 to 12 are being planned. SmartMathGen is a Windows desktop app built with .NET 10 and WPF with Blazor Hybrid; KaTeX typesets formulas offline and PDFs are created locally. Behind it is a large suite of automated tests that checks every exercise type: is the solution right, do the numbers stay within the grade’s range?</p>
+        <ul class="chips">
+          <li class="chip chip--small">.NET 10</li><li class="chip chip--small">WPF</li><li class="chip chip--small">Blazor Hybrid</li><li class="chip chip--small">KaTeX</li><li class="chip chip--small">WebView2 PDF</li><li class="chip chip--small">xUnit</li>
+        </ul>
+      </div>
+
+      <div class="card product-cta">
+        <p>Are you a school or a teacher who would like to try SmartMathGen, or do you need a lesson that is not there yet? Write to me.</p>
+        <a class="btn btn--primary" href="index-en.html#contact">Get in touch</a>
+        <a class="btn" href="projects-en.html">All projects</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 Mhd Mohanad Altahhan<span class="footer__sep">·</span><a href="datenschutz.html">Privacy policy (German)</a><span class="footer__sep">·</span>No cookies, no tracking.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

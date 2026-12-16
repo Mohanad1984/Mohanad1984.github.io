@@ -93,7 +93,10 @@
     var L = p.links || {};
     /* Gebündelte Demos sind dreisprachig (tools/demo-i18n): in der Sprache dieser Seite öffnen */
     var local = localHref(p.demo);
-    var href = (local ? local + '?lang=' + lang : null) || externalHref(L.demo || '');
+    /* Eigene Projektseite (Feld page, je Sprache) hat Vorrang: z. B. Produktseite mit Bildern */
+    var pg = p.page && p.page[lang];
+    var page = typeof pg === 'string' && /^[a-z0-9-]+\.html$/.test(pg) ? pg : null;
+    var href = page || (local ? local + '?lang=' + lang : null) || externalHref(L.demo || '');
 
     art.appendChild(thumb(p, href));
     var body = el('div', 'gallery__body');
