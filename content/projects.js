@@ -32,11 +32,11 @@ window.PORTFOLIO_PROJECTS = [
     "category": "produkt",
     "year": "2022–2026",
     "status": "im-einsatz",
-    "title": { "de": "Kfz-Service – Kasse und Verwaltung für Werkstätten", "en": "Kfz-Service – point of sale and management for repair shops", "ar": "Kfz-Service – نقاط بيع وإدارة لورش السيارات" },
+    "title": { "de": "Kfz-Service – Faktura und Warenwirtschaft für Werkstätten", "en": "Kfz-Service – invoicing and inventory for repair shops", "ar": "Kfz-Service – فوترة وإدارة مخزون لورش السيارات" },
     "summary": {
-      "de": "Kassen- und Verwaltungsanwendung für Kfz-Werkstätten: Verkauf von Teilen und Dienstleistungen, Einkauf, Kunden, Rechnungen und ein Umsatzsteuer-Modul. Windows-Desktop-App mit automatischen Datenbank-Migrationen, Tages-Backup und getrenntem Testsystem – bei zwei Werkstätten im täglichen Einsatz.",
-      "en": "Point-of-sale and management application for car repair shops: sales of parts and services, purchasing, customers, invoices and a VAT module. Windows desktop app with automatic database migrations, daily backups and a separate test system – in daily use at two workshops.",
-      "ar": "تطبيق نقاط بيع وإدارة لورش السيارات: بيع القطع والخدمات، المشتريات، العملاء، الفواتير ووحدة ضريبة القيمة المضافة. تطبيق سطح مكتب لويندوز مع ترحيلات تلقائية لقاعدة البيانات ونسخ احتياطي يومي ونظام اختبار منفصل – مستخدم يومياً في ورشتين."
+      "de": "Faktura- und Warenwirtschaftsanwendung für Kfz-Werkstätten: Verkauf von Teilen und Dienstleistungen, Einkauf, Kunden, Rechnungen und ein Umsatzsteuer-Modul. Windows-Desktop-App mit automatischen Datenbank-Migrationen, Tages-Backup und getrenntem Testsystem – bei zwei Werkstätten im täglichen Einsatz.",
+      "en": "Invoicing and inventory application for car repair shops: sales of parts and services, purchasing, customers, invoices and a VAT module. Windows desktop app with automatic database migrations, daily backups and a separate test system – in daily use at two workshops.",
+      "ar": "تطبيق فوترة وإدارة مخزون لورش السيارات: بيع القطع والخدمات، المشتريات، العملاء، الفواتير ووحدة ضريبة القيمة المضافة. تطبيق سطح مكتب لويندوز مع ترحيلات تلقائية لقاعدة البيانات ونسخ احتياطي يومي ونظام اختبار منفصل – مستخدم يومياً في ورشتين."
     },
     "tags": ["C#", "WinForms", ".NET Framework", "SQL Server", "MSI-Setup"],
     "links": {},
@@ -62,17 +62,17 @@ window.PORTFOLIO_PROJECTS = [
     "id": "smartmathgen",
     "category": "produkt",
     "year": "2026",
-    "status": "in-arbeit",
+    "status": "live",
     "title": { "de": "SmartMathGen – Arbeitsblatt-Generator für Mathematik", "en": "SmartMathGen – maths worksheet generator", "ar": "SmartMathGen – مولّد أوراق عمل الرياضيات" },
     "summary": {
-      "de": "Aus Thema, Optionen und Startwert (Seed) entstehen Mathematikaufgaben, deren Lösung konstruktiv miterzeugt wird – als druckfertiges A4-Arbeitsblatt mit Antwortblatt und Lehrerexemplar. Themenkatalog nach dem syrischen Lehrplan, Arabisch zuerst, dazu Deutsch und Englisch. Desktop-App mit Formelsatz in KaTeX.",
-      "en": "Topic, options and a seed go in, maths exercises come out – each with a solution that is constructed alongside it – as a print-ready A4 worksheet with answer sheet and teacher copy. Topic catalogue following the Syrian curriculum, Arabic first, plus German and English. Desktop app with KaTeX typesetting.",
-      "ar": "من الموضوع والخيارات وقيمة البذرة (Seed) تتولّد مسائل رياضيات يُبنى حلّها معها – على شكل ورقة عمل A4 جاهزة للطباعة مع ورقة الإجابات ونسخة المعلّم. فهرس المواضيع وفق المنهاج السوري، بالعربية أولاً ثم الألمانية والإنجليزية. تطبيق سطح مكتب مع تنضيد الصيغ بـ KaTeX."
+      "de": "Aus Thema, Optionen und Startwert (Seed) entstehen Mathematikaufgaben, deren Lösung konstruktiv miterzeugt wird – als druckfertiges A4-Arbeitsblatt mit Antwortblatt und Lehrerexemplar. Themenkatalog nach dem syrischen Lehrplan, Arabisch zuerst, dazu Deutsch und Englisch. Desktop-App mit Formelsatz in KaTeX; Testversion und Lizenz auf math.m-groups.eu.",
+      "en": "Topic, options and a seed go in, maths exercises come out – each with a solution that is constructed alongside it – as a print-ready A4 worksheet with answer sheet and teacher copy. Topic catalogue following the Syrian curriculum, Arabic first, plus German and English. Desktop app with KaTeX typesetting; trial version and licence at math.m-groups.eu.",
+      "ar": "من الموضوع والخيارات وقيمة البذرة (Seed) تتولّد مسائل رياضيات يُبنى حلّها معها – على شكل ورقة عمل A4 جاهزة للطباعة مع ورقة الإجابات ونسخة المعلّم. فهرس المواضيع وفق المنهاج السوري، بالعربية أولاً ثم الألمانية والإنجليزية. تطبيق سطح مكتب مع تنضيد الصيغ بـ KaTeX؛ النسخة التجريبية والترخيص على math.m-groups.eu."
     },
     "tags": [".NET 10", "WPF", "Blazor Hybrid", "KaTeX"],
     "thumb": "thumbs/smartmathgen.png",
     "page": { "de": "smartmathgen.html", "en": "smartmathgen-en.html", "ar": "smartmathgen-ar.html" },
-    "links": {},
+    "links": { "demo": "https://math.m-groups.eu/" },
     "highlight": false
   },
   {
@@ -175,16 +175,16 @@ window.PORTFOLIO_PROJECTS = [
     "id": "smartshop",
     "category": "fork",
     "year": "2026",
-    "status": "lokal",
-    "title": { "de": "SmartShop (Fork) – Onlineshop mit Verwaltungsbereich", "en": "SmartShop (fork) – online shop with back office", "ar": "SmartShop (نسخة مطوَّرة) – متجر إلكتروني مع لوحة إدارة" },
+    "status": "live",
+    "title": { "de": "SmartShop – Onlineshop mit Verwaltungsbereich", "en": "SmartShop – online shop with back office", "ar": "SmartShop – متجر إلكتروني مع لوحة إدارة" },
     "summary": {
-      "de": "Fork eines Shopsystems, von mir geprüft, abgesichert und umgebaut: Anmeldung per Einmalcode mit Versuchs- und Ratenbegrenzung, serverseitig geprüfter Bestell- und Zahlungsablauf, eigenes zweisprachiges Design ohne das ursprüngliche Theme, arabische Texte durchgängig in Unicode. Läuft lokal.",
-      "en": "Fork of a shop system that I audited, hardened and rebuilt: one-time-code sign-in with attempt and rate limits, server-side validated order and payment flow, my own bilingual design without the original theme, Arabic text in Unicode throughout. Runs locally.",
-      "ar": "نسخة مطوَّرة (Fork) من نظام متجر، دققتُه وحصّنتُه وأعدتُ بناءه: تسجيل دخول برمز لمرة واحدة مع حدود للمحاولات، مسار طلب ودفع يُتحقَّق منه على الخادم، تصميم خاص ثنائي اللغة بدلاً من القالب الأصلي، ونصوص عربية بترميز Unicode. يعمل محلياً."
+      "de": "Shopsystem auf Vorlagenbasis, von mir geprüft, abgesichert und umgebaut: Anmeldung per Einmalcode mit Versuchs- und Ratenbegrenzung, serverseitig geprüfter Bestell- und Zahlungsablauf, eigenes zweisprachiges Design ohne das ursprüngliche Theme, arabische Texte durchgängig in Unicode. Online als Demo-Shop: Anmeldung mit einem Klick über das Demokonto.",
+      "en": "A template-based shop system that I audited, hardened and rebuilt: one-time-code sign-in with attempt and rate limits, server-side validated order and payment flow, my own bilingual design without the original theme, Arabic text in Unicode throughout. Online as a demo shop: sign in with one click using the demo account.",
+      "ar": "نظام متجر مبني على قالب، دققتُه وحصّنتُه وأعدتُ بناءه: تسجيل دخول برمز لمرة واحدة مع حدود للمحاولات، مسار طلب ودفع يُتحقَّق منه على الخادم، تصميم خاص ثنائي اللغة بدلاً من القالب الأصلي، ونصوص عربية بترميز Unicode. متاح على الإنترنت كمتجر تجريبي: الدخول بنقرة واحدة عبر الحساب التجريبي."
     },
-    "tags": ["Fork", "ASP.NET MVC 5", ".NET Framework 4.8", "SQL Server"],
+    "tags": ["ASP.NET MVC 5", ".NET Framework 4.8", "SQL Server"],
     "thumb": "thumbs/smartshop.png",
-    "links": {},
+    "links": { "demo": "https://shop.m-groups.eu/" },
     "highlight": false
   },
   {
@@ -239,14 +239,14 @@ window.PORTFOLIO_PROJECTS = [
     "category": "fork",
     "year": "2026",
     "status": "lokal",
-    "title": { "de": "SmartOnlineSchool (Fork) – modulare Schulverwaltung", "en": "SmartOnlineSchool (fork) – modular school management", "ar": "SmartOnlineSchool (نسخة مطوَّرة) – إدارة مدرسية بوحدات" },
+    "title": { "de": "Sabboura – modulare Schulverwaltung mit Online-Unterricht", "en": "Sabboura – modular school management with online lessons", "ar": "سبّورة Sabboura – إدارة مدرسية بوحدات مع تعليم عن بُعد" },
     "summary": {
-      "de": "Modulares Schulverwaltungssystem auf Vorlagenbasis (Razor Pages, Clean Architecture, rund 50 Projekte), von mir von .NET 7 auf .NET 10 gebracht: Startzeit von etwa 15 auf 1,5 Sekunden gesenkt, vollständiger Technik- und Logiktest mit 98 Befunden und anschließende Sicherheitspakete, unter anderem Eigentumsprüfung bei jedem Schreibzugriff.",
-      "en": "A template-based modular school management system (Razor Pages, Clean Architecture, about 50 projects) that I took from .NET 7 to .NET 10: start-up time cut from roughly 15 to 1.5 seconds, a full technical and logic test with 98 findings, followed by security packages including ownership checks on every write.",
-      "ar": "نظام إدارة مدرسية جاهز مبني على وحدات (Razor Pages، Clean Architecture، نحو 50 مشروعاً)، نقلتُه من .NET 7 إلى .NET 10: زمن الإقلاع انخفض من نحو 15 ثانية إلى 1.5 ثانية، اختبار تقني ومنطقي كامل خرج بـ 98 ملاحظة، ثم حزم أمان منها التحقق من الملكية عند كل عملية كتابة."
+      "de": "Modulares Schulverwaltungssystem auf Vorlagenbasis (Razor Pages, Clean Architecture, rund 50 Projekte), von mir von .NET 7 auf .NET 10 gebracht: Startzeit von etwa 15 auf 1,5 Sekunden gesenkt, vollständiger Technik- und Logiktest mit 98 Befunden und anschließende Sicherheitspakete, unter anderem Eigentumsprüfung bei jedem Schreibzugriff. Portfolio-Fassung unter dem Namen Sabboura mit eigenem Design und Demo-Konten je Rolle.",
+      "en": "A template-based modular school management system (Razor Pages, Clean Architecture, about 50 projects) that I took from .NET 7 to .NET 10: start-up time cut from roughly 15 to 1.5 seconds, a full technical and logic test with 98 findings, followed by security packages including ownership checks on every write. Portfolio edition under the name Sabboura with its own design and demo accounts for each role.",
+      "ar": "نظام إدارة مدرسية جاهز مبني على وحدات (Razor Pages، Clean Architecture، نحو 50 مشروعاً)، نقلتُه من .NET 7 إلى .NET 10: زمن الإقلاع انخفض من نحو 15 ثانية إلى 1.5 ثانية، اختبار تقني ومنطقي كامل خرج بـ 98 ملاحظة، ثم حزم أمان منها التحقق من الملكية عند كل عملية كتابة. نسخة العرض باسم «سبّورة» بتصميم خاص وحسابات تجريبية لكل دور."
     },
-    "tags": ["Fork", "Razor Pages", ".NET 10", "Clean Architecture", "Hangfire"],
-    "thumb": "thumbs/smartonlineschool.png",
+    "tags": ["Razor Pages", ".NET 10", "Clean Architecture", "Hangfire"],
+    "thumb": "thumbs/sabboura.png",
     "links": {},
     "highlight": false
   },
