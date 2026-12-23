@@ -1,6 +1,6 @@
 /* Portfolio – Mhd Mohanad Altahhan
- * Dunkles, mathematisch angehauchtes Design: Karopapier-Raster + Partikelnetz im Hintergrund,
- * Glas-Karten, §-nummerierte Abschnitte. Keine externen Ressourcen, nur Systemschriften.
+ * Dunkles, mathematisch angehauchtes Design: Karopapier-Raster mit sanftem Licht im
+ * Hintergrund, Lichtkugel auf der Startseite, Glas-Karten, §-nummerierte Abschnitte. Keine externen Ressourcen, nur Systemschriften.
  * Helles Design über html[data-theme="light"] (Umschalter in js/ui.js). */
 
 /* ------------------------------------------------------------------ Tokens */
@@ -302,7 +302,7 @@ h1, h2, h3 { line-height: 1.2; font-weight: 700; }
 /* -------------------------------------------------------------------- Hero */
 .hero {
   position: relative;
-  padding: clamp(3.5rem, 9vw, 7rem) 0 3rem;
+  padding: clamp(2.5rem, 5vw, 4rem) 0 3rem;
   overflow: hidden;
 }
 
@@ -353,23 +353,41 @@ h1, h2, h3 { line-height: 1.2; font-weight: 700; }
   padding: 0;
 }
 
-.hero__formula {
-  position: absolute;
-  inset-inline-end: 2%;
-  top: 14%;
-  font-family: var(--font-math);
-  font-size: clamp(4.5rem, 15vw, 12rem);
-  line-height: 1;
-  color: var(--text);
-  opacity: .055;
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-  direction: ltr;
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
 }
-.hero__formula sup { font-size: .55em; }
+.hero h1 { font-size: clamp(2.4rem, 5.2vw, 4.2rem); text-wrap: balance; }
 
-html[data-theme="light"] .hero__formula { opacity: .07; }
+/* Lichtkugel (js/lightball.js): Zeichenfläche ragt 60 px über die Kugel hinaus, für den Lichtschein */
+.hero__figure { margin: 0; }
+.hero__figure figcaption {
+  margin-top: .75rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: .95rem;
+}
+.lightball {
+  position: relative;
+  width: min(100%, 470px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+.lightball canvas {
+  position: absolute;
+  left: -60px;
+  top: -60px;
+  width: calc(100% + 120px);
+  height: calc(100% + 120px);
+  pointer-events: none;
+}
+
+@media (max-width: 799.98px) {
+  .hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .lightball { width: min(86%, 380px); }
+}
 
 /* ------------------------------------------------------------------ Pills */
 .pill {
@@ -449,9 +467,21 @@ html[data-theme="light"] .hero__formula { opacity: .07; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.5rem;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  position: relative;
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+/* Kartenrand im Licht: --card-light setzt js/background.js */
+.card:not(.gallery__card)::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--card-light, none);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 .card--hover:hover {
   transform: translateY(-4px);

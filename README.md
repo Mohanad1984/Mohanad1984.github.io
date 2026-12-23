@@ -2,7 +2,7 @@
 
 Statische Portfolio-Website in drei Sprachen (Deutsch, Englisch, Arabisch mit RTL).
 Kein Build, keine Abhängigkeiten, keine externen Ladevorgänge – Systemschriften,
-eigener Partikel-Hintergrund, Inhalte in kleinen JS-Datendateien. Alle Hobby-Projekte
+Lichtkugel und Lichthintergrund aus eigenem Code, Inhalte in kleinen JS-Datendateien. Alle Hobby-Projekte
 (Mathe-Demos, Lernprojekte) liegen als spielbare Demos mit Vorschaubild direkt in der Seite.
 
 ## Lokal ansehen
@@ -34,7 +34,8 @@ content/projects.js   alle Projekte mit Kategorie, Status, Tags, demo/thumb, Lin
 demos/<slug>/         gebündelte Demos (generiert von tools/sync-demos.js – NICHT von Hand ändern)
 thumbs/<slug>.png     Vorschaubilder 1200×750 (generiert von tools/make-thumbs.js)
 css/style.css         Design: Farbvariablen (dunkel/hell), Karopapier-Raster, Karten, Galerie, Timeline, RTL
-js/background.js      Partikelnetz-Hintergrund (eigener Code, ~120 Zeilen)
+js/background.js      Sanftes Licht auf Karopapier und Kartenrändern (alle Seiten)
+js/lightball.js       Lichtkugel im Kopfbereich der drei Startseiten
 js/ui.js              Kopfleiste: Theme-Umschalter, Hamburger-Menü, aktiver Abschnitt, Einblenden
 js/site.js            setzt window.PORTFOLIO_SITE in die Startseiten ein
 js/projects.js        rendert window.PORTFOLIO_PROJECTS als Galerie mit Filter-Chips und Status-Badges
@@ -92,7 +93,7 @@ auch in einem Unterverzeichnis. Für die Blazor-Demo muss der Host `.wasm` als
 
 - Das Favicon wurde mit der Schrift Kaushan Script erzeugt (favicon.io).
 - Hell/Dunkel wird nur lokal im Browser gespeichert (`localStorage`), es gibt keine Cookies.
-- Der Partikel-Hintergrund ist eine schlanke Fassung des eigenen Projekts „Particle Network“
-  und pausiert bei verstecktem Tab bzw. bleibt bei `prefers-reduced-motion` aus.
+- Die Lichtkugel pausiert bei verstecktem Tab und außerhalb des Bildes. Bei
+  `prefers-reduced-motion` dreht sie sich nicht, das Licht folgt aber der Maus.
 - `demos/` und `thumbs/` sind generiert und eingecheckt, damit der Host nichts bauen muss;
   `.gitattributes` markiert `demos/wave-function-collapse/_framework/**` als binär.

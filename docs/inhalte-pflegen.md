@@ -185,10 +185,12 @@ selbst sind einsprachig (meist deutsch, Game of Life mit DE/EN-Umschalter).
   Wahl in `localStorage` unter `portfolio.theme`.
 - Galerie-Karten: Block „Galerie“ in `css/style.css` (`.gallery__…`); Vorschaubild 16:10 mit
   `object-fit: cover`, Platzhalter-Kachel mit Karopapier und Initialen.
-- Hintergrund: Karopapier (CSS) + Partikelnetz (`js/background.js`, Partikelzahl, Linien-
-  Distanz und Mausradius stehen oben in der Datei als Konstanten). Bei
-  `prefers-reduced-motion` bleibt die Animation aus.
-- Abschnittsnummern `§ 01 …` und die Formel-Wasserzeichen sind reine Dekoration im HTML.
+- Hintergrund: Karopapier (CSS) + sanftes Licht (`js/background.js`, Lampenhöhe
+  und Reichweite stehen oben in der Datei als Konstanten).
+- Lichtkugel der Startseiten: `js/lightball.js` (Punktzahl, Neigung, Drehtempo als Konstanten).
+  Der Satz darunter steht direkt im HTML (`figcaption`) der drei Startseiten. Bei
+  `prefers-reduced-motion` dreht sich die Kugel nicht.
+- Abschnittsnummern `§ 01 …` sind reine Dekoration im HTML.
 
 ## Lokal ansehen und prüfen
 

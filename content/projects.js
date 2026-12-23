@@ -485,9 +485,9 @@ window.PORTFOLIO_PROJECTS = [
     "status": "live",
     "title": { "de": "Particle Network – Mathematik sichtbar", "en": "Particle Network – mathematics made visible", "ar": "Particle Network – الرياضيات مرئية" },
     "summary": {
-      "de": "Partikelnetz mit erklärter Mathematik: Linien mit α = 1 − d/dmax, Mauskraft, Reibung und Federkräfte zu Zielkurven – jede Formel wird live neben der Animation angezeigt. Eine schlanke Variante läuft als Hintergrund dieser Seite.",
-      "en": "Particle network with the maths explained: links with α = 1 − d/dmax, mouse force, friction and spring forces towards target curves – every formula is shown live next to the animation. A slim variant runs as the background of this site.",
-      "ar": "شبكة جسيمات مع شرح رياضياتها: خطوط بوضوح α = 1 − d/dmax، قوة الفأرة، الاحتكاك وقوى نابضية نحو منحنيات هدف، وكل معادلة تُعرض مباشرة بجانب الحركة. نسخة مبسطة تعمل كخلفية لهذا الموقع."
+      "de": "Partikelnetz mit erklärter Mathematik: Linien mit α = 1 − d/dmax, Mauskraft, Reibung und Federkräfte zu Zielkurven – jede Formel wird live neben der Animation angezeigt.",
+      "en": "Particle network with the maths explained: links with α = 1 − d/dmax, mouse force, friction and spring forces towards target curves – every formula is shown live next to the animation.",
+      "ar": "شبكة جسيمات مع شرح رياضياتها: خطوط بوضوح α = 1 − d/dmax، قوة الفأرة، الاحتكاك وقوى نابضية نحو منحنيات هدف، وكل معادلة تُعرض مباشرة بجانب الحركة."
     },
     "tags": ["JavaScript", "Canvas", "Quadtree"],
     "demo": "demos/particle-network/index.html",

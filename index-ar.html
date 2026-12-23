@@ -48,8 +48,8 @@
 
 <main id="main">
   <section class="hero" id="start">
-    <div class="hero__formula" aria-hidden="true">e<sup>iπ</sup> + 1 = 0</div>
-    <div class="container">
+    <div class="container hero__inner">
+      <div class="hero__text">
       <p class="hero__eyebrow"><span class="ltr">§ 00</span> · مرحباً، أنا</p>
       <h1>محمد مهند الطحان</h1>
       <p class="hero__role" data-site="hero.role">مطوّر <span class="ltr">Fullstack</span> · <span class="ltr">.NET</span> و <span class="ltr">Angular</span> · رياضيّ</p>
@@ -64,6 +64,11 @@
         <li class="pill">مطوّر <span class="ltr">Fullstack</span> منذ 2022</li>
         <li class="pill">مدرّس رياضيات سابق</li>
       </ul>
+      </div>
+      <figure class="hero__figure">
+        <div class="lightball" aria-hidden="true"><canvas></canvas></div>
+        <figcaption>900 نقطة ضوئية موزّعة بالتساوي على كرة.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -237,6 +242,7 @@
 </footer>
 
 <script src="js/background.js"></script>
+<script src="js/lightball.js"></script>
 <script src="js/ui.js"></script>
 <script src="content/site.js"></script>
 <script src="js/site.js"></script>

@@ -48,8 +48,8 @@
 
 <main id="main">
   <section class="hero" id="start">
-    <div class="hero__formula" aria-hidden="true">e<sup>iπ</sup> + 1 = 0</div>
-    <div class="container">
+    <div class="container hero__inner">
+      <div class="hero__text">
       <p class="hero__eyebrow">§ 00 · Hello, I am</p>
       <h1>Mhd Mohanad Altahhan</h1>
       <p class="hero__role" data-site="hero.role">Full-stack developer · .NET &amp; Angular · Mathematician</p>
@@ -64,6 +64,11 @@
         <li class="pill">Full-stack since 2022</li>
         <li class="pill">Former maths teacher</li>
       </ul>
+      </div>
+      <figure class="hero__figure">
+        <div class="lightball" aria-hidden="true"><canvas></canvas></div>
+        <figcaption>900 points of light, spread evenly over a sphere.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -237,6 +242,7 @@
 </footer>
 
 <script src="js/background.js"></script>
+<script src="js/lightball.js"></script>
 <script src="js/ui.js"></script>
 <script src="content/site.js"></script>
 <script src="js/site.js"></script>
