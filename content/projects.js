@@ -191,16 +191,16 @@ window.PORTFOLIO_PROJECTS = [
     "id": "advancedpos",
     "category": "fork",
     "year": "2026",
-    "status": "lokal",
-    "title": { "de": "AdvancedPOS (Fork) – Verkaufssystem für den Einzelhandel", "en": "AdvancedPOS (fork) – retail point of sale", "ar": "AdvancedPOS (نسخة مطوَّرة) – نظام نقاط بيع للتجزئة" },
+    "status": "live",
+    "title": { "de": "Dukkan – Verkaufssystem für den Einzelhandel", "en": "Dukkan – retail point of sale", "ar": "دكّان Dukkan – نظام نقاط بيع للتجزئة" },
     "summary": {
-      "de": "Vorlage eines mandantenfähigen Verkaufssystems, von mir modernisiert: Umstieg von .NET 7 auf .NET 10, Geldbeträge von double auf decimal, abgesichertes Job-Dashboard, Bereinigung der Vorlagenreste und über 200 eigene Unit-Tests für Rechnungs-, Retouren- und Bestandslogik.",
-      "en": "A template of a multi-tenant point-of-sale system that I modernised: move from .NET 7 to .NET 10, money amounts from double to decimal, a protected job dashboard, clean-up of template leftovers and more than 200 unit tests of my own for invoice, return and stock logic.",
-      "ar": "قالب لنظام نقاط بيع متعدد المستأجرين، حدّثتُه: الانتقال من .NET 7 إلى .NET 10، تحويل المبالغ المالية من double إلى decimal، حماية لوحة المهام، إزالة بقايا القالب، وأكثر من 200 اختبار وحدة كتبتُها لمنطق الفواتير والمرتجعات والمخزون."
+      "de": "Vorlage eines mandantenfähigen Verkaufssystems, von mir modernisiert: Umstieg von .NET 7 auf .NET 10, Geldbeträge von double auf decimal, abgesichertes Job-Dashboard, Bereinigung der Vorlagenreste und über 300 eigene Unit-Tests für Rechnungs-, Retouren- und Bestandslogik. Unter dem Namen Dukkan mit eigenem Design und eigenen Symbolen online, Oberfläche Englisch und Arabisch; Demo mit einem Klick als Filialleiter oder Kassierer, die Daten werden jede Nacht zurückgesetzt.",
+      "en": "A template of a multi-tenant point-of-sale system that I modernised: move from .NET 7 to .NET 10, money amounts from double to decimal, a protected job dashboard, clean-up of template leftovers and more than 300 unit tests of my own for invoice, return and stock logic. Online under the name Dukkan with its own design and icons, interface in English and Arabic; one-click demo as store manager or cashier, data reset every night.",
+      "ar": "قالب لنظام نقاط بيع متعدد المستأجرين، حدّثتُه: الانتقال من .NET 7 إلى .NET 10، تحويل المبالغ المالية من double إلى decimal، حماية لوحة المهام، إزالة بقايا القالب، وأكثر من 300 اختبار وحدة كتبتُها لمنطق الفواتير والمرتجعات والمخزون. متاح على الإنترنت باسم «دكّان» بتصميم وأيقونات خاصة وواجهة إنكليزية وعربية؛ تجربة بنقرة واحدة بصفة مدير المتجر أو أمين الصندوق، وتُعاد البيانات كل ليلة."
     },
-    "tags": ["Fork", "ASP.NET Core", ".NET 10", "EF Core", "SQL Server"],
-    "thumb": "thumbs/advancedpos.png",
-    "links": {},
+    "tags": ["ASP.NET Core", ".NET 10", "EF Core", "SQL Server"],
+    "thumb": "thumbs/dukkan.png",
+    "links": { "demo": "https://dukkan.m-groups.eu/" },
     "highlight": false
   },
   {
@@ -238,16 +238,16 @@ window.PORTFOLIO_PROJECTS = [
     "id": "smartonlineschool",
     "category": "fork",
     "year": "2026",
-    "status": "lokal",
+    "status": "live",
     "title": { "de": "Sabboura – modulare Schulverwaltung mit Online-Unterricht", "en": "Sabboura – modular school management with online lessons", "ar": "سبّورة Sabboura – إدارة مدرسية بوحدات مع تعليم عن بُعد" },
     "summary": {
-      "de": "Modulares Schulverwaltungssystem auf Vorlagenbasis (Razor Pages, Clean Architecture, rund 50 Projekte), von mir von .NET 7 auf .NET 10 gebracht: Startzeit von etwa 15 auf 1,5 Sekunden gesenkt, vollständiger Technik- und Logiktest mit 98 Befunden und anschließende Sicherheitspakete, unter anderem Eigentumsprüfung bei jedem Schreibzugriff. Portfolio-Fassung unter dem Namen Sabboura mit eigenem Design und Demo-Konten je Rolle.",
-      "en": "A template-based modular school management system (Razor Pages, Clean Architecture, about 50 projects) that I took from .NET 7 to .NET 10: start-up time cut from roughly 15 to 1.5 seconds, a full technical and logic test with 98 findings, followed by security packages including ownership checks on every write. Portfolio edition under the name Sabboura with its own design and demo accounts for each role.",
-      "ar": "نظام إدارة مدرسية جاهز مبني على وحدات (Razor Pages، Clean Architecture، نحو 50 مشروعاً)، نقلتُه من .NET 7 إلى .NET 10: زمن الإقلاع انخفض من نحو 15 ثانية إلى 1.5 ثانية، اختبار تقني ومنطقي كامل خرج بـ 98 ملاحظة، ثم حزم أمان منها التحقق من الملكية عند كل عملية كتابة. نسخة العرض باسم «سبّورة» بتصميم خاص وحسابات تجريبية لكل دور."
+      "de": "Modulares Schulverwaltungssystem auf Vorlagenbasis (Razor Pages, Clean Architecture, rund 50 Projekte), von mir von .NET 7 auf .NET 10 gebracht: Startzeit von etwa 15 auf 1,5 Sekunden gesenkt, vollständiger Technik- und Logiktest mit 98 Befunden und anschließende Sicherheitspakete, unter anderem Eigentumsprüfung bei jedem Schreibzugriff. Portfolio-Fassung unter dem Namen Sabboura als syrische Schule: amtliche Stundentafel, Anwesenheit, Noten und Zeugnis, Website Arabisch und Englisch mit eigenen Illustrationen. Online mit Demo-Anmeldung je Rolle ohne Kennwort (Direktor, Lehrkraft, Schüler, Eltern, Buchhaltung, Empfang, Bibliothek), die Daten werden täglich zurückgesetzt.",
+      "en": "A template-based modular school management system (Razor Pages, Clean Architecture, about 50 projects) that I took from .NET 7 to .NET 10: start-up time cut from roughly 15 to 1.5 seconds, a full technical and logic test with 98 findings, followed by security packages including ownership checks on every write. Portfolio edition under the name Sabboura as a Syrian school: official timetable, attendance, grades and report card, a website in Arabic and English with its own illustrations. Online with a password-free demo sign-in for each role (principal, teacher, student, parent, accountant, reception, library), data reset daily.",
+      "ar": "نظام إدارة مدرسية جاهز مبني على وحدات (Razor Pages، Clean Architecture، نحو 50 مشروعاً)، نقلتُه من .NET 7 إلى .NET 10: زمن الإقلاع انخفض من نحو 15 ثانية إلى 1.5 ثانية، اختبار تقني ومنطقي كامل خرج بـ 98 ملاحظة، ثم حزم أمان منها التحقق من الملكية عند كل عملية كتابة. نسخة العرض باسم «سبّورة» مدرسةً سورية: الخطة الدرسية الرسمية والدوام والعلامات والجلاء، وموقع عربي وإنكليزي برسوم خاصة. متاحة على الإنترنت بدخول تجريبي لكل دور دون كلمة مرور (المدير، المعلم، الطالب، ولي الأمر، المحاسب، الاستقبال، المكتبة)، وتُعاد البيانات يومياً."
     },
     "tags": ["Razor Pages", ".NET 10", "Clean Architecture", "Hangfire"],
     "thumb": "thumbs/sabboura.png",
-    "links": {},
+    "links": { "demo": "https://sabboura.m-groups.eu/" },
     "highlight": false
   },
   {
