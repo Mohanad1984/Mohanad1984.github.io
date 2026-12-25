@@ -957,6 +957,10 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
 }
 .feature-grid .card h3 { margin: 0 0 .4rem; font-size: 1.02rem; color: var(--accent); }
 .feature-grid .card p { margin: 0; line-height: 1.75; }
+/* Projektseiten: sechs Karten als 3 + 3, Bilder als Link zum Grossansehen */
+@media (min-width: 900px) { .feature-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.shots-2 > a, .product-hero > a { display: block; text-decoration: none; }
+.shots-2 > a:hover .shot, .product-hero > a:hover .shot { border-color: var(--accent); }
 .shots-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1rem; }
 .sheet-gallery {
   display: grid;

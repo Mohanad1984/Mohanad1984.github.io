@@ -39,6 +39,8 @@ window.PORTFOLIO_PROJECTS = [
       "ar": "تطبيق فوترة وإدارة مخزون لورش السيارات: بيع القطع والخدمات، المشتريات، العملاء، الفواتير ووحدة ضريبة القيمة المضافة. تطبيق سطح مكتب لويندوز مع ترحيلات تلقائية لقاعدة البيانات ونسخ احتياطي يومي ونظام اختبار منفصل – في الخدمة منذ 2018، ويُستخدم اليوم يومياً في ورشتين."
     },
     "tags": ["C#", "WinForms", ".NET Framework", "SQL Server", "MSI-Setup"],
+    "thumb": "thumbs/kfz-service.png",
+    "page": { "de": "kfz-service.html", "en": "kfz-service-en.html", "ar": "kfz-service-ar.html" },
     "links": {},
     "highlight": true
   },
@@ -88,6 +90,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     "tags": ["C#", ".NET 10", "WPF", "EF Core", "SQL Server"],
     "thumb": "thumbs/araberp.png",
+    "page": { "de": "araberp.html", "en": "araberp-en.html", "ar": "araberp-ar.html" },
     "links": {},
     "highlight": false
   },
@@ -104,6 +107,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     "tags": ["Blazor", ".NET 10", "SQL Server", "SaaS"],
     "thumb": "thumbs/smartpos.png",
+    "page": { "de": "smartpos.html", "en": "smartpos-en.html", "ar": "smartpos-ar.html" },
     "links": { "demo": "https://pos.m-groups.eu/login" },
     "highlight": false
   },
@@ -120,6 +124,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     "tags": ["Angular 21", "ASP.NET Core 10", "PostgreSQL", "KaTeX"],
     "thumb": "thumbs/noteh.png",
+    "page": { "de": "noteh.html", "en": "noteh-en.html", "ar": "noteh-ar.html" },
     "links": { "demo": "https://noteh.m-groups.eu/ar/editor/01a1b639-0cc8-7e6b-829e-1e3f1bf3d86a" },
     "highlight": false
   },
@@ -152,6 +157,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     "tags": ["ASP.NET Core MVC", ".NET 10", "Dapper", "SQL Server"],
     "thumb": "thumbs/schulverwaltung.png",
+    "page": { "de": "sms-portal.html", "en": "sms-portal-en.html", "ar": "sms-portal-ar.html" },
     "links": { "demo": "https://sms.m-groups.eu/" },
     "highlight": false
   },
@@ -168,6 +174,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     "tags": ["ASP.NET Core", "Angular", "SQL Server"],
     "thumb": "thumbs/quiz-plattform.png",
+    "page": { "de": "quiz-plattform.html", "en": "quiz-plattform-en.html", "ar": "quiz-plattform-ar.html" },
     "links": { "demo": "https://quiz.m-groups.eu/login" },
     "highlight": false
   },

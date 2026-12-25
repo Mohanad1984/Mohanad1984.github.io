@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMS-Portal – Schulverwaltung – Mhd Mohanad Altahhan</title>
+  <meta name="description" content="Die Papierregister einer syrischen Schule als Webanwendung: Anwesenheit, Noten, Zeugnisse, Personal und Schriftverkehr – mit Ausdrucken nach den amtlichen Vorlagen und einem Portal für Eltern und Schüler.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html" aria-label="Startseite">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">Mohanad Altahhan</span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Hauptnavigation">
+      <ul class="nav__links">
+        <li><a href="index.html#ueber-mich">Über mich</a></li>
+        <li><a href="index.html#werdegang">Werdegang</a></li>
+        <li><a href="index.html#kenntnisse">Kenntnisse</a></li>
+        <li><a href="projekte.html">Projekte</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang" aria-label="Sprache">
+          <a href="sms-portal.html" aria-current="page" lang="de">DE</a><span class="lang__sep">|</span>
+          <a href="sms-portal-en.html" lang="en" hreflang="en">EN</a><span class="lang__sep">|</span>
+          <a href="sms-portal-ar.html" lang="ar" hreflang="ar">AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Helles Design">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section page" id="sms-portal">
+    <div class="container">
+
+      <div class="product-hero">
+        <div>
+          <h1 class="section__title"><span class="section__num">SMS-Portal</span>Schulverwaltung</h1>
+          <p class="section__lead">Die Papierregister einer syrischen Schule als Webanwendung: Anwesenheit, Noten, Zeugnisse, Personal und Schriftverkehr – mit Ausdrucken nach den amtlichen Vorlagen und einem Portal für Eltern und Schüler.</p>
+          <ul class="product-points">
+            <li>Demo online: Benutzername Hussein, Kennwort Hussein (Direktor).</li>
+            <li>Klassen 1 bis 12, Oberfläche komplett auf Arabisch.</li>
+            <li>Eltern sehen nur ihre eigenen Kinder.</li>
+            <li>Stundenplan-Import aus Jadaul.</li>
+          </ul>
+          <div class="product-hero__actions">
+            <a class="btn btn--primary" href="https://sms.m-groups.eu/" target="_blank" rel="noopener">Online öffnen ↗</a>
+            <a class="btn" href="#pictures">Bilder ansehen</a>
+          </div>
+        </div>
+        <a href="img/sms-portal/heute.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/sms-portal/heute.jpg" alt="Tagesübersicht der Schulleitung: Welche Klassen sind schon erfasst?" width="1280" height="660"><figcaption>Tagesübersicht der Schulleitung: Welche Klassen sind schon erfasst?</figcaption></figure></a>
+      </div>
+
+      <div class="product-section">
+        <h2>Was es kann</h2>
+        <div class="feature-grid feature-grid--3">
+          <div class="card"><h3>Anwesenheit</h3><p>Tägliches Klassenbuch und Erfassung je Stunde; Warnung, wenn ein Kind zu lange fehlt.</p></div>
+          <div class="card"><h3>Noten und Zeugnisse</h3><p>Mündlich, Hausaufgaben, Tests und Prüfung nach festem Schlüssel; daraus entstehen Notenliste und Zeugnis.</p></div>
+          <div class="card"><h3>Amtliche Drucke</h3><p>Register und Formulare entsprechen den Vorlagen, mit denen die Schulen heute arbeiten.</p></div>
+          <div class="card"><h3>Startseite je Rolle</h3><p>Der Direktor sieht offene Klassen, die Lehrkraft ihre Stunden von heute.</p></div>
+          <div class="card"><h3>Rechte im Detail</h3><p>Für jede Funktion wird festgelegt, wer lesen und wer ändern darf.</p></div>
+          <div class="card"><h3>Regeln statt Programmierung</h3><p>Wochenende, Fehlzeitengrenze oder Sperren stellt die Schule selbst ein.</p></div>
+        </div>
+      </div>
+
+      <div class="product-section" id="pictures">
+        <h2>Aus dem Programm</h2>
+        <p>Zum Vergrößern auf ein Bild klicken.</p>
+        <div class="shots-2">
+          <a href="img/sms-portal/anwesenheit.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/sms-portal/anwesenheit.jpg" alt="Monatsblatt der Anwesenheit einer Klasse." width="1396" height="662" loading="lazy" decoding="async"><figcaption>Monatsblatt der Anwesenheit einer Klasse.</figcaption></figure></a>
+          <a href="img/sms-portal/noten.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/sms-portal/noten.jpg" alt="Notenbuch einer Lehrkraft für Mathematik." width="1280" height="900" loading="lazy" decoding="async"><figcaption>Notenbuch einer Lehrkraft für Mathematik.</figcaption></figure></a>
+          <a href="img/sms-portal/stundenplan.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/sms-portal/stundenplan.jpg" alt="Stundenplan einer Klasse mit Räumen." width="962" height="760" loading="lazy" decoding="async"><figcaption>Stundenplan einer Klasse mit Räumen.</figcaption></figure></a>
+          <a href="img/sms-portal/eltern.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/sms-portal/eltern.jpg" alt="Elternportal: Stunden, Anwesenheit und Noten des eigenen Kindes." width="1280" height="900" loading="lazy" decoding="async"><figcaption>Elternportal: Stunden, Anwesenheit und Noten des eigenen Kindes.</figcaption></figure></a>
+          <a href="img/sms-portal/zeugnis.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/sms-portal/zeugnis.jpg" alt="Zeugnis im amtlichen Aufbau." width="1400" height="980" loading="lazy" decoding="async"><figcaption>Zeugnis im amtlichen Aufbau.</figcaption></figure></a>
+        </div>
+      </div>
+
+      <div class="product-section">
+        <h2>Stand und Technik</h2>
+        <p>Webanwendung mit ASP.NET Core MVC auf .NET 10, Dapper und SQL Server. Kennwörter werden nur als Hash gespeichert, Rechte laufen über eine Matrix je Funktion. Zum Programm gehören arabische Handbücher für Leitung, Sekretariat und Lehrkräfte. Alle Personen auf den Bildern sind erfunden.</p>
+        <ul class="chips">
+          <li class="chip chip--small">ASP.NET Core MVC</li><li class="chip chip--small">.NET 10</li><li class="chip chip--small">Dapper</li><li class="chip chip--small">SQL Server</li>
+        </ul>
+      </div>
+
+      <div class="card product-cta">
+        <p>Sehen Sie sich die Vorführschule an – oder schreiben Sie mir, wenn Sie an einer Schule arbeiten und Fragen haben.</p>
+        <a class="btn btn--primary" href="https://sms.m-groups.eu/" target="_blank" rel="noopener">Online öffnen ↗</a>
+        <a class="btn" href="index.html#kontakt">Kontakt aufnehmen</a>
+        <a class="btn" href="projekte.html">Alle Projekte</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 Mhd Mohanad Altahhan<span class="footer__sep">·</span><a href="datenschutz.html">Datenschutzerklärung</a><span class="footer__sep">·</span>Keine Cookies, kein Tracking.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

@@ -110,6 +110,7 @@ window.PORTFOLIO_PROJECTS = [
 | `demo` | optional, gebündelte Demo: immer `demos/<slug>/index.html` → Button „Öffnen ↗“, ganze Karte klickbar |
 | `thumb` | optional, Vorschaubild: `thumbs/<slug>.png` (16:10; wird von `npm run thumbs` erzeugt) |
 | `links.demo` | optional, externe URL (Produkte wie Jadaul) → ebenfalls „Öffnen ↗“ |
+| `page` | optional, eigene Projektseite je Sprache: `{ "de": "x.html", "en": "x-en.html", "ar": "x-ar.html" }` → Button „Details“; „Öffnen ↗“ führt dann zusätzlich zu `links.demo`. Bilder dazu in `img/<name>/` – nur mit erfundenen Daten |
 | `links.repo` | optional, eine URL **oder** eine Liste von URLs → Button(s) „Code auf GitHub“ |
 | `highlight` | `true` = wird in der Galerie vor allen anderen gezeigt |
 | `explain` | optional, `{ "ar": "algorithms-ar.html#anker" }` → Knopf „الشرح“ auf der arabischen Galerie; die Erklärtexte stehen direkt in `algorithms-ar.html` |

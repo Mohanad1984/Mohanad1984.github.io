@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartPOS – فوترة وإدارة مخزون سحابية – محمد مهند الطحان</title>
+  <meta name="description" content="اكتب الفواتير، وتابع الدفعات، وأدر المشتريات والمخزون، وراقب ضريبة القيمة المضافة – من المتصفح ودون تثبيت. مصمّم للأعمال الصغيرة التي تبيع سلعاً وخدمات.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">الانتقال إلى المحتوى</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index-ar.html" aria-label="الصفحة الرئيسية">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">مهند الطحان</span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="فتح القائمة">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
+      <ul class="nav__links">
+        <li><a href="index-ar.html#about">من أنا</a></li>
+        <li><a href="index-ar.html#career">المسيرة</a></li>
+        <li><a href="index-ar.html#skills">المهارات</a></li>
+        <li><a href="projects-ar.html">المشاريع</a></li>
+        <li><a href="index-ar.html#contact">اتصل بي</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang" aria-label="اللغة">
+          <a href="smartpos.html" lang="de" hreflang="de">DE</a><span class="lang__sep">|</span>
+          <a href="smartpos-en.html" lang="en" hreflang="en">EN</a><span class="lang__sep">|</span>
+          <a href="smartpos-ar.html" aria-current="page" lang="ar">AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="المظهر الفاتح">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section page" id="smartpos">
+    <div class="container">
+
+      <div class="product-hero">
+        <div>
+          <h1 class="section__title"><span class="section__num">SmartPOS</span>فوترة وإدارة مخزون سحابية</h1>
+          <p class="section__lead">اكتب الفواتير، وتابع الدفعات، وأدر المشتريات والمخزون، وراقب ضريبة القيمة المضافة – من المتصفح ودون تثبيت. مصمّم للأعمال الصغيرة التي تبيع سلعاً وخدمات.</p>
+          <ul class="product-points">
+            <li>تجربة على الإنترنت: نقرة على زر التجربة دون تسجيل.</li>
+            <li>عدة منشآت في نظام واحد مع فصل تام بينها.</li>
+            <li>الواجهة بالألمانية والعربية.</li>
+            <li>فواتير <span class="ltr">PDF</span> وفق التنسيق الألماني <span class="ltr">DIN 5008</span>.</li>
+          </ul>
+          <div class="product-hero__actions">
+            <a class="btn btn--primary" href="https://pos.m-groups.eu/login" target="_blank" rel="noopener">افتح على الإنترنت ↗</a>
+            <a class="btn" href="#pictures">شاهد الصور</a>
+          </div>
+        </div>
+        <a href="img/smartpos/start-ar.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartpos/start-ar.jpg" alt="الصفحة الرئيسية مع الإيرادات وآخر المستندات والفواتير المفتوحة." width="1400" height="875"><figcaption>الصفحة الرئيسية مع الإيرادات وآخر المستندات والفواتير المفتوحة.</figcaption></figure></a>
+      </div>
+
+      <div class="product-section">
+        <h2>ماذا يقدّم</h2>
+        <div class="feature-grid feature-grid--3">
+          <div class="card"><h3>كتابة الفاتورة</h3><p>محرّر للمستلم ونص المقدمة والبنود والحسم ومهلة الدفع، مع معاينة قبل الإصدار.</p></div>
+          <div class="card"><h3>مستندات لا تتغيّر</h3><p>للفاتورة الصادرة رقم متسلسل دون فجوات وتبقى كما هي، وأي تغيير يتم بمستند إلغاء أو تصحيح.</p></div>
+          <div class="card"><h3>الذمم المفتوحة</h3><p>دفعات جزئية وحسم وتواريخ استحقاق، والصفحة الرئيسية تعرض المبالغ المتبقية.</p></div>
+          <div class="card"><h3>المشتريات والمصروفات والمخزون</h3><p>سجّل المستندات وضريبة المدخلات، وكل حركة مخزون قابلة للتتبّع.</p></div>
+          <div class="card"><h3>الضريبة وتقرير النتائج</h3><p>الضريبة المتوقعة لكل شهر وربع، مع بيان نتائج بترتيب <span class="ltr">DATEV</span> بصيغة <span class="ltr">PDF</span> للمحاسب.</p></div>
+          <div class="card"><h3>صلاحيات حسب الدور</h3><p>المالك يرى كل شيء، والموظف يرى ما يحتاجه للبيع فقط.</p></div>
+        </div>
+      </div>
+
+      <div class="product-section" id="pictures">
+        <h2>من داخل البرنامج</h2>
+        <p>اضغط على الصورة لتكبيرها.</p>
+        <div class="shots-2">
+          <a href="img/smartpos/belege-ar.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartpos/belege-ar.jpg" alt="كل المستندات مع حالة الدفع، والمسودات منفصلة." width="1400" height="875" loading="lazy" decoding="async"><figcaption>كل المستندات مع حالة الدفع، والمسودات منفصلة.</figcaption></figure></a>
+          <a href="img/smartpos/editor-ar.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartpos/editor-ar.jpg" alt="محرّر الفاتورة مع المستلم والتواريخ ونص المقدمة." width="1400" height="875" loading="lazy" decoding="async"><figcaption>محرّر الفاتورة مع المستلم والتواريخ ونص المقدمة.</figcaption></figure></a>
+          <a href="img/smartpos/rechnung.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartpos/rechnung.jpg" alt="فاتورة جاهزة بصيغة PDF، وعليها في التجربة علامة «نموذج»." width="992" height="1404" loading="lazy" decoding="async"><figcaption>فاتورة جاهزة بصيغة <span class="ltr">PDF</span>، وعليها في التجربة علامة «نموذج».</figcaption></figure></a>
+          <a href="img/smartpos/bwa-ar.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/smartpos/bwa-ar.jpg" alt="التقرير المالي بقيم الشهر والسنة." width="1400" height="875" loading="lazy" decoding="async"><figcaption>التقرير المالي بقيم الشهر والسنة.</figcaption></figure></a>
+        </div>
+      </div>
+
+      <div class="product-section">
+        <h2>الحالة والتقنيات</h2>
+        <p>تطبيق ويب بـ <span class="ltr">Blazor</span> على <span class="ltr">.NET 10</span> مع <span class="ltr">EF Core</span> و <span class="ltr">SQL Server</span>، وتُنشأ ملفات <span class="ltr">PDF</span> على الخادم بـ <span class="ltr">QuestPDF</span>. قواعد الضريبة مبنية على الخبرة من <span class="ltr">Kfz-Service</span> ومغطاة باختبارات آلية. كل الشركات والمبالغ في التجربة مخترعة وتُعاد إلى حالتها كل ليلة.</p>
+        <ul class="chips">
+          <li class="chip chip--small">Blazor</li><li class="chip chip--small">.NET 10</li><li class="chip chip--small">EF Core</li><li class="chip chip--small">SQL Server</li><li class="chip chip--small">QuestPDF</li><li class="chip chip--small">SaaS</li>
+        </ul>
+      </div>
+
+      <div class="card product-cta">
+        <p>جرّب النسخة التجريبية، أو راسلني إن كانت لديك أسئلة عن استخدامه في عملك.</p>
+        <a class="btn btn--primary" href="https://pos.m-groups.eu/login" target="_blank" rel="noopener">افتح على الإنترنت ↗</a>
+        <a class="btn" href="index-ar.html#contact">تواصل معي</a>
+        <a class="btn" href="projects-ar.html">كل المشاريع</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 محمد مهند الطحان<span class="footer__sep">·</span><a href="datenschutz.html">سياسة الخصوصية (بالألمانية)</a><span class="footer__sep">·</span>لا ملفات تعريف ارتباط، لا تتبّع.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

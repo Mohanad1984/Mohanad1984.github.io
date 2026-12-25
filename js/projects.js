@@ -18,13 +18,13 @@
   var UI = {
     de: { all: 'Alle', produkt: 'Produkte', werkzeug: 'Werkzeuge', fork: 'Weiterentwickelt', 'mathe-demo': 'Mathe-Demos', lernprojekt: 'Lernprojekte',
           status: { live: 'Live', lokal: 'Lokal', privat: 'Nicht öffentlich', 'in-arbeit': 'In Arbeit', 'im-einsatz': 'Im Einsatz' },
-          open: 'Öffnen ↗', repo: 'Code auf GitHub', preview: 'Vorschau: ', empty: 'Keine Projekte in dieser Kategorie.', error: 'Die Projektliste konnte nicht geladen werden (content/projects.js fehlt oder ist fehlerhaft).' },
+          open: 'Öffnen ↗', details: 'Details', repo: 'Code auf GitHub', preview: 'Vorschau: ', empty: 'Keine Projekte in dieser Kategorie.', error: 'Die Projektliste konnte nicht geladen werden (content/projects.js fehlt oder ist fehlerhaft).' },
     en: { all: 'All', produkt: 'Products', werkzeug: 'Tools', fork: 'Reworked', explain: 'How it works', 'mathe-demo': 'Maths demos', lernprojekt: 'Learning projects',
           status: { live: 'Live', lokal: 'Local', privat: 'Private', 'in-arbeit': 'In progress', 'im-einsatz': 'In production' },
-          open: 'Open ↗', repo: 'Code on GitHub', preview: 'Preview: ', empty: 'No projects in this category.', error: 'The project list could not be loaded (content/projects.js missing or invalid).' },
+          open: 'Open ↗', details: 'Details', repo: 'Code on GitHub', preview: 'Preview: ', empty: 'No projects in this category.', error: 'The project list could not be loaded (content/projects.js missing or invalid).' },
     ar: { all: 'الكل', produkt: 'منتجات', werkzeug: 'أدوات', fork: 'أعدتُ تطويرها', explain: 'الشرح', 'mathe-demo': 'عروض رياضية', lernprojekt: 'مشاريع تعلّم',
           status: { live: 'مباشر', lokal: 'محلي', privat: 'غير عام', 'in-arbeit': 'قيد العمل', 'im-einsatz': 'قيد الاستخدام' },
-          open: 'افتح ↗', repo: 'الكود على GitHub', preview: 'معاينة: ', empty: 'لا توجد مشاريع في هذه الفئة.', error: 'تعذّر تحميل قائمة المشاريع (content/projects.js مفقود أو غير صالح).' }
+          open: 'افتح ↗', details: 'التفاصيل', repo: 'الكود على GitHub', preview: 'معاينة: ', empty: 'لا توجد مشاريع في هذه الفئة.', error: 'تعذّر تحميل قائمة المشاريع (content/projects.js مفقود أو غير صالح).' }
   };
   var t = UI[lang] || UI.de;
   var CATEGORIES = ['produkt', 'werkzeug', 'fork', 'mathe-demo', 'lernprojekt'];
@@ -115,7 +115,9 @@
       body.appendChild(ul);
     }
     var links = el('div', 'project__links');
-    if (href) links.appendChild(link(href, t.open, true));
+    if (href) links.appendChild(link(href, page ? t.details : t.open, true));
+    var online = page && externalHref(L.demo || '');
+    if (online) links.appendChild(link(online, t.open, false));
     var repos = Array.isArray(L.repo) ? L.repo : (L.repo ? [L.repo] : []);
     repos.forEach(function (r, i) {
       var u = externalHref(r);

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz-Plattform – Üben, prüfen und auswerten – Mhd Mohanad Altahhan</title>
+  <meta name="description" content="Lehrkräfte stellen Fragen und Tests zusammen, Schüler üben mit echten Prüfungen ihrer Klasse, und das Ergebnis steht bei Auswahlfragen sofort nach der Abgabe fest.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(localStorage.getItem('portfolio.theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="index.html" aria-label="Startseite">
+      <span class="brand__mark" aria-hidden="true">MA</span>
+      <span class="brand__name">Mohanad Altahhan</span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Hauptnavigation">
+      <ul class="nav__links">
+        <li><a href="index.html#ueber-mich">Über mich</a></li>
+        <li><a href="index.html#werdegang">Werdegang</a></li>
+        <li><a href="index.html#kenntnisse">Kenntnisse</a></li>
+        <li><a href="projekte.html">Projekte</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+      </ul>
+      <div class="nav__tools">
+        <div class="lang" aria-label="Sprache">
+          <a href="quiz-plattform.html" aria-current="page" lang="de">DE</a><span class="lang__sep">|</span>
+          <a href="quiz-plattform-en.html" lang="en" hreflang="en">EN</a><span class="lang__sep">|</span>
+          <a href="quiz-plattform-ar.html" lang="ar" hreflang="ar">AR</a>
+        </div>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Helles Design">☀</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section page" id="quiz-plattform">
+    <div class="container">
+
+      <div class="product-hero">
+        <div>
+          <h1 class="section__title"><span class="section__num">Quiz-Plattform</span>Üben, prüfen und auswerten</h1>
+          <p class="section__lead">Lehrkräfte stellen Fragen und Tests zusammen, Schüler üben mit echten Prüfungen ihrer Klasse, und das Ergebnis steht bei Auswahlfragen sofort nach der Abgabe fest.</p>
+          <ul class="product-points">
+            <li>Prüfungssimulation mit Prüfungen der eigenen Klasse.</li>
+            <li>Auswahlfragen werden automatisch bewertet.</li>
+            <li>Freitext und Fotos der Rechnung korrigiert die Lehrkraft.</li>
+            <li>Komplett auf Deutsch, Englisch und Arabisch.</li>
+          </ul>
+          <div class="product-hero__actions">
+            <a class="btn btn--primary" href="https://quiz.m-groups.eu/login" target="_blank" rel="noopener">Online öffnen ↗</a>
+            <a class="btn" href="#pictures">Bilder ansehen</a>
+          </div>
+        </div>
+        <a href="img/quiz-plattform/frage-de.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/quiz-plattform/frage-de.jpg" alt="Eine Frage im Test: Antwort gewählt und schon gespeichert." width="1400" height="875"><figcaption>Eine Frage im Test: Antwort gewählt und schon gespeichert.</figcaption></figure></a>
+      </div>
+
+      <div class="product-section">
+        <h2>Was es kann</h2>
+        <div class="feature-grid feature-grid--3">
+          <div class="card"><h3>Eine Frage pro Seite</h3><p>Fortschritt, Zeit und automatisches Speichern; bei Ablauf der Zeit wird von selbst abgegeben.</p></div>
+          <div class="card"><h3>Fragen mit Formeln</h3><p>Formeln eintippen und sofort in der Vorschau sehen. Ohne Lösung lässt sich eine Frage nicht veröffentlichen.</p></div>
+          <div class="card"><h3>Tests für die ganze Klasse</h3><p>Ein Test gilt für eine Klasse oder für einzelne Schüler, auf Wunsch mit Zeitlimit.</p></div>
+          <div class="card"><h3>Klassenbericht</h3><p>Wer hat abgegeben, wie ist der Schnitt, und welche Frage war zu schwer?</p></div>
+          <div class="card"><h3>Lernbericht und passende Übungen</h3><p>Das Programm merkt sich Schwachpunkte und stellt daraus einen passenden Test zusammen.</p></div>
+          <div class="card"><h3>Prüfungen übernehmen</h3><p>Vorhandene Prüfungen werden eingelesen und erst nach Durchsicht freigegeben.</p></div>
+        </div>
+      </div>
+
+      <div class="product-section" id="pictures">
+        <h2>Aus dem Programm</h2>
+        <p>Zum Vergrößern auf ein Bild klicken.</p>
+        <div class="shots-2">
+          <a href="img/quiz-plattform/ergebnis-de.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/quiz-plattform/ergebnis-de.jpg" alt="Ergebnis direkt nach der Abgabe." width="1400" height="875" loading="lazy" decoding="async"><figcaption>Ergebnis direkt nach der Abgabe.</figcaption></figure></a>
+          <a href="img/quiz-plattform/bericht-de.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/quiz-plattform/bericht-de.jpg" alt="Klassenbericht für die Lehrkraft mit Schnitt je Frage." width="1400" height="875" loading="lazy" decoding="async"><figcaption>Klassenbericht für die Lehrkraft mit Schnitt je Frage.</figcaption></figure></a>
+          <a href="img/quiz-plattform/editor-de.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/quiz-plattform/editor-de.jpg" alt="Frageneditor mit Formelvorschau." width="1400" height="875" loading="lazy" decoding="async"><figcaption>Frageneditor mit Formelvorschau.</figcaption></figure></a>
+          <a href="img/quiz-plattform/schueler-de.jpg" target="_blank" rel="noopener"><figure class="shot"><img src="img/quiz-plattform/schueler-de.jpg" alt="Startseite eines Schülers mit Tests und Prüfungssimulation." width="1400" height="875" loading="lazy" decoding="async"><figcaption>Startseite eines Schülers mit Tests und Prüfungssimulation.</figcaption></figure></a>
+        </div>
+      </div>
+
+      <div class="product-section">
+        <h2>Stand und Technik</h2>
+        <p>Die Oberfläche ist in Angular 20 gebaut, der Server mit ASP.NET Core und SQL Server als modularer Monolith: Fragen, Tests, Korrektur und Auswertung sind klar getrennte Module. Die Bilder zeigen eigene Beispielfragen und erfundene Namen.</p>
+        <ul class="chips">
+          <li class="chip chip--small">Angular 20</li><li class="chip chip--small">ASP.NET Core</li><li class="chip chip--small">SQL Server</li><li class="chip chip--small">EF Core</li><li class="chip chip--small">KaTeX</li>
+        </ul>
+      </div>
+
+      <div class="card product-cta">
+        <p>Die Plattform ist online; für den Zugang ist eine Anmeldung nötig. Fragen dazu beantworte ich gern.</p>
+        <a class="btn btn--primary" href="https://quiz.m-groups.eu/login" target="_blank" rel="noopener">Online öffnen ↗</a>
+        <a class="btn" href="index.html#kontakt">Kontakt aufnehmen</a>
+        <a class="btn" href="projekte.html">Alle Projekte</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025–2026 Mhd Mohanad Altahhan<span class="footer__sep">·</span><a href="datenschutz.html">Datenschutzerklärung</a><span class="footer__sep">·</span>Keine Cookies, kein Tracking.</p>
+  </div>
+</footer>
+
+<script src="js/background.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
