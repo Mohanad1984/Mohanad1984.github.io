@@ -72,8 +72,8 @@ window.PORTFOLIO_SITE = {
 };
 ```
 
-- `when` ist freier Text (`20xx`, `2019–2021`, `seit 2024`). Die Einträge mit `"_todo"`
-  enthalten noch Platzhalter `20xx` – bitte durch echte Jahre ersetzen und `_todo` löschen.
+- `when` ist freier Text (`2006–2014`, `9 Monate`, `seit 2024`). Bleibt es leer (`""`), zeigt die
+  Seite den Eintrag ohne Zeitangabe.
 - `contact[].href` muss mit `https://`, `http://` oder `mailto:` beginnen, sonst wird der
   Eintrag ignoriert.
 - Es wird nur Text eingesetzt, kein HTML. Auf der arabischen Seite werden lateinische

@@ -22,7 +22,7 @@ window.PORTFOLIO_PROJECTS = [
       "en": "Classes, teachers and the curriculum go in, a conflict-free timetable comes out – built on graph colouring and heuristics, with quality scoring, completion of existing plans and PDF export. Multilingual web app in production.",
       "ar": "من الصفوف والمعلمين والخطة الدراسية يُنتج جدولاً خالياً من التعارضات باستخدام تلوين المخططات والخوارزميات التقريبية، مع تقييم للجودة واستكمال الجداول القائمة وتصدير PDF. تطبيق ويب متعدد اللغات يعمل فعلياً."
     },
-    "tags": ["ASP.NET Core", "SQL Server", "Kendo UI", "Graphfärbung / Heuristik"],
+    "tags": ["ASP.NET Core", "SQL Server", "Graphfärbung / Heuristik"],
     "thumb": "thumbs/jadaul.png",
     "links": { "demo": "https://jadaul.com" },
     "highlight": true
@@ -30,13 +30,13 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "kfz-service",
     "category": "produkt",
-    "year": "2022–2026",
+    "year": "2017–2026",
     "status": "im-einsatz",
     "title": { "de": "Kfz-Service – Faktura und Warenwirtschaft für Werkstätten", "en": "Kfz-Service – invoicing and inventory for repair shops", "ar": "Kfz-Service – فوترة وإدارة مخزون لورش السيارات" },
     "summary": {
-      "de": "Faktura- und Warenwirtschaftsanwendung für Kfz-Werkstätten: Verkauf von Teilen und Dienstleistungen, Einkauf, Kunden, Rechnungen und ein Umsatzsteuer-Modul. Windows-Desktop-App mit automatischen Datenbank-Migrationen, Tages-Backup und getrenntem Testsystem – bei zwei Werkstätten im täglichen Einsatz.",
-      "en": "Invoicing and inventory application for car repair shops: sales of parts and services, purchasing, customers, invoices and a VAT module. Windows desktop app with automatic database migrations, daily backups and a separate test system – in daily use at two workshops.",
-      "ar": "تطبيق فوترة وإدارة مخزون لورش السيارات: بيع القطع والخدمات، المشتريات، العملاء، الفواتير ووحدة ضريبة القيمة المضافة. تطبيق سطح مكتب لويندوز مع ترحيلات تلقائية لقاعدة البيانات ونسخ احتياطي يومي ونظام اختبار منفصل – مستخدم يومياً في ورشتين."
+      "de": "Faktura- und Warenwirtschaftsanwendung für Kfz-Werkstätten: Verkauf von Teilen und Dienstleistungen, Einkauf, Kunden, Rechnungen und ein Umsatzsteuer-Modul. Windows-Desktop-App mit automatischen Datenbank-Migrationen, Tages-Backup und getrenntem Testsystem – seit 2018 im Einsatz, heute täglich bei zwei Werkstätten.",
+      "en": "Invoicing and inventory application for car repair shops: sales of parts and services, purchasing, customers, invoices and a VAT module. Windows desktop app with automatic database migrations, daily backups and a separate test system – in use since 2018, today daily at two workshops.",
+      "ar": "تطبيق فوترة وإدارة مخزون لورش السيارات: بيع القطع والخدمات، المشتريات، العملاء، الفواتير ووحدة ضريبة القيمة المضافة. تطبيق سطح مكتب لويندوز مع ترحيلات تلقائية لقاعدة البيانات ونسخ احتياطي يومي ونظام اختبار منفصل – في الخدمة منذ 2018، ويُستخدم اليوم يومياً في ورشتين."
     },
     "tags": ["C#", "WinForms", ".NET Framework", "SQL Server", "MSI-Setup"],
     "links": {},

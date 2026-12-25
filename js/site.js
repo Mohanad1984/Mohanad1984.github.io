@@ -57,7 +57,7 @@
       node.textContent = '';
       d.timeline.forEach(function (t) {
         var li = el('li', 'timeline__item');
-        li.appendChild(el('span', 'timeline__when', t.when || ''));
+        if (t.when) li.appendChild(el('span', 'timeline__when', t.when));
         li.appendChild(el('h3', null, t.title || ''));
         if (t.text) li.appendChild(el('p', null, t.text));
         node.appendChild(li);

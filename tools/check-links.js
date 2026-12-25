@@ -50,7 +50,7 @@ if (site) {
     if (!d.hero || !d.hero.role || !d.hero.claim) fail(sj, lang + '.hero.role/claim fehlt');
     if (!d.about || !Array.isArray(d.about.paragraphs) || !Array.isArray(d.about.facts)) fail(sj, lang + '.about.paragraphs/facts fehlt');
     if (!Array.isArray(d.timeline) || !d.timeline.length) fail(sj, lang + '.timeline fehlt');
-    else d.timeline.forEach((t, i) => { if (!t.when || !t.title) fail(sj, lang + '.timeline[' + i + '] braucht when + title'); });
+    else d.timeline.forEach((t, i) => { if (typeof t.when !== 'string' || !t.title) fail(sj, lang + '.timeline[' + i + '] braucht when (darf leer sein) + title'); });
     if (!Array.isArray(d.contact) || !d.contact.length) fail(sj, lang + '.contact fehlt');
     else d.contact.forEach((c, i) => { if (!/^(https?:\/\/|mailto:)/.test(c.href || '')) fail(sj, lang + '.contact[' + i + '] href muss http(s) oder mailto sein'); });
   }
