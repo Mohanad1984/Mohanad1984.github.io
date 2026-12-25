@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How the algorithms work – Mhd Mohanad Altahhan</title>
-  <meta name="description" content="Plain-English explanations of the maths algorithms in the project gallery: Game of Life, cellular automata, Mandelbrot and Julia sets, reaction-diffusion, the chaos game, Voronoi and Delaunay, boids, the double pendulum, fluid simulation, marching squares, the particle network and Wave Function Collapse.">
+  <meta name="description" content="Plain-English explanations of the algorithms in the project gallery: Game of Life, shortest path, sorting, eight queens, Tower of Hanoi, trapped rainwater, drawing with circles, fractals, Voronoi, flocks and fluids.">
   <meta name="theme-color" content="#0b1020">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -50,20 +50,21 @@
   <section class="section page" id="explain">
     <div class="container">
       <h1 class="section__title"><span class="section__num">§ 04</span>How the algorithms work</h1>
-      <p class="section__lead">Behind every maths demo in the gallery there is one simple idea, repeated thousands of times. Here is a short explanation of each: what the idea is, how the algorithm proceeds step by step, and which rule governs it. School mathematics is all you need to follow along.</p>
+      <p class="section__lead">Behind every algorithm in the gallery there is one simple idea, repeated thousands of times. Here is a short explanation of each: what the idea is, how the algorithm proceeds step by step, and which rule governs it. School mathematics is all you need to follow along.</p>
 
       <nav class="explain-toc" aria-label="On this page">
         <a class="chip" href="#life">Game of Life</a>
-        <a class="chip" href="#automata">Cellular automata</a>
+        <a class="chip" href="#path">The shortest path through a maze</a>
+        <a class="chip" href="#sort">Sorting algorithm race</a>
+        <a class="chip" href="#rain">How much rainwater is trapped?</a>
+        <a class="chip" href="#queens">The eight queens puzzle</a>
+        <a class="chip" href="#hanoi">The Tower of Hanoi</a>
+        <a class="chip" href="#fourier">Drawing with circles</a>
         <a class="chip" href="#fractal">Mandelbrot &amp; Julia</a>
-        <a class="chip" href="#gray-scott">Reaction-diffusion</a>
         <a class="chip" href="#chaos">Chaos game &amp; L-systems</a>
         <a class="chip" href="#voronoi">Voronoi &amp; Delaunay</a>
         <a class="chip" href="#boids">Boids</a>
-        <a class="chip" href="#pendulum">Double pendulum &amp; N-body</a>
         <a class="chip" href="#fluid">Fluid simulation</a>
-        <a class="chip" href="#metaballs">Metaballs</a>
-        <a class="chip" href="#particles">Particle network</a>
         <a class="chip" href="#wfc">Wave Function Collapse</a>
       </nav>
 
@@ -88,23 +89,106 @@
         </div>
       </article>
 
-      <article class="card explain" id="automata">
-        <img class="explain__thumb" src="thumbs/cellular-automata.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+      <article class="card explain" id="path">
+        <img class="explain__thumb" src="thumbs/pathfinding.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
         <div class="explain__body">
-          <h2>Cellular automata: Wolfram rules, Langton's ant, Wireworld</h2>
+          <h2>The shortest path through a maze</h2>
           <h3>The idea</h3>
-          <p>Three small worlds that follow the same principle: each cell looks only at its neighbours and then decides its next state. The surprise is that rules this simple produce chaos, order, and even working electric circuits.</p>
+          <p>We look for the shortest route between two points, just like a satnav. The methods differ only in which square they look at first.</p>
           <h3>How it works</h3>
           <ol>
-            <li><strong>Wolfram rules:</strong> a single row of cells. Each cell looks at itself and its two neighbours – 8 possible situations. Writing down the outcome of each (0 or 1) gives an 8-digit binary number: the rule number, from 0 to 255.</li>
-            <li><strong>Langton's ant:</strong> on a white square the ant turns right, on a black one left; then it flips the colour of the square and moves one step. After about ten thousand seemingly random steps it suddenly starts building a regular “highway”.</li>
-            <li><strong>Wireworld:</strong> four states – empty, wire, electron head, electron tail. A head becomes a tail, a tail becomes wire, and wire becomes a head if exactly one or two neighbours are heads. That is enough to build diodes and logic gates.</li>
+            <li>Breadth-first search (BFS) checks every square one step away, then two steps, and so on, like a wave.</li>
+            <li>Depth-first search (DFS) follows one corridor to its end and then turns back.</li>
+            <li>A* estimates the remaining distance and takes the most promising square first.</li>
           </ol>
-          <h3>The maths behind it</h3>
-          <div class="formula" dir="ltr">30 = 00011110₂ &nbsp;&nbsp;→&nbsp;&nbsp; 111→0, 110→0, 101→0, 100→1, 011→1, 010→1, 001→1, 000→0</div>
-          <p>Rule 30 produces a pattern that looks completely random; rule 110 has been proven capable of any computation a computer can perform.</p>
-          <p class="explain__try"><strong>Try it:</strong> switch between rules 30, 90 and 110 and compare the pictures, then start the ant and wait for the highway.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/cellular-automata/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+          <p class="explain__try"><strong>Try it:</strong> run BFS and then DFS on the same maze and compare the two path lengths.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/pathfinding/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="sort">
+        <img class="explain__thumb" src="thumbs/sorting.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Sorting algorithm race</h2>
+          <h3>The idea</h3>
+          <p>Sorting numbers is the simplest job in programming, yet the gap between a good method and a poor one is huge.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li>Bubble sort swaps neighbours that are in the wrong order.</li>
+            <li>Insertion sort slides each number into its place among those before it.</li>
+            <li>Merge sort halves the list and joins the halves in order.</li>
+            <li>Quick sort splits the numbers around a border value: smaller to the left, larger to the right.</li>
+          </ol>
+          <p class="explain__try"><strong>Try it:</strong> choose “Nearly sorted” and watch the winner change.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/sorting/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="rain">
+        <img class="explain__thumb" src="thumbs/rain-water.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>How much rainwater is trapped?</h2>
+          <h3>The idea</h3>
+          <p>Rain collects between walls of different heights. Above each wall the water rises to the lower of the two highest walls on its left and right.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li>Two pointers start at both ends.</li>
+            <li>The pointer at the lower wall moves.</li>
+            <li>Each pointer remembers the highest wall it has seen; the difference to the current wall is the water.</li>
+          </ol>
+          <p class="explain__try"><strong>Try it:</strong> drag a wall upwards and see how the water changes.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/rain-water/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="queens">
+        <img class="explain__thumb" src="thumbs/n-queens.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>The eight queens puzzle</h2>
+          <h3>The idea</h3>
+          <p>How can eight queens stand on a chessboard without threatening each other? There are countless arrangements, so we turn back at the first mistake.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li>Place one queen in each row, from top to bottom.</li>
+            <li>If a square is under attack, try the next one.</li>
+            <li>If no square is left, go back to the previous row and move its queen.</li>
+          </ol>
+          <p class="explain__try"><strong>Try it:</strong> start with a 4 × 4 board to see the backtracking clearly.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/n-queens/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="hanoi">
+        <img class="explain__thumb" src="thumbs/hanoi.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>The Tower of Hanoi</h2>
+          <h3>The idea</h3>
+          <p>Move a tower one disc at a time, never placing a larger disc on a smaller one. It looks difficult, yet the solution takes three lines.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li>Move the smaller tower to the middle peg.</li>
+            <li>Move the largest disc to the target.</li>
+            <li>Move the smaller tower on top of it, in exactly the same way.</li>
+          </ol>
+          <p class="explain__try"><strong>Try it:</strong> solve three discs in only 7 moves.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/hanoi/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="fourier">
+        <img class="explain__thumb" src="thumbs/fourier.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>Drawing with circles</h2>
+          <h3>The idea</h3>
+          <p>Any closed line can be drawn by circles rotating on top of each other, each with a fixed size and speed. The idea goes back to Joseph Fourier.</p>
+          <h3>How it works</h3>
+          <ol>
+            <li>Take many points from the drawn shape.</li>
+            <li>For every rotation speed, calculate how large its circle must be.</li>
+            <li>Hang the circles onto one another, with the pen on the last.</li>
+          </ol>
+          <p class="explain__try"><strong>Try it:</strong> draw a letter of your name, then change the number of circles.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/fourier/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
         </div>
       </article>
 
@@ -126,27 +210,6 @@
           <p>The first line is the iteration and the condition for staying. The second is a “fractional” step count, used to get smooth colour gradients without bands.</p>
           <p class="explain__try"><strong>Try it:</strong> zoom into the edge of the set several times; you will find small copies of the whole shape inside itself.</p>
           <p><a class="btn btn--small btn--primary" href="demos/fractal-explorer/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
-        </div>
-      </article>
-
-      <article class="card explain" id="gray-scott">
-        <img class="explain__thumb" src="thumbs/reaction-diffusion.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
-        <div class="explain__body">
-          <h2>Reaction-diffusion: the Gray-Scott model</h2>
-          <h3>The idea</h3>
-          <p>Two chemicals U and V on a surface. V “eats” U in order to multiply, and both spread like ink in water, but at different speeds. From this competition spots and stripes emerge that resemble the coat of a leopard or a zebra – Alan Turing's idea for explaining animal patterns.</p>
-          <h3>How it works</h3>
-          <ol>
-            <li>Every grid cell stores the concentration of U and of V.</li>
-            <li><strong>Diffusion:</strong> each cell moves towards the average of its neighbours.</li>
-            <li><strong>Reaction:</strong> one particle of U and two of V become three of V.</li>
-            <li><strong>Feed and kill:</strong> U is added at rate f, V is removed at rate f + k. Then repeat.</li>
-          </ol>
-          <h3>The maths behind it</h3>
-          <div class="formula" dir="ltr">∂u/∂t = D<sub>u</sub>∇²u − u·v² + f·(1 − u)<br>∂v/∂t = D<sub>v</sub>∇²v + u·v² − (f + k)·v</div>
-          <p>The symbol ∇² (the Laplacian) simply means: the average of the neighbours minus the cell's own value. A small change in f and k moves the pattern from spots to stripes to mazes.</p>
-          <p class="explain__try"><strong>Try it:</strong> pick a preset, then paint with the mouse to add V and watch the pattern grow from where you drew.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/reaction-diffusion/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
         </div>
       </article>
 
@@ -213,27 +276,6 @@
         </div>
       </article>
 
-      <article class="card explain" id="pendulum">
-        <img class="explain__thumb" src="thumbs/pendulum-nbody.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
-        <div class="explain__body">
-          <h2>Double pendulum and N-body</h2>
-          <h3>The idea</h3>
-          <p>A pendulum hanging from the end of another pendulum. Its motion follows Newton's laws exactly, and yet a tiny difference in the starting angle gives a completely different motion a few seconds later. That is “chaos”. The second example is planets and stars that all attract one another.</p>
-          <h3>How it works</h3>
-          <ol>
-            <li>The laws of physics give us the acceleration at every instant, not the position directly.</li>
-            <li>The computer advances in small time steps dt: from the acceleration it computes the new velocity, from the velocity the new position.</li>
-            <li>Euler's method is the simplest but accumulates error, so the energy grows artificially; RK4 samples the slope four times per step and takes a weighted average, which is far more accurate.</li>
-            <li>For many bodies we compute the gravity of every body on every other. The Barnes–Hut algorithm treats a distant group as a single mass at its centre of mass to shorten the work.</li>
-          </ol>
-          <h3>The maths behind it</h3>
-          <div class="formula" dir="ltr">y<sub>n+1</sub> = y<sub>n</sub> + (dt/6)·(k₁ + 2k₂ + 2k₃ + k₄) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; F = G·m₁·m₂ / r²</div>
-          <p>Computing gravity directly costs n² operations; with Barnes–Hut it drops to about n·log n. The energy curve in the demo reveals the quality of the integrator: the flatter it stays, the better the method.</p>
-          <p class="explain__try"><strong>Try it:</strong> start the ensemble of nearly identical pendulums and watch them begin together and then drift apart; switch between Euler and RK4 and look at the energy curve.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/pendulum-nbody/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
-        </div>
-      </article>
-
       <article class="card explain" id="fluid">
         <img class="explain__thumb" src="thumbs/fluid-sim.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
         <div class="explain__body">
@@ -252,48 +294,6 @@
           <p>The first condition says the divergence is zero (no compression). To achieve it we solve the Poisson equation for the pressure p by iteration and then subtract the pressure gradient from the velocity.</p>
           <p class="explain__try"><strong>Try it:</strong> drag the mouse quickly to make vortices, and watch in the readout how the divergence drops after the projection step.</p>
           <p><a class="btn btn--small btn--primary" href="demos/fluid-sim/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
-        </div>
-      </article>
-
-      <article class="card explain" id="metaballs">
-        <img class="explain__thumb" src="thumbs/metaballs.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
-        <div class="explain__body">
-          <h2>Metaballs and marching squares</h2>
-          <h3>The idea</h3>
-          <p>Balls that merge when they come close, like drops of mercury. Each ball spreads a “field” around itself that is strong nearby and weak far away, and we draw the line along which the field equals a chosen value – exactly like contour lines on a map. The question is how to draw that line quickly.</p>
-          <h3>How it works</h3>
-          <ol>
-            <li>Compute the field at the corners of a grid of squares.</li>
-            <li>Each corner is either inside the shape (value above the threshold) or outside. Four corners give 16 possible cases per square.</li>
-            <li>A ready-made table says, for each case, which edges the line crosses.</li>
-            <li>The exact crossing point on an edge is found by linear interpolation between the two corner values; then the pieces are joined into one continuous line.</li>
-          </ol>
-          <h3>The maths behind it</h3>
-          <div class="formula" dir="ltr">f(x, y) = Σ r<sub>i</sub>² / ((x − x<sub>i</sub>)² + (y − y<sub>i</sub>)²) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; t = (T − f<sub>a</sub>) / (f<sub>b</sub> − f<sub>a</sub>)</div>
-          <p>The shape is the region where f ≥ T, and t is the crossing position on the edge between corners a and b. There are 2⁴ = 16 cases; two of them (the saddles) have two solutions and are decided by the value at the centre of the square.</p>
-          <p class="explain__try"><strong>Try it:</strong> switch interpolation off to see the line turn into stair steps, then switch it back on to make it smooth.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/metaballs/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
-        </div>
-      </article>
-
-      <article class="card explain" id="particles">
-        <img class="explain__thumb" src="thumbs/particle-network.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
-        <div class="explain__body">
-          <h2>Particle network: maths made visible</h2>
-          <h3>The idea</h3>
-          <p>Points move and bounce off the edges, and we draw a line between every two points that are close together, and a living network appears. Then we ask the points to line up along a mathematical curve: a circle, a rose, a heart.</p>
-          <h3>How it works</h3>
-          <ol>
-            <li>Each point has a position and a velocity; every frame the velocity is added to the position and reversed at an edge.</li>
-            <li>For each pair we compute the distance with Pythagoras' theorem; if it is smaller than R we draw a line that gets clearer the closer the points are.</li>
-            <li>The mouse pushes nearby points with a force that weakens with distance, and friction gradually calms the speed.</li>
-            <li>When a shape is chosen, each point is given a target on the curve and a “spring” pulls it there.</li>
-          </ol>
-          <h3>The maths behind it</h3>
-          <div class="formula" dir="ltr">d = √(Δx² + Δy²) ,&nbsp;&nbsp; α = 1 − d/R &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; x = sin(a·t + δ) ,&nbsp; y = sin(b·t) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; r = cos(k·θ)</div>
-          <p>The first is the distance and the opacity of the line, the second a Lissajous curve, the third the rose in polar coordinates. The number of pairs is n(n−1)/2, which is why a quadtree is used when there are many points.</p>
-          <p class="explain__try"><strong>Try it:</strong> open the maths panel in the demo and watch the values change live, and change k in the rose to see the number of petals change.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/particle-network/index.html?lang=en" target="_blank" rel="noopener">Open the demo ↗</a></p>
         </div>
       </article>
 
@@ -318,7 +318,7 @@
         </div>
       </article>
 
-      <p class="section__more"><a class="btn" href="projects-en.html?filter=mathe-demo">All maths demos</a></p>
+      <p class="section__more"><a class="btn" href="projects-en.html">All projects</a></p>
     </div>
   </section>
 </main>

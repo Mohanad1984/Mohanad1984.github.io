@@ -7,7 +7,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "node serve.js",
-    "test": "node tools/check-links.js",
+    "test": "node tools/check-links.js && node tools/test-logic.js",
     "sync-demos": "node tools/sync-demos.js",
     "thumbs": "node tools/make-thumbs.js"
   },

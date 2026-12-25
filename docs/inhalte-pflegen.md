@@ -102,7 +102,7 @@ window.PORTFOLIO_PROJECTS = [
 | Feld | Werte |
 |---|---|
 | `id` | eindeutig, nur Kleinbuchstaben/Bindestrich |
-| `category` | `produkt`, `werkzeug`, `fork`, `mathe-demo`, `lernprojekt` (bestimmt den Filter-Chip) |
+| `category` | `produkt`, `werkzeug`, `fork`, `algorithmus`, `mathe-demo`, `lernprojekt` (bestimmt den Filter-Chip) |
 | `year` | Text oder `null` (wird dann nicht angezeigt) |
 | `status` | `live`, `lokal`, `privat`, `in-arbeit`, `im-einsatz` (bestimmt Farbe und Text des Badges) |
 | `title`, `summary` | je ein Objekt mit `de`, `en`, `ar`; 1–2 Sätze für `summary` |
@@ -135,6 +135,18 @@ Ein Filter lässt sich verlinken: `projekte.html?filter=mathe-demo` (auch `produ
    `projects-en.html`, `projects-ar.html`), oder `projekte.html` per Doppelklick öffnen.
 5. Soll das Projekt auch auf der Startseite erscheinen: eine der drei Highlight-Karten in
    `index.html`, `index-en.html`, `index-ar.html` von Hand anpassen.
+
+### Algorithmen-Demos (demos/shared)
+
+`pathfinding`, `sorting`, `rain-water`, `n-queens`, `hanoi` und `fourier` haben kein eigenes Projekt
+in `C:\dev`, ihre Quelle liegt direkt in `demos/`:
+
+- `demos/shared/logic.js`: die reinen Algorithmen, geprüft von `tools/test-logic.js` (läuft mit `npm test`)
+- `demos/shared/algo.js`, `algo.css`: gemeinsames Gerüst (Bühne, Knöpfe, Tempo, Erklärung, C#-Kasten)
+- `demos/<slug>/app.js`: Zeichnung und Texte in drei Sprachen
+
+Deshalb stehen sie nicht in `tools/demos.config.js`. Ihre Vorschaubilder zeigen nur die Zeichenfläche
+in einem ausgesuchten Moment; `npm run thumbs` immer mit slug aufrufen, sonst werden sie überschrieben.
 
 ### Eine neue Demo bündeln (Hobby-Projekt als spielbare Demo)
 

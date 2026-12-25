@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>شرح الخوارزميات – محمد مهند الطحان</title>
-  <meta name="description" content="شرح مبسّط بالعربية للخوارزميات الرياضية في معرض المشاريع: لعبة الحياة، الأوتوماتا الخلوية، كسوريات ماندلبروت، تفاعل وانتشار، لعبة الفوضى، فورونوي وديلوني، الأسراب، البندول المزدوج، الموائع، Marching Squares، شبكة الجسيمات و Wave Function Collapse.">
+  <meta name="description" content="شرح مبسّط بالعربية للخوارزميات في معرض المشاريع: لعبة الحياة، أقصر طريق في المتاهة، خوارزميات الترتيب، الوزراء الثمانية، أبراج هانوي، ماء المطر، الرسم بالدوائر، الكسوريات، فورونوي، الأسراب والموائع.">
   <meta name="theme-color" content="#0b1020">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -50,20 +50,21 @@
   <section class="section page" id="explain">
     <div class="container">
       <h1 class="section__title"><span class="section__num">§ 04</span>شرح الخوارزميات</h1>
-      <p class="section__lead">كل عرض رياضي في المعرض تقف وراءه فكرة بسيطة تتكرر آلاف المرات. هنا شرح مختصر لكل واحد منها: ما الفكرة، كيف تعمل الخوارزمية خطوة بخطوة، وما القاعدة الرياضية التي تحكمها. لا تحتاج أكثر من رياضيات المدرسة لتتابع.</p>
+      <p class="section__lead">كل خوارزمية في المعرض تقف وراءها فكرة بسيطة تتكرر آلاف المرات. هنا شرح مختصر لكل واحد منها: ما الفكرة، كيف تعمل الخوارزمية خطوة بخطوة، وما القاعدة الرياضية التي تحكمها. لا تحتاج أكثر من رياضيات المدرسة لتتابع.</p>
 
       <nav class="explain-toc" aria-label="محتويات الصفحة">
         <a class="chip" href="#life">لعبة الحياة</a>
-        <a class="chip" href="#automata">الأوتوماتا الخلوية</a>
+        <a class="chip" href="#path">أقصر طريق في المتاهة</a>
+        <a class="chip" href="#sort">سباق خوارزميات الترتيب</a>
+        <a class="chip" href="#rain">كم يتجمّع من ماء المطر؟</a>
+        <a class="chip" href="#queens">مسألة الوزراء الثمانية</a>
+        <a class="chip" href="#hanoi">أبراج هانوي</a>
+        <a class="chip" href="#fourier">الرسم بالدوائر</a>
         <a class="chip" href="#fractal">كسوريات ماندلبروت وجوليا</a>
-        <a class="chip" href="#gray-scott">تفاعل وانتشار</a>
         <a class="chip" href="#chaos">لعبة الفوضى وأنظمة L</a>
         <a class="chip" href="#voronoi">فورونوي وديلوني</a>
         <a class="chip" href="#boids">الأسراب</a>
-        <a class="chip" href="#pendulum">البندول المزدوج والأجسام</a>
         <a class="chip" href="#fluid">محاكاة الموائع</a>
-        <a class="chip" href="#metaballs">الكرات الفوقية</a>
-        <a class="chip" href="#particles">شبكة الجسيمات</a>
         <a class="chip" href="#wfc">Wave Function Collapse</a>
       </nav>
 
@@ -88,23 +89,106 @@
         </div>
       </article>
 
-      <article class="card explain" id="automata">
-        <img class="explain__thumb" src="thumbs/cellular-automata.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+      <article class="card explain" id="path">
+        <img class="explain__thumb" src="thumbs/pathfinding.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
         <div class="explain__body">
-          <h2>الأوتوماتا الخلوية: قواعد ولفرام، نملة لانغتون، Wireworld</h2>
+          <h2>أقصر طريق في المتاهة</h2>
           <h3>ما الفكرة؟</h3>
-          <p>ثلاثة عوالم صغيرة تتبع القاعدة نفسها: كل خلية تنظر إلى جيرانها فقط ثم تقرر حالتها التالية. المدهش أن قواعد بهذه البساطة تُنتج فوضى، ونظاماً، وحتى دوائر كهربائية تعمل.</p>
+          <p>نبحث عن أقصر طريق بين نقطتين، كما يفعل جهاز الملاحة. الفرق بين الطرق هو أي خانة ننظر إليها أولاً.</p>
           <h3>كيف تعمل؟</h3>
           <ol>
-            <li><strong>قواعد ولفرام:</strong> صف واحد من الخلايا. كل خلية تنظر إلى نفسها وجارتيها، أي 8 حالات ممكنة. نكتب نتيجة كل حالة (0 أو 1) فنحصل على عدد ثنائي من 8 خانات، وهو رقم القاعدة من 0 إلى 255.</li>
-            <li><strong>نملة لانغتون:</strong> على مربع أبيض تدور النملة يميناً، وعلى الأسود يساراً، ثم تقلب لون المربع وتتقدم خطوة. بعد نحو عشرة آلاف خطوة عشوائية الشكل تبدأ فجأة ببناء «طريق سريع» منتظم.</li>
-            <li><strong>Wireworld:</strong> أربع حالات: فارغ، سلك، رأس إلكترون، ذيل إلكترون. الرأس يصير ذيلاً، والذيل يصير سلكاً، والسلك يصير رأساً إذا جاوره رأس أو رأسان بالضبط. بهذا تُبنى ديودات وبوابات منطقية.</li>
+            <li>البحث بالعرض (<span class="ltr">BFS</span>) يفحص كل الخانات التي تبعد خطوة، ثم خطوتين، وهكذا كالموجة.</li>
+            <li>البحث بالعمق (<span class="ltr">DFS</span>) يتبع ممراً واحداً حتى نهايته ثم يرجع.</li>
+            <li><span class="ltr">A*</span> يقدّر المسافة المتبقية ويبدأ بالخانة الأفضل.</li>
           </ol>
-          <h3>الرياضيات وراءها</h3>
-          <div class="formula" dir="ltr">30 = 00011110₂ &nbsp;&nbsp;→&nbsp;&nbsp; 111→0, 110→0, 101→0, 100→1, 011→1, 010→1, 001→1, 000→0</div>
-          <p>القاعدة 30 تُنتج نمطاً يبدو عشوائياً تماماً، والقاعدة 110 ثبت أنها قادرة على أي حساب يقوم به الحاسوب.</p>
-          <p class="explain__try"><strong>جرّب:</strong> بدّل بين القاعدتين 30 و 90 و 110 وقارن الأشكال، ثم شغّل النملة وانتظر الطريق السريع.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/cellular-automata/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+          <p class="explain__try"><strong>جرّب:</strong> شغّل <span class="ltr">BFS</span> ثم <span class="ltr">DFS</span> على المتاهة نفسها وقارن طول المسارين.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/pathfinding/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="sort">
+        <img class="explain__thumb" src="thumbs/sorting.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>سباق خوارزميات الترتيب</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>ترتيب الأعداد أبسط مهمة في البرمجة، لكن الفرق بين طريقة جيدة وأخرى سيئة كبير جداً.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li><span class="ltr">Bubble Sort</span> يبادل كل عددين متجاورين إذا كانا بترتيب خاطئ.</li>
+            <li><span class="ltr">Insertion Sort</span> يُدخل كل عدد في مكانه الصحيح بين ما سبقه.</li>
+            <li><span class="ltr">Merge Sort</span> يقسم القائمة إلى نصفين ثم يدمجهما مرتبين.</li>
+            <li><span class="ltr">Quick Sort</span> يقسم الأعداد حول عدد فاصل: الأصغر يساراً والأكبر يميناً.</li>
+          </ol>
+          <p class="explain__try"><strong>جرّب:</strong> اختر «شبه مرتبة» وراقب كيف يتغيّر الفائز.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/sorting/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="rain">
+        <img class="explain__thumb" src="thumbs/rain-water.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>كم يتجمّع من ماء المطر؟</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>جدران مختلفة الارتفاع يتجمّع بينها المطر. فوق كل جدار يصل الماء إلى مستوى الأخفض من أعلى جدارين عن يمينه ويساره.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li>مؤشران يبدآن من الطرفين.</li>
+            <li>يتحرك المؤشر الواقف عند الجدار الأخفض.</li>
+            <li>نحفظ أعلى جدار رآه كل مؤشر، والفرق بينه وبين الجدار الحالي هو الماء.</li>
+          </ol>
+          <p class="explain__try"><strong>جرّب:</strong> اسحب جداراً إلى الأعلى وراقب كيف يتغيّر الماء.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/rain-water/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="queens">
+        <img class="explain__thumb" src="thumbs/n-queens.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>مسألة الوزراء الثمانية</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>كيف نضع ثمانية وزراء على رقعة الشطرنج دون أن يهدّد أحدهم الآخر؟ عدد الاحتمالات هائل، لذلك نتراجع مبكراً عند أول خطأ.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li>نضع وزيراً في كل صف، من الأعلى إلى الأسفل.</li>
+            <li>إذا كانت الخانة مهدَّدة ننتقل إلى التالية.</li>
+            <li>إذا لم تبقَ خانة صالحة نرجع إلى الصف السابق ونحرّك وزيره.</li>
+          </ol>
+          <p class="explain__try"><strong>جرّب:</strong> ابدأ برقعة <span class="ltr">4 × 4</span> لترى التراجع بوضوح.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/n-queens/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="hanoi">
+        <img class="explain__thumb" src="thumbs/hanoi.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>أبراج هانوي</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>ننقل برجاً من الأقراص قرصاً قرصاً، ولا نضع قرصاً كبيراً فوق أصغر منه. يبدو اللغز صعباً، لكن حلّه ثلاثة أسطر.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li>ننقل البرج الأصغر إلى العمود الأوسط.</li>
+            <li>ننقل القرص الأكبر إلى الهدف.</li>
+            <li>ننقل البرج الأصغر فوقه، بالطريقة نفسها تماماً.</li>
+          </ol>
+          <p class="explain__try"><strong>جرّب:</strong> حُلّ اللغز بثلاثة أقراص في 7 نقلات فقط.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/hanoi/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card explain" id="fourier">
+        <img class="explain__thumb" src="thumbs/fourier.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="explain__body">
+          <h2>الرسم بالدوائر</h2>
+          <h3>ما الفكرة؟</h3>
+          <p>أي خط مغلق يمكن رسمه بدوائر تدور فوق بعضها، ولكل دائرة حجم وسرعة ثابتان. هذه فكرة جوزيف فورييه.</p>
+          <h3>كيف تعمل؟</h3>
+          <ol>
+            <li>نأخذ نقاطاً كثيرة من الشكل المرسوم.</li>
+            <li>نحسب لكل سرعة دوران حجم الدائرة المناسبة لها.</li>
+            <li>نعلّق الدوائر بعضها ببعض، والقلم على الأخيرة.</li>
+          </ol>
+          <p class="explain__try"><strong>جرّب:</strong> ارسم حرفاً من اسمك، ثم غيّر عدد الدوائر.</p>
+          <p><a class="btn btn--small btn--primary" href="demos/fourier/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -126,27 +210,6 @@
           <p>السطر الأول هو التكرار وشرط البقاء. والسطر الثاني عدد خطوات «كسري» نستعمله للحصول على تدرّج لوني ناعم بلا أشرطة.</p>
           <p class="explain__try"><strong>جرّب:</strong> كبّر على حافة المجموعة مرات متتالية؛ ستجد نسخاً صغيرة من الشكل الكامل داخل نفسه.</p>
           <p><a class="btn btn--small btn--primary" href="demos/fractal-explorer/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
-        </div>
-      </article>
-
-      <article class="card explain" id="gray-scott">
-        <img class="explain__thumb" src="thumbs/reaction-diffusion.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
-        <div class="explain__body">
-          <h2>تفاعل وانتشار: نموذج Gray-Scott</h2>
-          <h3>ما الفكرة؟</h3>
-          <p>مادتان كيميائيتان <span class="ltr">U</span> و <span class="ltr">V</span> على سطح. المادة <span class="ltr">V</span> «تأكل» <span class="ltr">U</span> لتتكاثر، وكلتاهما تنتشران كما ينتشر الحبر في الماء لكن بسرعتين مختلفتين. من هذا التنافس تولد بقع وخطوط تشبه جلد النمر والحمار الوحشي، وهي فكرة آلان تورنغ لتفسير نقوش الحيوانات.</p>
-          <h3>كيف تعمل؟</h3>
-          <ol>
-            <li>في كل خلية من الشبكة نخزّن تركيز <span class="ltr">U</span> وتركيز <span class="ltr">V</span>.</li>
-            <li><strong>الانتشار:</strong> كل خلية تقترب من متوسط جيرانها.</li>
-            <li><strong>التفاعل:</strong> جزيء من <span class="ltr">U</span> مع جزيئين من <span class="ltr">V</span> يصير ثلاثة جزيئات <span class="ltr">V</span>.</li>
-            <li><strong>التغذية والإزالة:</strong> نضيف <span class="ltr">U</span> بمعدل <span class="ltr">f</span> ونزيل <span class="ltr">V</span> بمعدل <span class="ltr">f + k</span>، ثم نكرر.</li>
-          </ol>
-          <h3>الرياضيات وراءها</h3>
-          <div class="formula" dir="ltr">∂u/∂t = D<sub>u</sub>∇²u − u·v² + f·(1 − u)<br>∂v/∂t = D<sub>v</sub>∇²v + u·v² − (f + k)·v</div>
-          <p>الرمز <span class="ltr">∇²</span> (لابلاس) يعني ببساطة: متوسط الجيران ناقص قيمة الخلية نفسها. تغيير صغير في <span class="ltr">f</span> و <span class="ltr">k</span> ينقل النمط من بقع إلى خطوط إلى متاهات.</p>
-          <p class="explain__try"><strong>جرّب:</strong> اختر نمطاً جاهزاً ثم ارسم بالفأرة لتضيف المادة <span class="ltr">V</span> وشاهد النقش ينمو من مكان الرسم.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/reaction-diffusion/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -213,27 +276,6 @@
         </div>
       </article>
 
-      <article class="card explain" id="pendulum">
-        <img class="explain__thumb" src="thumbs/pendulum-nbody.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
-        <div class="explain__body">
-          <h2>البندول المزدوج والأجسام المتعددة</h2>
-          <h3>ما الفكرة؟</h3>
-          <p>بندول معلّق في طرف بندول آخر. حركته تتبع قوانين نيوتن بدقة، ومع ذلك فإن فرقاً ضئيلاً جداً في زاوية البداية يعطي بعد ثوانٍ حركة مختلفة تماماً. هذه هي «الفوضى». والمثال الثاني كواكب ونجوم تتجاذب كلها مع بعضها.</p>
-          <h3>كيف تعمل؟</h3>
-          <ol>
-            <li>القوانين الفيزيائية تعطينا التسارع في كل لحظة، لا الموضع مباشرة.</li>
-            <li>الحاسوب يتقدم بخطوات زمنية صغيرة <span class="ltr">dt</span>: من التسارع نحسب السرعة الجديدة، ومن السرعة الموضع الجديد.</li>
-            <li>طريقة أويلر أبسط لكنها تُراكم الخطأ فتزداد الطاقة زيفاً؛ طريقة <span class="ltr">RK4</span> تقيس الميل أربع مرات في كل خطوة وتأخذ متوسطاً موزوناً، فتكون أدق بكثير.</li>
-            <li>في الأجسام المتعددة نحسب جاذبية كل جسم على كل جسم. خوارزمية <span class="ltr">Barnes–Hut</span> تعامل المجموعة البعيدة ككتلة واحدة في مركز ثقلها لتختصر الحساب.</li>
-          </ol>
-          <h3>الرياضيات وراءها</h3>
-          <div class="formula" dir="ltr">y<sub>n+1</sub> = y<sub>n</sub> + (dt/6)·(k₁ + 2k₂ + 2k₃ + k₄) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; F = G·m₁·m₂ / r²</div>
-          <p>الحساب المباشر للجاذبية يكلّف <span class="ltr">n²</span> عملية، ومع <span class="ltr">Barnes–Hut</span> ينخفض إلى نحو <span class="ltr">n·log n</span>. ومنحنى الطاقة في العرض يكشف جودة طريقة التكامل: كلما بقي أفقياً كانت الطريقة أفضل.</p>
-          <p class="explain__try"><strong>جرّب:</strong> شغّل مجموعة البندولات المتقاربة وراقبها تبدأ معاً ثم تفترق، وبدّل بين أويلر و <span class="ltr">RK4</span> وانظر إلى منحنى الطاقة.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/pendulum-nbody/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
-        </div>
-      </article>
-
       <article class="card explain" id="fluid">
         <img class="explain__thumb" src="thumbs/fluid-sim.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
         <div class="explain__body">
@@ -252,48 +294,6 @@
           <p>الشرط الأول يقول إن التباعد صفر (لا انضغاط). لتحقيقه نحلّ معادلة بواسون للضغط <span class="ltr">p</span> بالتكرار، ثم نطرح تدرّج الضغط من السرعة.</p>
           <p class="explain__try"><strong>جرّب:</strong> اسحب الفأرة بسرعة لتصنع دوامات، وراقب في لوحة القيم كيف ينخفض التباعد بعد خطوة الإسقاط.</p>
           <p><a class="btn btn--small btn--primary" href="demos/fluid-sim/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
-        </div>
-      </article>
-
-      <article class="card explain" id="metaballs">
-        <img class="explain__thumb" src="thumbs/metaballs.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
-        <div class="explain__body">
-          <h2>الكرات الفوقية و Marching Squares</h2>
-          <h3>ما الفكرة؟</h3>
-          <p>كرات تندمج عند اقترابها كقطرات الزئبق. كل كرة تنشر حولها «حقلاً» قوياً قربها وضعيفاً بعيداً عنها، ونرسم الخط الذي يساوي الحقل عنده قيمة معيّنة، تماماً كخطوط الارتفاع على الخرائط. السؤال: كيف نرسم هذا الخط بسرعة؟</p>
-          <h3>كيف تعمل؟</h3>
-          <ol>
-            <li>نحسب قيمة الحقل عند زوايا شبكة من المربعات.</li>
-            <li>كل زاوية إما داخل الشكل (قيمتها فوق العتبة) أو خارجه. أربع زوايا تعطي 16 حالة ممكنة للمربع.</li>
-            <li>جدول جاهز يخبرنا لكل حالة أيّ الأضلاع يقطعها الخط.</li>
-            <li>نحدّد نقطة القطع على الضلع بدقة بالاستيفاء الخطي بين قيمتي الزاويتين، ثم نصل القطع في خط متصل.</li>
-          </ol>
-          <h3>الرياضيات وراءها</h3>
-          <div class="formula" dir="ltr">f(x, y) = Σ r<sub>i</sub>² / ((x − x<sub>i</sub>)² + (y − y<sub>i</sub>)²) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; t = (T − f<sub>a</sub>) / (f<sub>b</sub> − f<sub>a</sub>)</div>
-          <p>الشكل هو المنطقة التي فيها <span class="ltr">f ≥ T</span>، و <span class="ltr">t</span> موضع القطع على الضلع بين الزاويتين <span class="ltr">a</span> و <span class="ltr">b</span>. عدد الحالات <span class="ltr">2⁴ = 16</span>، وحالتان منها (السرج) لهما حلّان فنحسمهما بقيمة مركز المربع.</p>
-          <p class="explain__try"><strong>جرّب:</strong> أطفئ الاستيفاء لترى الخط متدرّجاً كالسلالم، ثم أعد تشغيله ليصير ناعماً.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/metaballs/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
-        </div>
-      </article>
-
-      <article class="card explain" id="particles">
-        <img class="explain__thumb" src="thumbs/particle-network.png" alt="" width="1200" height="750" loading="lazy" decoding="async">
-        <div class="explain__body">
-          <h2>شبكة الجسيمات: الرياضيات مرئية</h2>
-          <h3>ما الفكرة؟</h3>
-          <p>نقاط تتحرك وترتد عن الحواف، ونرسم خطاً بين كل نقطتين متقاربتين، فتظهر شبكة حيّة. ثم نطلب من النقاط أن تصطف على منحنى رياضي: دائرة، وردة، قلب.</p>
-          <h3>كيف تعمل؟</h3>
-          <ol>
-            <li>كل نقطة لها موضع وسرعة؛ في كل إطار نضيف السرعة إلى الموضع ونعكسها عند الحافة.</li>
-            <li>لكل زوج نحسب المسافة بنظرية فيثاغورس، وإذا كانت أصغر من <span class="ltr">R</span> نرسم خطاً يزداد وضوحه كلما اقتربتا.</li>
-            <li>الفأرة تدفع النقاط القريبة بقوة تضعف مع المسافة، والاحتكاك يُهدّئ السرعة تدريجياً.</li>
-            <li>عند اختيار شكل، تُعطى كل نقطة هدفاً على المنحنى ويشدّها إليه «نابض».</li>
-          </ol>
-          <h3>الرياضيات وراءها</h3>
-          <div class="formula" dir="ltr">d = √(Δx² + Δy²) ,&nbsp;&nbsp; α = 1 − d/R &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; x = sin(a·t + δ) ,&nbsp; y = sin(b·t) &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; r = cos(k·θ)</div>
-          <p>الأولى المسافة ووضوح الخط، والثانية منحنى ليساجو، والثالثة الوردة في الإحداثيات القطبية. عدد الأزواج <span class="ltr">n(n−1)/2</span>، ولهذا نستعمل الشجرة الرباعية عند كثرة النقاط.</p>
-          <p class="explain__try"><strong>جرّب:</strong> افتح لوحة الرياضيات في العرض وراقب القيم تتغير حيّةً، وغيّر <span class="ltr">k</span> في الوردة لترى عدد البتلات يتبدل.</p>
-          <p><a class="btn btn--small btn--primary" href="demos/particle-network/index.html?lang=ar" target="_blank" rel="noopener">افتح العرض ↗</a></p>
         </div>
       </article>
 
@@ -318,7 +318,7 @@
         </div>
       </article>
 
-      <p class="section__more"><a class="btn" href="projects-ar.html?filter=mathe-demo">كل العروض الرياضية</a></p>
+      <p class="section__more"><a class="btn" href="projects-ar.html">كل المشاريع</a></p>
     </div>
   </section>
 </main>

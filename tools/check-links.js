@@ -59,7 +59,7 @@ if (site) {
 const projects = json['projects.js'];
 if (projects) {
   const list = Array.isArray(projects) ? projects : projects.projects;
-  const CAT = ['produkt', 'werkzeug', 'fork', 'mathe-demo', 'lernprojekt'], ST = ['live', 'lokal', 'privat', 'in-arbeit', 'im-einsatz'];
+  const CAT = ['produkt', 'werkzeug', 'fork', 'algorithmus', 'mathe-demo', 'lernprojekt'], ST = ['live', 'lokal', 'privat', 'in-arbeit', 'im-einsatz'];
   const pj = path.join(root, 'content/projects.js');
   if (!Array.isArray(list)) fail(pj, 'window.PORTFOLIO_PROJECTS muss eine Liste sein');
   else {

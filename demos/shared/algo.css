@@ -1,0 +1,46 @@
+/* algo.css – gemeinsames Aussehen der Algorithmen-Demos (Farben wie css/style.css der Hauptseite) */
+:root {
+  --bg: #0b1020; --panel: #111833; --stage: #0d1430; --text: #e6e9f2; --muted: #a3acc2; --line: rgba(230,233,242,.14);
+  --accent: #38bdf8; --accent-2: #f59e0b; --good: #4ade80; --bad: #f87171; --violet: #a78bfa; --soft: #26314f; --on-accent: #0b1020;
+}
+html[data-theme="light"] {
+  --bg: #f4f6fb; --panel: #ffffff; --stage: #ffffff; --text: #0f172a; --muted: #4b5569; --line: rgba(15,23,42,.15);
+  --accent: #0369a1; --accent-2: #d97706; --good: #15803d; --bad: #dc2626; --violet: #7c3aed; --soft: #d5deec; --on-accent: #ffffff;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.65 "Segoe UI", Tahoma, Roboto, Arial, sans-serif; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 1.1rem; }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: .6rem; min-height: 60px; }
+.top__back { color: var(--text); text-decoration: none; font-weight: 600; margin-inline-end: auto; }
+.top__back:hover { color: var(--accent); }
+h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.25; margin: 1.4rem 0 .35rem; }
+.lead { margin: 0 0 1rem; color: var(--muted); max-width: 72ch; font-size: 1.05rem; }
+.stage { background: var(--stage); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; position: relative; margin-inline: auto; }
+.big { position: absolute; left: 50%; top: calc(50% - 1.6rem); transform: translate(-50%, -50%); font-size: 1.35rem; padding: .8rem 2rem; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+.big[hidden] { display: none; }
+.stage canvas { display: block; width: 100%; touch-action: none; }
+.stage canvas.is-scroll { touch-action: pan-y; }
+.hint { margin: .55rem 0 0; color: var(--muted); font-size: .95rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: .7rem .9rem; border-top: 1px solid var(--line); min-height: 3.2rem; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: .15rem .75rem; font-size: .92rem; color: var(--muted); }
+.chip b { color: var(--text); font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem 1rem; margin: 1rem 0 0; }
+.btn, .lang-switch__btn { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .5rem 1rem; cursor: pointer; }
+.btn:hover, .lang-switch__btn:hover { border-color: var(--accent); }
+.btn--main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; min-width: 8.5rem; }
+.btn:focus-visible, .lang-switch__btn:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+.lang-switch { display: flex; gap: .25rem; }
+.lang-switch__btn { padding: .2rem .55rem; font-size: .85rem; }
+.lang-switch__btn.is-active { background: var(--accent); color: var(--on-accent); }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; font-size: .88rem; color: var(--muted); min-width: 9rem; }
+.field select { width: 100%; min-width: 0; font: inherit; font-size: 1rem; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .48rem .6rem; }
+.field input { width: 100%; height: 2.4rem; margin: 0; accent-color: var(--accent); }
+.info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; margin: 1.8rem 0 2.5rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.3rem; }
+.card h2 { font-size: 1.12rem; margin: 0 0 .6rem; color: var(--accent); }
+.card ol { margin: 0; padding-inline-start: 1.3rem; }
+.card li { margin-bottom: .45rem; }
+.card p { margin: .8rem 0 0; }
+pre { direction: ltr; text-align: left; margin: 0; overflow-x: auto; font: .86rem/1.6 Consolas, "Cascadia Mono", monospace; }
+@media (max-width: 760px) { .info { grid-template-columns: minmax(0, 1fr); } .field { flex: 1 1 40%; } }

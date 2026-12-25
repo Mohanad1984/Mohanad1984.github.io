@@ -58,6 +58,17 @@ function referencedFiles(html) {
   return [...refs];
 }
 
+/* Feld autostart: kleines Skript vor </body>, das den Startknopf drückt, sobald er da und bedienbar ist */
+function addAutostart(d) {
+  if (!d.autostart) return;
+  const idx = path.join(demosDir, d.slug, 'index.html');
+  const js = '<script>/* Autostart (tools/sync-demos.js) */(function(c){var q=function(x){return document.querySelector(x)},calm=matchMedia("(prefers-reduced-motion: reduce)").matches,s=calm&&c.still||c.play,n=0,k;' +
+    'if(c.first)q(c.first).click();for(k in c.set||{}){q(k).value=c.set[k];q(k).dispatchEvent(new Event("input",{bubbles:true}))}' +
+    'if(calm&&c.touch)q(c.touch).addEventListener("pointerdown",function(){if(q(c.play).getAttribute("aria-pressed")!=="true")q(c.play).click()},{once:true});' +
+    'var i=setInterval(function(){var b=q(s);if(b&&!b.disabled){clearInterval(i);for(k=calm&&c.stillClicks||1;k--;)b.click()}else if(++n>200)clearInterval(i)},150)}(' + JSON.stringify(d.autostart) + '))</script>';
+  fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replace('</body>', js + '\n</body>'));
+}
+
 function syncStatic(d) {
   const src = path.resolve(d.source), dst = path.join(demosDir, d.slug);
   const index = path.join(src, 'index.html');
@@ -123,6 +134,7 @@ for (const d of list) {
   try {
     if (d.type === 'blazor') { if (syncBlazor(d) === false) continue; }
     else syncStatic(d);
+    addAutostart(d);
     const dst = path.join(demosDir, d.slug);
     console.log('  ok: ' + walk(dst).length + ' Dateien, ' + mb(dirSize(dst)));
   } catch (e) {

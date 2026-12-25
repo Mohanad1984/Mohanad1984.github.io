@@ -13,7 +13,7 @@ window.PORTFOLIO_SITE = {
       "paragraphs": [
         "Ich habe an der Universität Damaskus Mathematik mit Schwerpunkt Analysis studiert und schon während des Studiums als Mathematiklehrer gearbeitet, von 2006 bis 2014. Dort habe ich gelernt, komplizierte Dinge so zu zerlegen, dass sie verständlich werden – und gemerkt, dass mich das Bauen von Werkzeugen mindestens so sehr reizt wie das Erklären. Seit 2017 entwickle ich freiberuflich Software: Mein Werkstattprogramm Kfz-Service ist seit 2018 im Einsatz. Dazu kam die Ausbildung zum Fachinformatiker für Anwendungsentwicklung.",
         "Seit Januar 2022 arbeite ich in Festanstellung als Fullstack-Entwickler mit .NET, Angular, Azure und Docker in einem Scrum-Team. Die Mathematik ist dabei kein Schmuck im Lebenslauf, sondern Werkzeug: Sie gibt mir Struktur, hilft beim Modellieren fachlicher Anforderungen und beim Nachweis, dass eine Lösung nicht nur läuft, sondern stimmt – mit Tests, klaren Invarianten und Grenzfällen, die ich vorher durchdenke.",
-        "Am liebsten baue ich saubere Architekturen und skalierbare Webanwendungen, die man auch in zwei Jahren noch gern anfasst. Nebenbei entstehen eigene Produkte wie der Stundenplan-Generator Jadaul und eine wachsende Sammlung von Mathe-Visualisierungen – Fraktale, Schwärme, Fluide –, die Mathematik sichtbar machen."
+        "Am liebsten baue ich saubere Architekturen und skalierbare Webanwendungen, die man auch in zwei Jahren noch gern anfasst. Nebenbei entstehen eigene Produkte wie der Stundenplan-Generator Jadaul."
       ],
       "factsTitle": "Kurz gesagt",
       "facts": [
@@ -32,7 +32,7 @@ window.PORTFOLIO_SITE = {
       { "when": "9 Monate", "title": "Praktikum in Hamburg", "text": "Neun Monate Praxis in einem Hamburger Unternehmen." },
       { "when": "", "title": "Ausbildung Fachinformatiker Anwendungsentwicklung", "text": "Der Wechsel in die Softwareentwicklung: Programmierung, Datenbanken, Softwaretechnik – mit Abschluss als Fachinformatiker." },
       { "when": "seit 01/2022", "title": "Fullstack-Entwickler in Festanstellung", "text": ".NET, Angular, Azure und Docker in einem Scrum-Team: skalierbare, wartbare Systeme von der Datenbank bis zur Oberfläche." },
-      { "when": "seit 2024", "title": "Eigene Produkte & Mathe-Visualisierungen", "text": "Jadaul, der Stundenplan-Generator für Schulen, und eine Sammlung interaktiver Mathe-Demos – Fraktale, Schwärme, Fluide, zelluläre Automaten." }
+      { "when": "seit 2024", "title": "Eigene Produkte & Mathe-Visualisierungen", "text": "Jadaul, der Stundenplan-Generator für Schulen, und interaktive Demos zu Mathematik und klassischen Algorithmen." }
     ],
     "contact": [
       { "label": "altahhan@web.de", "href": "mailto:altahhan@web.de" },
@@ -50,7 +50,7 @@ window.PORTFOLIO_SITE = {
       "paragraphs": [
         "I studied mathematics at the University of Damascus, specialising in analysis, and worked as a maths teacher from 2006 to 2014, starting while I was still a student. That is where I learned to break complicated things down until they make sense – and where I noticed that building tools appeals to me at least as much as explaining. Since 2017 I have been developing software as a freelancer: my workshop application Kfz-Service has been in use since 2018. I also completed the German apprenticeship as a software developer (Fachinformatiker Anwendungsentwicklung).",
         "Since January 2022 I have been working as a full-stack developer in a permanent position, using .NET, Angular, Azure and Docker in a Scrum team. Mathematics is not decoration on my CV but a tool: it gives me structure, helps me model business requirements and lets me show that a solution does not merely run but is actually right – with tests, clear invariants and edge cases I think through in advance.",
-        "What I enjoy most is building clean architectures and scalable web applications that people still like to touch two years later. On the side I create products of my own, such as the timetable generator Jadaul, and a growing collection of maths visualisations – fractals, flocks, fluids – that make mathematics visible."
+        "What I enjoy most is building clean architectures and scalable web applications that people still like to touch two years later. On the side I create products of my own, such as the timetable generator Jadaul."
       ],
       "factsTitle": "In short",
       "facts": [
@@ -69,7 +69,7 @@ window.PORTFOLIO_SITE = {
       { "when": "9 months", "title": "Internship in Hamburg", "text": "Nine months of practical experience at a company in Hamburg." },
       { "when": "", "title": "Apprenticeship as software developer (Fachinformatiker)", "text": "The move into software: programming, databases, software engineering – completed with the Fachinformatiker qualification." },
       { "when": "since 01/2022", "title": "Full-stack developer, permanent position", "text": ".NET, Angular, Azure and Docker in a Scrum team: scalable, maintainable systems from the database to the UI." },
-      { "when": "since 2024", "title": "Own products & maths visualisations", "text": "Jadaul, the timetable generator for schools, and a collection of interactive maths demos – fractals, flocks, fluids, cellular automata." }
+      { "when": "since 2024", "title": "Own products & maths visualisations", "text": "Jadaul, the timetable generator for schools, and interactive demos on mathematics and classic algorithms." }
     ],
     "contact": [
       { "label": "altahhan@web.de", "href": "mailto:altahhan@web.de" },
@@ -87,7 +87,7 @@ window.PORTFOLIO_SITE = {
       "paragraphs": [
         "تخرّجت من قسم الرياضيات في جامعة دمشق، شعبة التحليل الرياضي، وعملت مدرّساً للرياضيات من 2006 إلى 2014، وبدأت التدريس وأنا طالب. هناك تعلّمت كيف أفكّك الأمور المعقّدة حتى تصبح مفهومة، ولاحظت أن بناء الأدوات يجذبني بقدر ما يجذبني الشرح. ومنذ 2017 أطوّر البرمجيات بشكل مستقل: برنامجي Kfz-Service لإدارة ورش السيارات في الخدمة منذ 2018. كما أتممت التدريب المهني الألماني في تطوير التطبيقات (Fachinformatiker Anwendungsentwicklung).",
         "منذ يناير 2022 أعمل بدوام كامل مطوّر Fullstack باستخدام .NET و Angular و Azure و Docker ضمن فريق Scrum. الرياضيات ليست زينة في سيرتي الذاتية بل أداة: تمنحني البنية، وتساعدني في نمذجة متطلبات العمل، وفي إثبات أن الحل لا يعمل فحسب بل صحيح أيضاً، عبر الاختبارات والثوابت الواضحة والحالات الحدّية التي أفكّر فيها مسبقاً.",
-        "أكثر ما أستمتع به هو بناء بنى برمجية نظيفة وتطبيقات ويب قابلة للتوسع يُسرّ المرء بالعمل عليها حتى بعد سنتين. وإلى جانب ذلك أطوّر منتجاتي الخاصة مثل مولّد الجداول الدراسية Jadaul ومجموعة متنامية من التصورات الرياضية، كسوريات وأسراب وموائع، تجعل الرياضيات مرئية."
+        "أكثر ما أستمتع به هو بناء بنى برمجية نظيفة وتطبيقات ويب قابلة للتوسع يُسرّ المرء بالعمل عليها حتى بعد سنتين. وإلى جانب ذلك أطوّر منتجاتي الخاصة مثل مولّد الجداول الدراسية Jadaul."
       ],
       "factsTitle": "باختصار",
       "facts": [
@@ -106,7 +106,7 @@ window.PORTFOLIO_SITE = {
       { "when": "تسعة أشهر", "title": "تدريب عملي في هامبورغ", "text": "تسعة أشهر من الخبرة العملية في شركة بمدينة هامبورغ." },
       { "when": "", "title": "تدريب مهني في تطوير التطبيقات (Fachinformatiker)", "text": "الانتقال إلى البرمجيات: برمجة وقواعد بيانات وهندسة برمجيات، مع شهادة Fachinformatiker." },
       { "when": "منذ 01/2022", "title": "مطوّر Fullstack بدوام كامل", "text": ".NET و Angular و Azure و Docker ضمن فريق Scrum: أنظمة قابلة للتوسع والصيانة من قاعدة البيانات إلى الواجهة." },
-      { "when": "منذ 2024", "title": "منتجات خاصة وتصورات رياضية", "text": "Jadaul، مولّد الجدول الدراسي للمدارس، ومجموعة من العروض الرياضية التفاعلية: كسوريات وأسراب وموائع وأوتوماتا خلوية." }
+      { "when": "منذ 2024", "title": "منتجات خاصة وتصورات رياضية", "text": "Jadaul، مولّد الجدول الدراسي للمدارس، وعروض تفاعلية في الرياضيات والخوارزميات الشهيرة." }
     ],
     "contact": [
       { "label": "altahhan@web.de", "href": "mailto:altahhan@web.de" },

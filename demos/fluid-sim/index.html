@@ -217,5 +217,6 @@
 <script src="js/lang.js"></script>
 <script src="js/fluid.js"></script>
 <script src="js/app.js"></script>
+<script>/* Autostart (tools/sync-demos.js) */(function(c){var q=function(x){return document.querySelector(x)},calm=matchMedia("(prefers-reduced-motion: reduce)").matches,s=calm&&c.still||c.play,n=0,k;if(c.first)q(c.first).click();for(k in c.set||{}){q(k).value=c.set[k];q(k).dispatchEvent(new Event("input",{bubbles:true}))}if(calm&&c.touch)q(c.touch).addEventListener("pointerdown",function(){if(q(c.play).getAttribute("aria-pressed")!=="true")q(c.play).click()},{once:true});var i=setInterval(function(){var b=q(s);if(b&&!b.disabled){clearInterval(i);for(k=calm&&c.stillClicks||1;k--;)b.click()}else if(++n>200)clearInterval(i)},150)}({"first":"[data-preset=\"strahlen\"]","set":{"#dissip":1},"play":"#btn-play","still":"#btn-step","stillClicks":70,"touch":"canvas"}))</script>
 </body>
 </html>
